@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iter": 310000,
+  "owner": "ibrahimhhamza77-sketch",
+  "repo": "IbrahimHamza",
+  "branch": "",
+  "salt": "9NzAUTrxqqnai6X9Q4SyJQ==",
+  "iv": "OS6CbhI+rMZInP4N",
+  "data": "d2du/s6Z9x3Dyb0BChfPOU/pUpYjWY6vtihqK7DQvWsXVvWmTrI57G73HUDmSJE0Z31xqkcEC2/CxT+RE2h0G1JTL7C/+a7xn070Sn63rEYp7ds4MFRsoFG3DPiut4Sz7IxAN27VItYUDimQEQmjpfFYejG9JIVGFQ=="
+}
