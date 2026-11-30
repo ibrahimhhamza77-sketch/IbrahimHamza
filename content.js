@@ -22,7 +22,7 @@ window.SITE = {
     "bottom": "Hamza"
   },
   "hero": {
-    "word": "Hamza",
+    "word": "Ibrahim",
     "headline": "Ibrahim Hamza — AI Creative Director.",
     "sub": "I direct cinematic brand films, visuals and jingles, made with AI.",
     "city": "Cairo, Egypt",
@@ -44,6 +44,30 @@ window.SITE = {
       "focus": 50,
       "tile": "assets/t-saudi.jpg",
       "logo": "",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "Seka.Hub",
+      "film": "Branding Ad",
+      "type": "AI film",
+      "link": "https://www.instagram.com/reel/DcV3pefMxWU/?gwpx=NGllZGo1Mm43dXU1",
+      "image": "assets/uploads/1796048113282-1.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796048113282-2.jpg",
+      "logo": "assets/uploads/1796048113282-3.png",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "Cardial",
+      "film": "Saudi National Day",
+      "type": "AI film",
+      "link": "https://www.instagram.com/reel/DdttWn7ogVv/?fqnt=MWlxb3V6Y280cjM2bQ%3D%3D",
+      "image": "assets/uploads/1796048113282-4.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796048113282-5.jpg",
+      "logo": "assets/uploads/1796048113282-6.png",
       "featured": true,
       "inWall": true
     },
