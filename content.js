@@ -14,7 +14,8 @@ window.SITE = {
     "titles": "#ffffff",
     "aboutBg": "#f6efed",
     "aboutText": "#0f0000",
-    "dot": "#ff1e0f"
+    "dot": "#ff1e0f",
+    "nav": "#000000"
   },
   "logo": {
     "top": "Ibrahim",
@@ -241,5 +242,11 @@ window.SITE = {
   },
   "footer": {
     "copyright": "© 2026 Ibrahim Hamza"
+  },
+  "nav": {
+    "work": "work",
+    "about": "about",
+    "contact": "contact",
+    "showCount": false
   }
 };
