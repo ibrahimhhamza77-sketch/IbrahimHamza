@@ -324,7 +324,7 @@ function fill(d){d.theme=d.theme||{};const t=d.theme;
   for(const k in def)if(!t[k])t[k]=def[k];if(!t.nav)t.nav=t.text;if(!t.navLight)t.navLight=t.aboutText;if(!t.font)t.font="Geist";
   d.nav=Object.assign({work:"work",about:"about",contact:"contact",showCount:true},d.nav||{});
   d.contact=Object.assign({headContact:"Contact",headSocial:"Social",headServices:"Services"},d.contact||{});
-  d.styles=d.styles||{}}
+  d.styles=d.styles||{};d.clients=d.clients||{};if(d.clients.showOpen==null)d.clients.showOpen=true}
 
 /* preview */
 const pv=$("pv");let pvReady=false,pvT=0,pvGoto=null;
@@ -472,7 +472,7 @@ films(p){head(p,"All Films","The list of every project. Items come from <b>Proje
   g=group("What I make","#films","under the list");g.appendChild(text("films.makeLabel","Label"));g.appendChild(strList("films.make","Items"));g.appendChild(styleOnly("Items style","films.make"));p.appendChild(g)},
 clients(p){head(p,"Clients wall","Logos come from <b>Projects</b> (turn on “Show in the Clients wall”).");
   let g=group("Title",".clients");g.appendChild(text("clients.title","Section title",{style:"clients.title"}));g.appendChild(text("clients.text","Intro line",{area:true,rows:2,style:"clients.text"}));p.appendChild(g);
-  g=group("Empty spot",".clients","last cell");g.appendChild(text("clients.openText","Text",{area:true,rows:2,style:"clients.open"}));g.appendChild(text("clients.openCta","Link text"));p.appendChild(g);
+  g=group("Empty spot",".clients","last cell");g.appendChild(toggle("clients.showOpen","Show the empty spot"));g.appendChild(text("clients.openText","Text",{area:true,rows:2,style:"clients.open"}));g.appendChild(text("clients.openCta","Link text"));p.appendChild(g);
   g=group("Brands without a logo",".clients");g.appendChild(styleOnly("Brand name style","clients.name","Used when a project has no logo image."));p.appendChild(g)},
 contact(p){head(p,"Contact","The last screen: email, links, now showing.");
   let g=group("Email","#contact");g.appendChild(text("contact.label","Small label",{style:"contact.label"}));g.appendChild(text("contact.email","Email",{type:"email",style:"contact.email"}));p.appendChild(g);
