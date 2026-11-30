@@ -164,12 +164,13 @@ async function init(){
   let live=null;try{live=await loadFromGitHub()}catch(e){}
   if(!live)live=await loadFromSite();
   if(!live){$("pane").innerHTML=`<div class="note err"><b>Couldn’t read content.js</b>Make sure content.js sits next to admin.html in your repository.</div>`;$("state").textContent="Error";return}
-  BASE=JSON.stringify(live);DEFAULT_THEME=Object.assign({},live.theme);
+  fill(live);BASE=JSON.stringify(live);DEFAULT_THEME=Object.assign({},live.theme);
   const draft=ls.get(DKEY);S=live;
-  if(draft&&JSON.stringify(draft)!==BASE){S=draft;banner=true}
+  if(draft){fill(draft);if(JSON.stringify(draft)!==BASE){S=draft;banner=true}}
   updateState();drawTabs();draw();push();
 }
 let banner=false;
+function fill(d){d.theme=d.theme||{};if(!d.theme.nav)d.theme.nav=d.theme.text||"#ffffff";d.nav=Object.assign({work:"work",about:"about",contact:"contact",showCount:true},d.nav||{})}
 
 /* ---------- field builders ---------- */
 function el(html){const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstElementChild}
@@ -256,8 +257,12 @@ function drawProjects(p){
   p.appendChild(add)}
 
 function drawText(p){
-  p.appendChild(sec("Logo & browser tab","#top"));
+  p.appendChild(sec("Header — logo & menu","#top"));
   const r=el(`<div class="row2"></div>`);r.appendChild(text("logo.top","Logo line 1"));r.appendChild(text("logo.bottom","Logo line 2"));p.appendChild(r);
+  const rm=el(`<div class="row2" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>`);rm.appendChild(text("nav.work","Menu 1",{placeholder:"work"}));rm.appendChild(text("nav.about","Menu 2",{placeholder:"about"}));rm.appendChild(text("nav.contact","Menu 3",{placeholder:"contact"}));p.appendChild(rm);
+  p.appendChild(toggle("nav.showCount","Show the project count next to Menu 1"));
+  p.appendChild(el(`<p class="help" style="margin:-4px 0 12px">The logo also shows in the loader and footer. Header color is in the Colors tab.</p>`));
+  p.appendChild(sec("Browser tab & Google","#top"));
   p.appendChild(text("meta.title","Browser tab title"));p.appendChild(text("meta.description","Google description",{area:true,rows:2,help:"The short line that shows under your site in Google results."}));
   p.appendChild(sec("Hero (top of the page)","#top"));
   p.appendChild(text("hero.word","Big word",{help:"The huge blackletter word. One short word looks best."}));
@@ -279,7 +284,7 @@ function drawText(p){
   p.appendChild(text("clients.openText","Empty-spot text",{area:true,rows:2}));p.appendChild(text("clients.openCta","Empty-spot link text"));
   p.appendChild(sec("Footer","footer"));p.appendChild(text("footer.copyright","Copyright line"))}
 
-const COLORS=[["bg","Page background","Main dark background"],["text","Main text","Most text on the dark background"],["muted","Secondary text","Captions, small labels, film types"],["titles","Section titles","Latest Work, All Films, Clients"],["accent","Hover color","Links when the mouse is over them"],["heroBg","Hero color","The big red area at the top"],["heroWord","Big hero word","The blackletter word in the hero"],["heroText","Hero text","Headline, clock and status in the hero"],["aboutBg","About background","The light About section"],["aboutText","About text","Text inside the About section"],["dot","Status dot","The little blinking dot"]];
+const COLORS=[["nav","Header (logo & menu)","Turns to the About text color over the light About section"],["bg","Page background","Main dark background"],["text","Main text","Most text on the dark background"],["muted","Secondary text","Captions, small labels, film types"],["titles","Section titles","Latest Work, All Films, Clients"],["accent","Hover color","Links when the mouse is over them"],["heroBg","Hero color","The big red area at the top"],["heroWord","Big hero word","The blackletter word in the hero"],["heroText","Hero text","Headline, clock and status in the hero"],["aboutBg","About background","The light About section"],["aboutText","About text","Text inside the About section"],["dot","Status dot","The little blinking dot"]];
 function drawColors(p){
   p.appendChild(el(`<p class="help" style="margin-bottom:14px">Click a swatch to pick a color, or paste a hex code like <code>#ff1e0f</code>. The preview updates as you pick.</p>`));
   COLORS.forEach(([k,n,h])=>p.appendChild(color(k,n,h)));

@@ -14,7 +14,7 @@
    PICTURE: the AI film frames, curved like screens, plus a blackletter name melting into a red glow.
    COLOUR and TYPE: all colours come from content.js (theme); Geist light titles, Geist Mono labels, blackletter wordmark.
    LAYOUT: hero, latest work, about, films index, client wall, contact, footer wordmark. Every word lives in content.js. */
-:root{color-scheme:dark;--bg:#0f0000;--text:#fff;--muted:#938c8c;--accent:#e5524a;--heroBg:#ff1e0f;--heroWord:#fff;--heroText:#fff;--titles:#fff;--aboutBg:#f6efed;--aboutText:#0f0000;--dot:#ff1e0f;
+:root{color-scheme:dark;--bg:#0f0000;--text:#fff;--muted:#938c8c;--accent:#e5524a;--heroBg:#ff1e0f;--heroWord:#fff;--heroText:#fff;--titles:#fff;--aboutBg:#f6efed;--aboutText:#0f0000;--dot:#ff1e0f;--nav:#fff;
 --rule:color-mix(in srgb,var(--text) 12%,transparent);
 --font:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--bl:"UnifrakturMaguntia","Old English Text MT",serif;
 --g:clamp(18px,2.8vw,40px);--title:clamp(3.25rem,7.4vw,8.75rem);--colw:min(52vw,92svh);--ease:cubic-bezier(.18,.66,.18,1)}
@@ -45,7 +45,9 @@ img{display:block;max-width:100%}
 #loader .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--heroBg);width:0}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);mix-blend-mode:difference;color:#fff}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);color:var(--nav);transition:color .3s}
+nav.light{color:var(--aboutText)}
+nav.hide-count sup{display:none}
 .logo{font:26px/.72 var(--bl);display:block}
 .logo span{display:block;padding-left:.5em}
 nav ul{display:flex;gap:clamp(18px,3vw,44px);list-style:none;margin:0;padding:0}
@@ -188,9 +190,9 @@ footer .logo{font-size:clamp(56px,9vw,130px);line-height:.72}
 <nav>
   <a class="logo" href="#top" aria-label="Home"><span data-t="logo.top" style="padding:0;display:block"></span><span data-t="logo.bottom"></span></a>
   <ul>
-    <li><a href="#work">work<sup id="count"></sup></a></li>
-    <li><a href="#about">about</a></li>
-    <li><a href="#contact">contact</a></li>
+    <li><a href="#work"><span data-t="nav.work" data-d="work"></span><sup id="count"></sup></a></li>
+    <li><a href="#about" data-t="nav.about" data-d="about"></a></li>
+    <li><a href="#contact" data-t="nav.contact" data-d="contact"></a></li>
   </ul>
 </nav>
 
@@ -292,7 +294,9 @@ function render(site){
   S=site;const T=site.theme||{},r=document.documentElement.style;
   for(const k in T)if(T[k])r.setProperty("--"+k,T[k]);
   if(site.meta){document.title=site.meta.title||document.title;const m=document.querySelector('meta[name=description]');if(m&&site.meta.description)m.content=site.meta.description}
-  document.querySelectorAll("[data-t]").forEach(el=>{el.innerHTML=br(get(site,el.dataset.t))});
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=get(site,el.dataset.t);el.innerHTML=br(v==null||v===""?(el.dataset.d||""):v)});
+  if(!T.nav)r.setProperty("--nav",T.text||"#fff");
+  document.querySelector("nav").classList.toggle("hide-count",get(site,"nav.showCount")===false);
   const P=(site.projects||[]).filter(p=>p&&p.client);
   $("count").textContent="("+P.length+")";
   $("status").style.display=$("status2").style.display=site.hero&&site.hero.showStatus===false?"none":"";
@@ -325,7 +329,7 @@ function render(site){
   $("social").innerHTML=(c.social||[]).map(s=>`<a href="${esc(url(s.url))}" ${ext}>${esc(s.label)} ↗</a>`).join("");
   $("services").innerHTML=(c.services||[]).map(s=>`<span class="li">${esc(s)}</span>`).join("");
   $("now").innerHTML=(c.now||[]).map(x=>`<a href="${esc(url(x.link))}" ${ext}>${x.image?`<img src="${esc(url(x.image))}" alt="" loading="lazy">`:"<span></span>"}<div><span class="mono">${esc(x.label)}</span><b>${esc(x.title)}</b><span class="muted">${esc(x.sub)}</span></div></a>`).join("");
-  tick();setupCards();
+  tick();setupCards();navTone();
   document.querySelectorAll(".rv").forEach(el=>{if(PREVIEW||reduce)el.classList.add("in");else io.observe(el)});
 }
 
@@ -335,6 +339,11 @@ function tick(){const tz=get(S||{},"hero.timezone")||"Africa/Cairo";let t="--:--
     g=(new Intl.DateTimeFormat("en-GB",{timeZone:tz,timeZoneName:"short"}).formatToParts(new Date()).find(p=>p.type==="timeZoneName")||{}).value||""}catch(e){}
   document.querySelectorAll(".clock").forEach(e=>e.textContent=t);$("gmt").textContent=g}
 setInterval(tick,15000);
+
+/* header turns dark over the light About section */
+const navEl=document.querySelector("nav");
+const navTone=()=>{const a=$("about").getBoundingClientRect(),y=navEl.offsetHeight/2;navEl.classList.toggle("light",a.top<=y&&a.bottom>=y)};
+addEventListener("scroll",navTone,{passive:true});addEventListener("resize",navTone);
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
