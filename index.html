@@ -293,6 +293,15 @@ const url=v=>{const s=String(v||"").trim();return /^(https?:|mailto:|tel:|data:i
 const get=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
 let S=null, cards=[];
 
+/* About numbers: counted from the projects unless set to "manual" */
+const statAuto=s=>s.auto!=null?s.auto:(/film|project|work/i.test(s.label||"")?"films":/brand|client/i.test(s.label||"")?"brands":/market|countr/i.test(s.label||"")?"markets":"manual");
+function statValue(s,P){const a=statAuto(s);
+  if(a==="films")return String(P.length);
+  if(a==="brands")return String(new Set(P.map(p=>String(p.client).trim().toLowerCase())).size);
+  if(a==="markets"){const m=[];P.forEach(p=>String(p.market||"").split(/[,·/|]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!m.some(y=>y.toLowerCase()===x.toLowerCase()))m.push(x)}));return m.length?m.join(" · "):(s.value||"")}
+  return s.value||""}
+window.statValue=statValue;window.statAuto=statAuto;
+
 function render(site){
   S=site;const T=site.theme||{},r=document.documentElement.style;
   for(const k in T)if(T[k])r.setProperty("--"+k,T[k]);
@@ -321,7 +330,7 @@ function render(site){
   /* about */
   const a=site.about||{};
   $("aboutText").innerHTML=br(a.text).replace("{photo}",a.photo?`<span class="ava"><img src="${esc(url(a.photo))}" alt=""></span>`:"");
-  $("stats").innerHTML=(a.stats||[]).map(s=>`<div><b data-s="about.statValue">${esc(s.value)}</b><span class="mono" data-s="about.statLabel">${esc(s.label)}</span></div>`).join("");
+  $("stats").innerHTML=(a.stats||[]).map(s=>`<div><b data-s="about.statValue">${esc(statValue(s,P))}</b><span class="mono" data-s="about.statLabel">${esc(s.label)}</span></div>`).join("");
   $("stats").style.gridTemplateColumns=`repeat(${Math.max(1,(a.stats||[]).length)},minmax(0,1fr))`;
   /* contact */
   const c=site.contact||{},em=c.email||"";

@@ -391,6 +391,27 @@ function compress(file,keepAlpha){return new Promise((res,rej)=>{const u=URL.cre
     const x=c.getContext("2d");if(!keepAlpha){x.fillStyle="#000";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(keepAlpha?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.86))};
   im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 
+
+/* About numbers: automatic (from Projects) or typed by hand */
+const AUTO=[["films","Automatic — number of films"],["brands","Automatic — number of brands"],["markets","Automatic — markets from projects"],["manual","Typed by hand"]];
+const statAuto=s=>s.auto!=null?s.auto:(/film|project|work/i.test(s.label||"")?"films":/brand|client/i.test(s.label||"")?"brands":/market|countr/i.test(s.label||"")?"markets":"manual");
+function statNow(s){const P=(S.projects||[]).filter(p=>p&&p.client),a=statAuto(s);
+  if(a==="films")return String(P.length);if(a==="brands")return String(new Set(P.map(p=>String(p.client).trim().toLowerCase())).size);
+  if(a==="markets"){const m=[];P.forEach(p=>String(p.market||"").split(/[,·/|]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!m.some(y=>y.toLowerCase()===x.toLowerCase()))m.push(x)}));return m.length?m.join(" · "):null}
+  return s.value||""}
+function statsList(){const w=el(`<div class="f"><div></div><button type="button" class="btn small ghost">+ Add number</button></div>`),box=w.firstElementChild,arr=()=>S.about.stats||(S.about.stats=[]);
+  arr().forEach((st,i)=>{const s=el(`<div class="sub"><div class="x"><button type="button" class="btn small ghost" aria-label="Move up">↑</button><button type="button" class="btn small ghost" aria-label="Move down">↓</button><button type="button" class="btn small ghost danger" aria-label="Remove">×</button></div></div>`);
+    const [up,dn,x]=s.firstElementChild.children;up.onclick=()=>{move(arr(),i,-1);changed(true)};dn.onclick=()=>{move(arr(),i,1);changed(true)};x.onclick=()=>{arr().splice(i,1);changed(true)};
+    const id=uid(),sel=el(`<div class="f"><label for="${id}">Number</label><select id="${id}">${AUTO.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select><p class="help"></p></div>`);
+    const se=sel.querySelector("select"),hp=sel.querySelector(".help");se.value=statAuto(st);
+    const man=text(`about.stats.${i}.value`,"",{});const mi=man.querySelector("input");
+    const paint=()=>{const a=statAuto(st),v=statNow(st);man.hidden=!(a==="manual"||(a==="markets"&&v==null));
+      man.querySelector("label").textContent=a==="markets"?"Shown until your projects have a Market":"Number";
+      hp.innerHTML=a==="manual"?"":(v==null?"No project has a Market yet — add one in <b>Projects</b>.":`Shows now: <b>${esc(v)}</b>`)};
+    se.addEventListener("change",()=>{st.auto=se.value;paint();changed()});mi.addEventListener("input",paint);
+    s.appendChild(sel);s.appendChild(man);s.appendChild(text(`about.stats.${i}.label`,"Label"));paint();box.appendChild(s)});
+  w.lastElementChild.onclick=()=>{arr().push({auto:"manual",value:"0",label:"Label"});changed(true)};return w}
+
 /* ---------- sections ---------- */
 const NAV=[["Page",[["site","Site style","#top"],["header","Header","#top"],["hero","Hero","#top"]]],["Sections",[["work","Latest Work","#work"],["projects","Projects","#work"],["about","About","#about"],["films","All Films","#films"],["clients","Clients wall",".clients"],["contact","Contact","#contact"],["footer","Footer","footer"]]],["Account",[["account","Login & publishing",null]]]];
 const GOTO=Object.fromEntries(NAV.flatMap(g=>g[1]).map(x=>[x[0],x[2]]));
@@ -433,6 +454,7 @@ projects(p){head(p,"Projects","Each project is one film. The order here is the o
     if(openCard===i){const b=c.querySelector(".body"),k=`projects.${i}`;
       b.appendChild(text(k+".client","Client / brand",{onInput:hd}));const r=el(`<div class="row2"></div>`);r.appendChild(text(k+".film","Film title (optional)",{onInput:hd}));r.appendChild(text(k+".type","Type",{placeholder:"AI film",onInput:hd}));b.appendChild(r);
       b.appendChild(text(k+".link","Film link",{type:"url",placeholder:"https://…",help:"YouTube, Instagram, Drive or Vimeo."}));
+      b.appendChild(text(k+".market","Market (optional)",{placeholder:"UAE",help:"Country or market, e.g. UAE or KSA. Feeds the Markets number in About."}));
       let g=group("Latest Work card");g.appendChild(toggle(k+".featured","Show as a big card",{redraw:true}));g.appendChild(image(k+".image","Main frame",{help:"A wide still from the film."}));g.appendChild(range(k+".focus","Crop focus (left ↔ right)","Moves the crop if the subject is cut off."));b.appendChild(g);
       g=group("All Films list");g.appendChild(image(k+".tile","Small square",{help:"Logo or close-up, shown 56×56."}));b.appendChild(g);
       g=group("Clients wall");g.appendChild(toggle(k+".inWall","Show in the Clients wall",{redraw:true}));g.appendChild(image(k+".logo","Logo",{logo:true,contain:true,help:"Best: white logo on a transparent PNG. Empty = brand name as text."}));b.appendChild(g)}
@@ -443,7 +465,7 @@ about(p){head(p,"About","The light section with your photo.");
   let g=group("Section colors","#about");g.appendChild(color("aboutBg","Background"));g.appendChild(color("aboutText","Text","Default for all text in this section"));p.appendChild(g);
   g=group("Big paragraph","#about");g.appendChild(text("about.label","Small label",{style:"about.label"}));g.appendChild(text("about.text","Paragraph",{area:true,rows:4,style:"about.text",help:"Write <code>{photo}</code> where your round photo should appear."}));g.appendChild(image("about.photo","Your photo",{help:"Square photo, shown as a small circle."}));p.appendChild(g);
   g=group("Two columns","#about");g.appendChild(text("about.p1","Column 1",{area:true}));g.appendChild(text("about.p2","Column 2",{area:true}));g.appendChild(styleOnly("Columns style","about.columns"));g.appendChild(text("about.cta","Link",{style:"about.cta"}));p.appendChild(g);
-  g=group("Numbers","#about");g.appendChild(objList("about.stats","Numbers",[["text","value","Number"],["text","label","Label"]],{value:"0",label:"Label"},"number"));g.appendChild(styleOnly("Number style","about.statValue"));g.appendChild(styleOnly("Label style","about.statLabel"));p.appendChild(g)},
+  g=group("Numbers","#about","counted from your projects");g.appendChild(statsList());g.appendChild(styleOnly("Number style","about.statValue"));g.appendChild(styleOnly("Label style","about.statLabel"));p.appendChild(g)},
 films(p){head(p,"All Films","The list of every project. Items come from <b>Projects</b>.");
   let g=group("Title","#films");g.appendChild(text("films.title","Section title",{style:"films.title"}));p.appendChild(g);
   g=group("List rows","#films");g.appendChild(styleOnly("Client name","films.client"));g.appendChild(styleOnly("Film title","films.sub"));g.appendChild(styleOnly("Type (right side)","films.type"));p.appendChild(g);
