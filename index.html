@@ -46,7 +46,10 @@ img{display:block;max-width:100%}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);color:var(--nav);transition:color .3s}
-nav.light{color:var(--aboutText)}
+nav.light{color:var(--navLight,var(--aboutText))}
+nav .logo{color:var(--navLogo,inherit)}nav ul{color:var(--navMenu,inherit)}
+nav.light .logo,nav.light ul{color:var(--navLight,var(--aboutText))}
+.hero h1 .blk{display:block}
 nav.hide-count sup{display:none}
 .logo{font:26px/.72 var(--bl);display:block}
 .logo span{display:block;padding-left:.5em}
@@ -181,15 +184,15 @@ footer .logo{font-size:clamp(56px,9vw,130px);line-height:.72}
 <body class="loading">
 
 <div id="loader" aria-hidden="true">
-  <div class="mark"><span data-t="logo.top"></span><span data-t="logo.bottom" style="display:block;transform:translateX(.45em)"></span></div>
+  <div class="mark" data-s="logo"><span data-t="logo.top"></span><span data-t="logo.bottom" style="display:block;transform:translateX(.45em)"></span></div>
   <div class="mono">Loading…</div>
   <div class="pct"><span id="pct">000</span><sup>%</sup></div>
   <div class="bar" id="bar"></div>
 </div>
 
 <nav>
-  <a class="logo" href="#top" aria-label="Home"><span data-t="logo.top" style="padding:0;display:block"></span><span data-t="logo.bottom"></span></a>
-  <ul>
+  <a class="logo" href="#top" aria-label="Home" data-s="logo"><span data-t="logo.top" style="padding:0;display:block"></span><span data-t="logo.bottom"></span></a>
+  <ul data-s="menu">
     <li><a href="#work"><span data-t="nav.work" data-d="work"></span><sup id="count"></sup></a></li>
     <li><a href="#about" data-t="nav.about" data-d="about"></a></li>
     <li><a href="#contact" data-t="nav.contact" data-d="contact"></a></li>
@@ -198,11 +201,11 @@ footer .logo{font-size:clamp(56px,9vw,130px);line-height:.72}
 
 <header class="hero" id="top">
   <div class="bg" id="bg"></div>
-  <p class="word" aria-hidden="true" data-t="hero.word"></p>
+  <p class="word" aria-hidden="true" data-t="hero.word" data-s="hero.word"></p>
   <div class="blob"></div><div class="blob b2"></div>
   <div class="foot">
-    <h1><span data-t="hero.headline"></span><br><span data-t="hero.sub"></span></h1>
-    <div class="when mono">
+    <h1><span class="blk" data-t="hero.headline" data-s="hero.headline"></span><span class="blk" data-t="hero.sub" data-s="hero.sub"></span></h1>
+    <div class="when mono" data-s="hero.meta">
       <div><span class="clock">--:--</span> <span id="gmt"></span> <span data-t="hero.city"></span></div>
       <div id="status"><span class="dot"></span><span data-t="hero.status"></span></div>
     </div>
@@ -210,24 +213,24 @@ footer .logo{font-size:clamp(56px,9vw,130px);line-height:.72}
 </header>
 
 <section class="work pad" id="work" aria-labelledby="wt">
-  <div class="whead"><h2 class="title rv" id="wt" data-t="work.title"></h2><a class="pill mono" href="#films" data-t="work.showAll"></a></div>
+  <div class="whead"><h2 class="title rv" id="wt" data-t="work.title" data-s="work.title"></h2><a class="pill mono" href="#films" data-t="work.showAll" data-s="work.showAll"></a></div>
   <div id="projects"></div>
 </section>
 <div id="cursor" class="mono">Watch the film ↗</div>
 
 <section class="about pad" id="about">
-  <p class="mono" data-t="about.label"></p>
-  <p class="big rv" id="aboutText"></p>
+  <p class="mono" data-t="about.label" data-s="about.label"></p>
+  <p class="big rv" id="aboutText" data-s="about.text"></p>
   <div class="acols rv">
-    <a class="arrow-link mono" href="#contact" data-t="about.cta"></a>
-    <p data-t="about.p1"></p>
-    <p data-t="about.p2"></p>
+    <a class="arrow-link mono" href="#contact" data-t="about.cta" data-s="about.cta"></a>
+    <p data-t="about.p1" data-s="about.columns"></p>
+    <p data-t="about.p2" data-s="about.columns"></p>
     <div class="stats" id="stats"></div>
   </div>
 </section>
 
 <section class="films pad" id="films">
-  <h2 class="title rv" data-t="films.title"></h2>
+  <h2 class="title rv" data-t="films.title" data-s="films.title"></h2>
   <div>
     <ul class="rows" id="rows"></ul>
     <div class="also" id="make"></div>
@@ -235,39 +238,39 @@ footer .logo{font-size:clamp(56px,9vw,130px);line-height:.72}
 </section>
 
 <section class="clients pad" aria-labelledby="ct">
-  <div class="chead"><h2 class="title rv" id="ct" data-t="clients.title"></h2><p data-t="clients.text"></p></div>
+  <div class="chead"><h2 class="title rv" id="ct" data-t="clients.title" data-s="clients.title"></h2><p data-t="clients.text" data-s="clients.text"></p></div>
   <div class="wall" id="wall"></div>
 </section>
 
 <section class="contact pad" id="contact">
   <div class="glow"></div>
-  <p class="mono muted" data-t="contact.label"></p>
-  <a class="mail rv" id="mail"></a>
-  <div class="ctas mono">
+  <p class="mono muted" data-t="contact.label" data-s="contact.label"></p>
+  <a class="mail rv" id="mail" data-s="contact.email"></a>
+  <div class="ctas mono" data-s="contact.buttons">
     <a class="arrow-link" id="start" data-t="contact.startCta"></a>
     <button class="arrow-link mono" id="copy" type="button" data-t="contact.copyCta"></button>
   </div>
   <div class="ccols">
     <div>
-      <h4>Contact</h4>
-      <p class="open-big" id="status2"><span class="dot"></span><span data-t="hero.status"></span></p>
-      <a id="mail2"></a>
-      <a id="tel"></a>
+      <h4 data-t="contact.headContact" data-d="Contact" data-s="contact.headings"></h4>
+      <p class="open-big" id="status2" data-s="contact.status"><span class="dot"></span><span data-t="hero.status"></span></p>
+      <a id="mail2" data-s="contact.links"></a>
+      <a id="tel" data-s="contact.links"></a>
     </div>
     <div>
-      <h4>Social</h4>
-      <div id="social"></div>
-      <h4 style="margin-top:28px">Services</h4>
-      <div id="services"></div>
+      <h4 data-t="contact.headSocial" data-d="Social" data-s="contact.headings"></h4>
+      <div id="social" data-s="contact.links"></div>
+      <h4 style="margin-top:28px" data-t="contact.headServices" data-d="Services" data-s="contact.headings"></h4>
+      <div id="services" data-s="contact.links"></div>
     </div>
     <div>
-      <h4 data-t="contact.nowLabel"></h4>
+      <h4 data-t="contact.nowLabel" data-s="contact.headings"></h4>
       <div class="now" id="now"></div>
     </div>
   </div>
   <footer>
-    <a class="logo" href="#top" aria-label="Back to top"><span data-t="logo.top" style="padding:0;display:block"></span><span data-t="logo.bottom"></span></a>
-    <div class="fmeta mono">
+    <a class="logo" href="#top" aria-label="Back to top" data-s="footer.logo"><span data-t="logo.top" style="padding:0;display:block"></span><span data-t="logo.bottom"></span></a>
+    <div class="fmeta mono" data-s="footer.meta">
       <span><span data-t="hero.city"></span> <span class="clock">--:--</span></span>
       <span data-t="footer.copyright"></span>
       <a href="#top">Back to top ↑</a>
@@ -303,22 +306,22 @@ function render(site){
   /* latest work */
   const F=P.filter(p=>p.featured&&p.image);
   $("projects").innerHTML=F.length?F.map(p=>{const label=[p.film,p.type].filter(Boolean).join(" — "),img=url(p.image),x=(p.focus??50)+"%";
-    return `<article class="proj"><div class="cap rv"><h3>${esc(p.client)}</h3><p>${esc(label)}</p></div>
+    return `<article class="proj"><div class="cap rv"><h3 data-s="work.client">${esc(p.client)}</h3><p data-s="work.caption">${esc(label)}</p></div>
     <div class="stage"><a class="card" href="${esc(url(p.link))}" ${ext} aria-label="Watch ${esc(p.client)}">
     ${Array.from({length:N},(_,i)=>`<div class="s" style="top:calc(${i*100/N}% - .5px);height:calc(${100/N}% + 1px);background-image:url('${esc(img)}');background-size:auto ${N*100}%;background-position:${x} ${i/(N-1)*100}%"></div>`).join("")}
     <img class="flat" src="${esc(img)}" alt="Frame from the ${esc(p.client)} AI film" loading="lazy" style="object-position:${x} 50%"></a></div><div></div></article>`}).join(""):`<p class="empty">No featured projects yet.</p>`;
   /* films index */
-  $("rows").innerHTML=P.map(p=>`<li><a class="row" href="${esc(url(p.link))}" ${ext}>${p.tile||p.image?`<img src="${esc(url(p.tile||p.image))}" alt="" loading="lazy">`:`<span></span>`}<div><b>${esc(p.client)}</b><span>${esc(p.film||p.type)}</span></div><em>${esc(p.type)} ↗</em></a></li>`).join("");
-  $("make").innerHTML=`<span class="mono muted">${esc(get(site,"films.makeLabel"))}</span>`+(get(site,"films.make")||[]).map(m=>`<span>${esc(m)}</span>`).join("");
+  $("rows").innerHTML=P.map(p=>`<li><a class="row" href="${esc(url(p.link))}" ${ext}>${p.tile||p.image?`<img src="${esc(url(p.tile||p.image))}" alt="" loading="lazy">`:`<span></span>`}<div><b data-s="films.client">${esc(p.client)}</b><span data-s="films.sub">${esc(p.film||p.type)}</span></div><em data-s="films.type">${esc(p.type)} ↗</em></a></li>`).join("");
+  $("make").innerHTML=`<span class="mono muted">${esc(get(site,"films.makeLabel"))}</span>`+(get(site,"films.make")||[]).map(m=>`<span data-s="films.make">${esc(m)}</span>`).join("");
   /* client wall: one cell per client */
   const seen=new Set(),W=P.filter(p=>p.inWall&&!seen.has(p.client)&&seen.add(p.client));
-  $("wall").innerHTML=W.map(p=>`<a class="cell" href="${esc(url(p.link))}" ${ext} aria-label="${esc(p.client)} — watch the film">${p.logo?`<img src="${esc(url(p.logo))}" alt="${esc(p.client)} logo" loading="lazy">`:`<span class="wm">${esc(p.client)}</span>`}<small>${esc(p.client)}<br>${esc(p.type)}</small><i>↗</i></a>`).join("")
-    +`<a class="cell open" href="#contact"><p>${br(get(site,"clients.openText"))}</p><span class="mono muted">${esc(get(site,"clients.openCta"))}</span></a>`;
+  $("wall").innerHTML=W.map(p=>`<a class="cell" href="${esc(url(p.link))}" ${ext} aria-label="${esc(p.client)} — watch the film">${p.logo?`<img src="${esc(url(p.logo))}" alt="${esc(p.client)} logo" loading="lazy">`:`<span class="wm" data-s="clients.name">${esc(p.client)}</span>`}<small>${esc(p.client)}<br>${esc(p.type)}</small><i>↗</i></a>`).join("")
+    +`<a class="cell open" href="#contact"><p data-s="clients.open">${br(get(site,"clients.openText"))}</p><span class="mono muted">${esc(get(site,"clients.openCta"))}</span></a>`;
   const n=W.length,wall=$("wall").style;wall.setProperty("--span",n%4?4-n%4:4);wall.setProperty("--span3",n%3?3-n%3:3);wall.setProperty("--span2",n%2?1:2);
   /* about */
   const a=site.about||{};
   $("aboutText").innerHTML=br(a.text).replace("{photo}",a.photo?`<span class="ava"><img src="${esc(url(a.photo))}" alt=""></span>`:"");
-  $("stats").innerHTML=(a.stats||[]).map(s=>`<div><b>${esc(s.value)}</b><span class="mono">${esc(s.label)}</span></div>`).join("");
+  $("stats").innerHTML=(a.stats||[]).map(s=>`<div><b data-s="about.statValue">${esc(s.value)}</b><span class="mono" data-s="about.statLabel">${esc(s.label)}</span></div>`).join("");
   $("stats").style.gridTemplateColumns=`repeat(${Math.max(1,(a.stats||[]).length)},minmax(0,1fr))`;
   /* contact */
   const c=site.contact||{},em=c.email||"";
@@ -328,10 +331,31 @@ function render(site){
   $("tel").textContent=c.phone||"";$("tel").href="tel:"+String(c.phone||"").replace(/[^\d+]/g,"");
   $("social").innerHTML=(c.social||[]).map(s=>`<a href="${esc(url(s.url))}" ${ext}>${esc(s.label)} ↗</a>`).join("");
   $("services").innerHTML=(c.services||[]).map(s=>`<span class="li">${esc(s)}</span>`).join("");
-  $("now").innerHTML=(c.now||[]).map(x=>`<a href="${esc(url(x.link))}" ${ext}>${x.image?`<img src="${esc(url(x.image))}" alt="" loading="lazy">`:"<span></span>"}<div><span class="mono">${esc(x.label)}</span><b>${esc(x.title)}</b><span class="muted">${esc(x.sub)}</span></div></a>`).join("");
-  tick();setupCards();navTone();
+  $("now").innerHTML=(c.now||[]).map(x=>`<a href="${esc(url(x.link))}" ${ext}>${x.image?`<img src="${esc(url(x.image))}" alt="" loading="lazy">`:"<span></span>"}<div><span class="mono">${esc(x.label)}</span><b data-s="contact.nowTitle">${esc(x.title)}</b><span class="muted">${esc(x.sub)}</span></div></a>`).join("");
+  applyStyles(site);tick();setupCards();navTone();
   document.querySelectorAll(".rv").forEach(el=>{if(PREVIEW||reduce)el.classList.add("in");else io.observe(el)});
 }
+
+
+/* fonts + per-text styles (color / font / size) from content.js "styles" */
+const FONTS={"Geist":["Geist:wght@300;400;500;600;700","sans-serif"],"Geist Mono":["Geist+Mono:wght@400;500","monospace"],"UnifrakturMaguntia":["UnifrakturMaguntia","serif"],"Pirata One":["Pirata+One","serif"],"Inter Tight":["Inter+Tight:wght@300;400;500;600;700","sans-serif"],"Space Grotesk":["Space+Grotesk:wght@300;400;500;600;700","sans-serif"],"Syne":["Syne:wght@400;500;600;700;800","sans-serif"],"Instrument Serif":["Instrument+Serif:ital@0;1","serif"],"Playfair Display":["Playfair+Display:wght@400;500;600;700","serif"],"Anton":["Anton","sans-serif"],"Bebas Neue":["Bebas+Neue","sans-serif"],"Mrs Saint Delafield":["Mrs+Saint+Delafield","cursive"],"Cairo":["Cairo:wght@300;400;500;600;700","sans-serif"],"IBM Plex Sans Arabic":["IBM+Plex+Sans+Arabic:wght@300;400;500;600","sans-serif"]};
+const loadedFonts=new Set(["Geist","Geist Mono","UnifrakturMaguntia"]);
+const stack=f=>FONTS[f]?`"${f}",${FONTS[f][1]}`:"";
+function useFont(f){if(!FONTS[f]||loadedFonts.has(f))return;loadedFonts.add(f);const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+FONTS[f][0]+"&display=swap";document.head.appendChild(l)}
+function applyStyles(site){const ST=site.styles||{},nav=document.querySelector("nav"),root=document.documentElement.style,T=site.theme||{};
+  ["--navLogo","--navMenu"].forEach(v=>nav.style.removeProperty(v));
+  root.setProperty("--heroWord",T.heroWord||"#fff");
+  if(T.font){useFont(T.font);root.setProperty("--font",stack(T.font)||"")}
+  document.querySelectorAll("[data-s]").forEach(el=>{el.style.color="";el.style.fontFamily="";el.style.zoom="";el.style.removeProperty("--heroText");
+    const k=el.dataset.s,st=ST[k];if(!st)return;
+    if(st.font){useFont(st.font);el.style.fontFamily=stack(st.font)}
+    if(st.size&&+st.size!==100&&!el.classList.contains("mark"))el.style.zoom=st.size/100;
+    if(!st.color)return;
+    if(k==="logo"&&el.closest("nav"))nav.style.setProperty("--navLogo",st.color);
+    else if(k==="menu")nav.style.setProperty("--navMenu",st.color);
+    else if(k==="hero.word")root.setProperty("--heroWord",st.color);
+    else if(k==="hero.meta"){el.style.setProperty("--heroText",st.color);el.style.color=st.color}
+    else if(k!=="logo")el.style.color=st.color})}
 
 /* clocks */
 function tick(){const tz=get(S||{},"hero.timezone")||"Africa/Cairo";let t="--:--",g="";
