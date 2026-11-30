@@ -1,0 +1,245 @@
+window.SITE = {
+  "meta": {
+    "title": "Ibrahim Hamza — AI Creative Director",
+    "description": "Ibrahim Hamza — AI Creative Director in Cairo. Cinematic brand films, visuals and jingles made with AI for brands across the UAE and KSA."
+  },
+  "theme": {
+    "bg": "#0f0000",
+    "text": "#ffffff",
+    "muted": "#938c8c",
+    "accent": "#e5524a",
+    "heroBg": "#ff1e0f",
+    "heroWord": "#ffffff",
+    "heroText": "#ffffff",
+    "titles": "#ffffff",
+    "aboutBg": "#f6efed",
+    "aboutText": "#0f0000",
+    "dot": "#ff1e0f"
+  },
+  "logo": {
+    "top": "Ibrahim",
+    "bottom": "Hamza"
+  },
+  "hero": {
+    "word": "Hamza",
+    "headline": "Ibrahim Hamza — AI Creative Director.",
+    "sub": "I direct cinematic brand films, visuals and jingles, made with AI.",
+    "city": "Cairo, Egypt",
+    "timezone": "Africa/Cairo",
+    "showStatus": true,
+    "status": "Open to new projects."
+  },
+  "work": {
+    "title": "Latest Work",
+    "showAll": "Show all →"
+  },
+  "projects": [
+    {
+      "client": "Saudi Journey Museum",
+      "film": "The Great Saudi Journey",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1_Uh9Qq5M_zX-h5pTUzYg2-kuUlURflBH/view",
+      "image": "assets/saudi.jpg",
+      "focus": 50,
+      "tile": "assets/t-saudi.jpg",
+      "logo": "",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "UAE Space Agency",
+      "film": "Film 01",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/116F06rkZh6wtX_2x-wpHc8O01JZd_mlF/view",
+      "image": "assets/space1.jpg",
+      "focus": 50,
+      "tile": "assets/t-space.jpg",
+      "logo": "assets/w-space.png",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "Federal Tax Authority",
+      "film": "",
+      "type": "AI film",
+      "link": "https://www.instagram.com/reel/DWEmv0RO2sl/",
+      "image": "assets/fta.jpg",
+      "focus": 50,
+      "tile": "assets/t-fta.jpg",
+      "logo": "assets/w-fta.png",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "42 Abu Dhabi",
+      "film": "",
+      "type": "AI film",
+      "link": "https://youtu.be/3ie9JHQLUXk",
+      "image": "assets/42.jpg",
+      "focus": 62,
+      "tile": "assets/t-42.jpg",
+      "logo": "assets/w-42.png",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "Aani",
+      "film": "Eid with Aani",
+      "type": "AI film",
+      "link": "https://www.instagram.com/reel/DWBvYIujM21/",
+      "image": "assets/aani.jpg",
+      "focus": 50,
+      "tile": "assets/t-aani.jpg",
+      "logo": "assets/w-aani.png",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "Mubadala",
+      "film": "",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1Cme8h-tKsvJ6iUT1rYoIJoNOD7SDikx2/view",
+      "image": "assets/mubadala.jpg",
+      "focus": 40,
+      "tile": "assets/t-mubadala.jpg",
+      "logo": "assets/w-mubadala.png",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "UAE Space Agency",
+      "film": "Film 02",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1nU3Pm7snitjA0l_nGGnUtdP1VOPhDOEA/view",
+      "image": "assets/space2.jpg",
+      "focus": 50,
+      "tile": "assets/t-space.jpg",
+      "logo": "assets/w-space.png",
+      "featured": true,
+      "inWall": false
+    },
+    {
+      "client": "Emirates NBD",
+      "film": "The Power. Behind.",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1lBlstcVt_mZOKbKIRFmj-FolsSeZR7b1/view",
+      "image": "",
+      "focus": 50,
+      "tile": "assets/t-enbd.jpg",
+      "logo": "assets/w-enbd.png",
+      "featured": false,
+      "inWall": true
+    },
+    {
+      "client": "NG9 Holding",
+      "film": "Ramadan Greeting",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1mtkUTj4x8sMj-alCdupSKMOqhN13wwcE/view",
+      "image": "",
+      "focus": 50,
+      "tile": "assets/t-ng9.jpg",
+      "logo": "assets/w-ng9.png",
+      "featured": false,
+      "inWall": true
+    },
+    {
+      "client": "9 Yards Communications",
+      "film": "The Jingle",
+      "type": "AI jingle",
+      "link": "https://drive.google.com/file/d/1HGGbsrl9uq1JN-SzYlLuXamL_Akgcv7z/view",
+      "image": "",
+      "focus": 50,
+      "tile": "assets/t-9yards.jpg",
+      "logo": "assets/w-9yards.png",
+      "featured": false,
+      "inWall": true
+    },
+    {
+      "client": "GMC",
+      "film": "We Are Professional Grade",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/17XmSdtDQCxUpYcUhjRJ6GZCNhXMfzZTn/view",
+      "image": "",
+      "focus": 50,
+      "tile": "assets/t-gmc.jpg",
+      "logo": "assets/w-gmc.png",
+      "featured": false,
+      "inWall": true
+    }
+  ],
+  "about": {
+    "label": "About me",
+    "text": "I’m Ibrahim {photo} — an AI Creative Director turning brand ideas into cinematic films, visuals and jingles for brands across the UAE and KSA.",
+    "photo": "assets/portrait.jpg",
+    "cta": "Let’s talk →",
+    "p1": "My roots are in advertising and storytelling, so every project starts with an idea — not with a prompt.",
+    "p2": "Then I direct the AI frame by frame until it feels real, local and unmistakably on-brand.",
+    "stats": [
+      {
+        "value": "11",
+        "label": "AI films"
+      },
+      {
+        "value": "10",
+        "label": "Brands"
+      },
+      {
+        "value": "UAE · KSA",
+        "label": "Markets"
+      }
+    ]
+  },
+  "films": {
+    "title": "All Films",
+    "makeLabel": "What I make",
+    "make": [
+      "AI brand films",
+      "AI visuals",
+      "AI jingles"
+    ]
+  },
+  "clients": {
+    "title": "Clients",
+    "text": "Brands I’ve made AI films and jingles for — from national institutions to banks and agencies.",
+    "openText": "This spot’s\nopen.",
+    "openCta": "Let’s talk ↗"
+  },
+  "contact": {
+    "label": "Let’s create together",
+    "email": "ibrahimhhamza96@gmail.com",
+    "phone": "01069219004",
+    "startCta": "Start a project →",
+    "copyCta": "Copy email",
+    "social": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/Ibrahiminho96"
+      }
+    ],
+    "services": [
+      "AI brand films",
+      "AI visuals",
+      "AI jingles"
+    ],
+    "nowLabel": "Now showing",
+    "now": [
+      {
+        "label": "▶ Now playing",
+        "title": "The Great Saudi Journey",
+        "sub": "Saudi Journey Museum",
+        "image": "assets/saudi.jpg",
+        "link": "https://drive.google.com/file/d/1_Uh9Qq5M_zX-h5pTUzYg2-kuUlURflBH/view"
+      },
+      {
+        "label": "Up next",
+        "title": "Eid with Aani",
+        "sub": "Aani",
+        "image": "assets/aani.jpg",
+        "link": "https://www.instagram.com/reel/DWBvYIujM21/"
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Ibrahim Hamza"
+  }
+};

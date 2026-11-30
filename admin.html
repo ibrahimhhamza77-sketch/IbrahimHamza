@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site panel — Ibrahim Hamza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0707;--panel:#140c0c;--field:#1d1414;--line:rgba(255,255,255,.1);--text:#f6efed;--muted:#9b9090;--red:#ff3b2a;--ok:#3ccf7e;--warn:#ffb020;--font:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--font);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.top h1{margin:0;font-size:15px;font-weight:600;margin-right:auto}
+.top h1 span{color:var(--muted);font-weight:400}
+.state{font:500 12px var(--mono);padding:6px 10px;border-radius:999px;background:var(--field);color:var(--muted);white-space:nowrap}
+.state.dirty{color:var(--warn)}.state.ok{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--field);text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn:hover{border-color:rgba(255,255,255,.3)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.small{min-height:32px;padding:0 10px;font-size:13px}
+.btn.ghost{background:transparent}
+.btn.danger{color:#ff8a80}
+.btn:disabled{opacity:.5;cursor:wait}
+/* layout */
+.main{display:grid;grid-template-columns:460px minmax(0,1fr);min-height:0}
+.side{display:grid;grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--line);background:var(--panel);min-height:0}
+.tabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;background:none;border:0;padding:9px 6px;border-radius:7px;color:var(--muted);font-weight:500;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--field);color:var(--text)}
+.pane{overflow-y:auto;padding:16px 16px 80px}
+.stagebox{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.ptools{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.ptools .hint{margin-left:auto;color:var(--muted);font-size:12px}
+.seg button{background:var(--field);border:1px solid var(--line);padding:6px 12px;color:var(--muted)}
+.seg button:first-child{border-radius:7px 0 0 7px}.seg button:last-child{border-radius:0 7px 7px 0;border-left:0}
+.seg button[aria-pressed=true]{color:var(--text);background:#2a1d1d}
+.framewrap{display:grid;place-items:start center;overflow:auto;background:#050303;min-height:0}
+#pv{width:100%;height:100%;border:0;background:#0f0000;transition:width .3s}
+#pv.mobile{width:390px;height:844px;max-height:100%;margin-top:16px;border-radius:24px;box-shadow:0 0 0 8px #1d1414}
+/* form */
+h2.sec{font-size:13px;font-weight:600;margin:26px 0 10px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+h2.sec:first-child{margin-top:0;border-top:0;padding-top:0}
+h2.sec small{color:var(--muted);font-weight:400}
+.f{display:grid;gap:5px;margin-bottom:12px}
+.f>label,.lbl{font-size:12px;color:var(--muted);font-weight:500}
+.f .help,.help{font-size:12px;color:var(--muted);margin:0}
+input[type=text],input[type=url],input[type=email],input[type=password],textarea,select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:15px}
+textarea{min-height:76px;resize:vertical;line-height:1.4}
+input:focus,textarea:focus,select:focus{border-color:rgba(255,255,255,.35);outline:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.toggle{display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;user-select:none}
+.toggle input{appearance:none;width:38px;height:22px;border-radius:999px;background:#3a2b2b;position:relative;flex:none;transition:background .2s;cursor:pointer}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle input:checked{background:var(--red)}.toggle input:checked::after{transform:translateX(16px)}
+.img{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}
+.thumb{width:84px;height:56px;border-radius:6px;background:var(--field) center/cover no-repeat;border:1px solid var(--line)}
+.thumb.contain{background-size:contain;background-color:#2a1d1d}
+.img .acts{display:flex;gap:6px;flex-wrap:wrap}
+.img .path{font:500 11px var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
+.color{display:grid;grid-template-columns:44px minmax(0,1fr) 110px;gap:10px;align-items:center;margin-bottom:10px}
+.color input[type=color]{width:44px;height:38px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.color b{font-weight:500;display:block}.color span{font-size:12px;color:var(--muted)}
+.color input[type=text]{font:500 13px var(--mono);padding:8px}
+range,input[type=range]{width:100%;accent-color:var(--red)}
+/* project cards */
+.card{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#170f0f}
+.card .head{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;cursor:pointer}
+.card .head .thumb{width:56px;height:38px}
+.card .head b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .head small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tools{display:flex;gap:4px}
+.card .tools button{width:32px;height:32px;border-radius:7px;border:1px solid var(--line);background:var(--field);display:grid;place-items:center;font-size:14px}
+.card .tools button.del.armed{background:#5a1610;border-color:#ff5544;width:auto;padding:0 8px;font-size:12px}
+.card .body{padding:4px 12px 8px;border-top:1px solid var(--line);display:none}
+.card.open .body{display:block}
+.badges{display:flex;gap:4px;margin-top:3px}
+.badge{font:500 10px var(--mono);padding:2px 6px;border-radius:4px;background:#2a1d1d;color:var(--muted)}
+.badge.on{background:rgba(255,59,42,.18);color:#ff8a80}
+.sub{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:#170f0f;position:relative}
+.sub .x{position:absolute;top:6px;right:6px}
+.listrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;margin-bottom:6px}
+.note{padding:12px;border-radius:8px;background:#1d1414;border:1px solid var(--line);margin-bottom:14px;font-size:13px}
+.note.warn{border-color:rgba(255,176,32,.5)}
+.note.err{border-color:rgba(255,85,68,.6);color:#ffb4ab}
+.note.good{border-color:rgba(60,207,126,.5)}
+.note>b{display:block;margin-bottom:4px}
+.note .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+code{font:500 12px var(--mono);background:var(--field);padding:1px 5px;border-radius:4px}
+ol.steps{padding-left:18px;margin:6px 0 0;color:var(--muted);font-size:13px}ol.steps li{margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);background:var(--text);color:#111;padding:10px 16px;border-radius:999px;font-weight:500;transition:transform .3s;z-index:9;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){body{overflow:auto;grid-template-rows:auto auto}.main{grid-template-columns:minmax(0,1fr)}.side{max-height:none}.pane{overflow:visible}.stagebox{height:80vh}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Site panel <span>· Ibrahim Hamza</span></h1>
+  <span class="state" id="state">Loading…</span>
+  <a class="btn" href="./" target="_blank" rel="noopener">View site ↗</a>
+  <button class="btn primary" id="publish" type="button">Publish</button>
+</header>
+<div class="main">
+  <aside class="side">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="pane" id="pane"></div>
+  </aside>
+  <section class="stagebox">
+    <div class="ptools">
+      <div class="seg"><button type="button" id="vd" aria-pressed="true">Desktop</button><button type="button" id="vm" aria-pressed="false">Mobile</button></div>
+      <span class="hint">Live preview — changes show instantly. Visitors see them after you press Publish.</span>
+    </div>
+    <div class="framewrap"><iframe id="pv" title="Live preview" src="index.html?preview=1"></iframe></div>
+  </section>
+</div>
+<div id="toast"></div>
+
+<script>
+{
+/* ---------- state ---------- */
+const DKEY="ih-panel-draft",CKEY="ih-panel-cfg";
+let S=null,BASE="",DEFAULT_THEME=null,tab="projects",openCard=-1;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const guess=(()=>{const h=location.hostname;if(!h.endsWith(".github.io"))return{};const seg=location.pathname.split("/").filter(Boolean)[0];return{owner:h.split(".")[0],repo:seg&&!/\.html?$/.test(seg)?seg:h}})();
+let cfg=Object.assign({owner:"",repo:"",branch:"",token:""},guess,ls.get(CKEY)||{});
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split(".");let a=o;ks.slice(0,-1).forEach((k,i)=>{if(a[k]==null)a[k]=/^\d+$/.test(ks[i+1])?[]:{};a=a[k]});a[ks[ks.length-1]]=v};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
+
+/* ---------- preview ---------- */
+const pv=$("pv");let pvReady=false,pvTimer=0,pvGoto=null;
+addEventListener("message",e=>{if(e.source===pv.contentWindow&&e.data&&e.data.type==="ready"){pvReady=true;push()}});
+pv.addEventListener("load",()=>setTimeout(()=>{pvReady=true;push()},300));
+function push(goto){if(goto)pvGoto=goto;clearTimeout(pvTimer);pvTimer=setTimeout(()=>{if(!pvReady||!S)return;pv.contentWindow.postMessage({type:"site",site:S,goto:pvGoto},"*");pvGoto=null},120)}
+$("vd").onclick=()=>{pv.classList.remove("mobile");$("vd").setAttribute("aria-pressed","true");$("vm").setAttribute("aria-pressed","false")};
+$("vm").onclick=()=>{pv.classList.add("mobile");$("vm").setAttribute("aria-pressed","true");$("vd").setAttribute("aria-pressed","false")};
+
+/* ---------- change tracking ---------- */
+let saveT=0;
+function changed(rerender){updateState();clearTimeout(saveT);saveT=setTimeout(()=>{if(!ls.set(DKEY,S))toast("Draft too big to auto-save — publish soon so you don’t lose new images.")},400);push();if(rerender)draw()}
+function updateState(){const st=$("state"),d=JSON.stringify(S)!==BASE;st.className="state "+(d?"dirty":"ok");st.textContent=d?"Unpublished changes":"Everything published"}
+
+/* ---------- loading content ---------- */
+function parseContent(txt){return JSON.parse(txt.replace(/^[\s\S]*?=\s*/,"").replace(/;\s*$/,""))}
+async function loadFromGitHub(){if(!cfg.token||!cfg.owner||!cfg.repo)return null;
+  const q=cfg.branch?`?ref=${encodeURIComponent(cfg.branch)}`:"";
+  const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/content.js${q}`,{headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
+  if(!r.ok)return null;return parseContent(await r.text())}
+async function loadFromSite(){try{const r=await fetch("content.js?v="+Date.now(),{cache:"no-store"});if(r.ok)return parseContent(await r.text())}catch(e){}
+  return new Promise(res=>{const s=document.createElement("script");s.src="content.js?v="+Date.now();s.onload=()=>res(window.SITE?clone(window.SITE):null);s.onerror=()=>res(null);document.head.appendChild(s)})}
+async function init(){
+  let live=null;try{live=await loadFromGitHub()}catch(e){}
+  if(!live)live=await loadFromSite();
+  if(!live){$("pane").innerHTML=`<div class="note err"><b>Couldn’t read content.js</b>Make sure content.js sits next to admin.html in your repository.</div>`;$("state").textContent="Error";return}
+  BASE=JSON.stringify(live);DEFAULT_THEME=Object.assign({},live.theme);
+  const draft=ls.get(DKEY);S=live;
+  if(draft&&JSON.stringify(draft)!==BASE){S=draft;banner=true}
+  updateState();drawTabs();draw();push();
+}
+let banner=false;
+
+/* ---------- field builders ---------- */
+function el(html){const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstElementChild}
+function text(path,label,o={}){const id="f"+Math.random().toString(36).slice(2,8),v=getP(S,path)??"";
+  const w=el(`<div class="f"><label for="${id}">${esc(label)}</label>${o.area?`<textarea id="${id}" dir="auto" rows="${o.rows||3}"></textarea>`:`<input id="${id}" type="${o.type||"text"}" dir="auto" autocomplete="off">`}${o.help?`<p class="help">${o.help}</p>`:""}</div>`);
+  const i=w.querySelector("input,textarea");i.value=v;if(o.placeholder)i.placeholder=o.placeholder;
+  i.addEventListener("input",()=>{setP(S,path,i.value);changed()});if(o.goto)i.addEventListener("focus",()=>push(o.goto));
+  if(o.onInput)i.addEventListener("input",o.onInput);return w}
+function toggle(path,label,o={}){const w=el(`<label class="toggle"><input type="checkbox"><span>${esc(label)}</span></label>`),i=w.querySelector("input");
+  i.checked=!!getP(S,path);i.addEventListener("change",()=>{setP(S,path,i.checked);changed(o.rerender)});return w}
+function range(path,label,o={}){const id="r"+Math.random().toString(36).slice(2,8);const w=el(`<div class="f"><label for="${id}">${esc(label)} <span></span></label><input id="${id}" type="range" min="0" max="100" step="1">${o.help?`<p class="help">${o.help}</p>`:""}</div>`);
+  const i=w.querySelector("input"),s=w.querySelector("label span");i.value=getP(S,path)??50;s.textContent=i.value+"%";
+  i.addEventListener("input",()=>{setP(S,path,+i.value);s.textContent=i.value+"%";changed()});return w}
+function image(path,label,o={}){const v=getP(S,path)||"";
+  const w=el(`<div class="f"><span class="lbl">${esc(label)}</span><div class="img"><div class="thumb${o.contain?" contain":""}"></div><div><div class="acts"><label class="btn small">Upload<input type="file" accept="image/*" hidden></label>${v?`<button type="button" class="btn small ghost rm">Remove</button>`:""}</div><div class="path"></div></div></div>${o.help?`<p class="help">${o.help}</p>`:""}</div>`);
+  const th=w.querySelector(".thumb"),pa=w.querySelector(".path");
+  const show=x=>{th.style.backgroundImage=x?`url("${x.replace(/"/g,"%22")}")`:"none";pa.textContent=x?(x.startsWith("data:")?"New image — uploads when you publish":x):"No image"};show(v);
+  w.querySelector("input").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+    try{const d=await compress(f,o.logo);setP(S,path,d);show(d);changed(o.rerender);toast("Image added")}catch(err){toast("Couldn’t read that image")}});
+  const rm=w.querySelector(".rm");if(rm)rm.onclick=()=>{setP(S,path,"");changed(true)};return w}
+function color(key,label,help){const v=(S.theme||{})[key]||"#000000";
+  const w=el(`<div class="color"><input type="color" aria-label="${esc(label)}"><div><b>${esc(label)}</b><span>${esc(help)}</span></div><input type="text" spellcheck="false" aria-label="${esc(label)} hex"></div>`);
+  const c=w.querySelector("input[type=color]"),t=w.querySelector("input[type=text]");c.value=toHex(v);t.value=v;
+  c.addEventListener("input",()=>{t.value=c.value;S.theme[key]=c.value;changed()});
+  t.addEventListener("input",()=>{const x=t.value.trim();if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(x)){c.value=toHex(x);S.theme[key]=x;changed()}});return w}
+const toHex=x=>/^#[0-9a-f]{3}$/i.test(x)?"#"+[...x.slice(1)].map(c=>c+c).join(""):(/^#[0-9a-f]{6}$/i.test(x)?x:"#000000");
+function strList(path,label,o={}){const w=el(`<div class="f"><span class="lbl">${esc(label)}</span><div class="items"></div><button type="button" class="btn small ghost add">+ Add</button></div>`);
+  const arr=()=>getP(S,path)||[],box=w.querySelector(".items");
+  arr().forEach((v,i)=>{const r=el(`<div class="listrow"><input type="text" dir="auto"><button type="button" class="btn small ghost" title="Move up">↑</button><button type="button" class="btn small ghost" title="Move down">↓</button><button type="button" class="btn small ghost danger" title="Remove">×</button></div>`);
+    const [inp,up,dn,x]=r.children;inp.value=v;inp.addEventListener("input",()=>{arr()[i]=inp.value;changed()});
+    up.onclick=()=>{move(arr(),i,-1);changed(true)};dn.onclick=()=>{move(arr(),i,1);changed(true)};x.onclick=()=>{arr().splice(i,1);changed(true)};box.appendChild(r)});
+  w.querySelector(".add").onclick=()=>{if(!getP(S,path))setP(S,path,[]);arr().push("");changed(true)};return w}
+function objList(path,label,fields,blank,o={}){const w=el(`<div class="f"><span class="lbl">${esc(label)}</span><div class="items"></div><button type="button" class="btn small ghost add">+ Add ${esc(o.one||"item")}</button></div>`);
+  const arr=()=>getP(S,path)||[],box=w.querySelector(".items");
+  arr().forEach((_,i)=>{const s=el(`<div class="sub"><div class="x" style="display:flex;gap:4px"><button type="button" class="btn small ghost">↑</button><button type="button" class="btn small ghost">↓</button><button type="button" class="btn small ghost danger">×</button></div><div style="height:30px"></div></div>`);
+    const [up,dn,x]=s.querySelector(".x").children;up.onclick=()=>{move(arr(),i,-1);changed(true)};dn.onclick=()=>{move(arr(),i,1);changed(true)};x.onclick=()=>{arr().splice(i,1);changed(true)};
+    fields.forEach(f=>s.appendChild(f[0]==="image"?image(`${path}.${i}.${f[1]}`,f[2],{rerender:false}):text(`${path}.${i}.${f[1]}`,f[2],f[3]||{})));box.appendChild(s)});
+  w.querySelector(".add").onclick=()=>{if(!getP(S,path))setP(S,path,[]);arr().push(clone(blank));changed(true)};return w}
+const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+const sec=(t,goto,small)=>{const h=el(`<h2 class="sec"><span>${esc(t)}</span>${small?`<small>${esc(small)}</small>`:""}</h2>`);if(goto)h.dataset.goto=goto;return h};
+
+/* ---------- images ---------- */
+function compress(file,keepAlpha){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const max=keepAlpha?900:2000,sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");
+    c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext("2d");if(!keepAlpha){x.fillStyle="#000";x.fillRect(0,0,c.width,c.height)}
+    x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(keepAlpha?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.86))};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+
+/* ---------- tabs ---------- */
+const TABS=[["projects","Projects"],["text","Text"],["colors","Colors"],["contact","Contact"],["settings","Settings"]];
+function drawTabs(){$("tabs").innerHTML=TABS.map(([k,n])=>`<button role="tab" type="button" data-k="${k}" aria-selected="${k===tab}">${n}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;drawTabs();draw();$("pane").scrollTop=0;push({projects:"#work",text:"#top",colors:"#top",contact:"#contact"}[tab])})}
+function draw(){const p=$("pane"),y=p.scrollTop;p.innerHTML="";
+  if(banner){const b=el(`<div class="note warn"><b>You have unpublished changes from last time.</b>Keep working on them, or go back to what’s live on the site.<div class="btns"><button class="btn small" type="button">Keep my changes</button><button class="btn small ghost" type="button">Discard them</button></div></div>`);
+    const [k,d]=b.querySelectorAll("button");k.onclick=()=>{banner=false;draw()};d.onclick=()=>{banner=false;S=JSON.parse(BASE);ls.del(DKEY);changed(true)};p.appendChild(b)}
+  ({projects:drawProjects,text:drawText,colors:drawColors,contact:drawContact,settings:drawSettings})[tab](p);
+  p.querySelectorAll("[data-goto]").forEach(h=>{let n=h.nextElementSibling;while(n&&!n.matches("h2.sec")){n.addEventListener("focusin",()=>push(h.dataset.goto));n=n.nextElementSibling}});
+  p.scrollTop=y}
+
+function drawProjects(p){
+  p.appendChild(el(`<p class="help" style="margin-bottom:14px">Each project is one film. Drag order with ↑ ↓ — the order here is the order on the site. Turn on <b>Latest Work</b> to show it as a big card, and <b>Clients wall</b> to show its logo.</p>`));
+  const P=S.projects||(S.projects=[]);
+  P.forEach((pr,i)=>{const c=el(`<div class="card${openCard===i?" open":""}"><div class="head"><div class="thumb"></div><div><b></b><small></small><div class="badges"><span class="badge ${pr.featured?"on":""}">Latest Work</span><span class="badge ${pr.inWall?"on":""}">Clients wall</span></div></div><div class="tools"><button type="button" title="Move up" aria-label="Move up">↑</button><button type="button" title="Move down" aria-label="Move down">↓</button><button type="button" class="del" title="Delete" aria-label="Delete">×</button></div></div><div class="body"></div></div>`);
+    const th=c.querySelector(".head .thumb");th.style.backgroundImage=pr.image||pr.tile?`url("${String(pr.image||pr.tile).replace(/"/g,"%22")}")`:"none";
+    c.querySelector(".head b").textContent=pr.client||"Untitled project";c.querySelector(".head small").textContent=[pr.film,pr.type].filter(Boolean).join(" · ")||"—";
+    c.querySelector(".head").addEventListener("click",e=>{if(e.target.closest(".tools"))return;openCard=openCard===i?-1:i;draw();if(openCard===i)push("#work")});
+    const [up,dn,del]=c.querySelectorAll(".tools button");
+    up.onclick=()=>{move(P,i,-1);if(openCard===i)openCard--;changed(true)};dn.onclick=()=>{move(P,i,1);if(openCard===i)openCard++;changed(true)};
+    del.onclick=()=>{if(del.classList.contains("armed")){P.splice(i,1);openCard=-1;changed(true);toast("Project deleted")}else{del.classList.add("armed");del.textContent="Delete?";setTimeout(()=>{del.classList.remove("armed");del.textContent="×"},3000)}};
+    if(openCard===i){const b=c.querySelector(".body"),base=`projects.${i}`;
+      const head=()=>{c.querySelector(".head b").textContent=pr.client||"Untitled project";c.querySelector(".head small").textContent=[pr.film,pr.type].filter(Boolean).join(" · ")||"—"};
+      b.appendChild(text(base+".client","Client / brand name",{onInput:head}));
+      const r=el(`<div class="row2"></div>`);r.appendChild(text(base+".film","Film title (optional)",{onInput:head}));r.appendChild(text(base+".type","Type",{placeholder:"AI film",onInput:head}));b.appendChild(r);
+      b.appendChild(text(base+".link","Film link",{type:"url",placeholder:"https://…",help:"YouTube, Instagram, Google Drive or Vimeo link. Opens when someone clicks the project."}));
+      b.appendChild(toggle(base+".featured","Show as a big card in Latest Work",{rerender:true}));
+      b.appendChild(image(base+".image","Main frame (big card)",{help:"A wide still from the film. Landscape works best.",rerender:true}));
+      b.appendChild(range(base+".focus","Crop focus (left ↔ right)",{help:"Moves the crop if the subject is cut off in the card."}));
+      b.appendChild(image(base+".tile","Small square (All Films list)",{help:"Logo or close-up, shown 56×56 in the list."}));
+      b.appendChild(toggle(base+".inWall","Show logo in the Clients wall",{rerender:true}));
+      b.appendChild(image(base+".logo","Logo for the Clients wall",{logo:true,contain:true,help:"Best: a white logo on a transparent PNG. Leave empty to show the brand name as text."}))}
+    p.appendChild(c)});
+  const add=el(`<button type="button" class="btn" style="width:100%;margin-top:6px">+ Add project</button>`);
+  add.onclick=()=>{P.push({client:"New project",film:"",type:"AI film",link:"",image:"",focus:50,tile:"",logo:"",featured:true,inWall:true});openCard=P.length-1;changed(true);setTimeout(()=>$("pane").scrollTo({top:1e6,behavior:"smooth"}),50)};
+  p.appendChild(add)}
+
+function drawText(p){
+  p.appendChild(sec("Logo & browser tab","#top"));
+  const r=el(`<div class="row2"></div>`);r.appendChild(text("logo.top","Logo line 1"));r.appendChild(text("logo.bottom","Logo line 2"));p.appendChild(r);
+  p.appendChild(text("meta.title","Browser tab title"));p.appendChild(text("meta.description","Google description",{area:true,rows:2,help:"The short line that shows under your site in Google results."}));
+  p.appendChild(sec("Hero (top of the page)","#top"));
+  p.appendChild(text("hero.word","Big word",{help:"The huge blackletter word. One short word looks best."}));
+  p.appendChild(text("hero.headline","Headline"));p.appendChild(text("hero.sub","Line under the headline",{area:true,rows:2}));
+  const r2=el(`<div class="row2"></div>`);r2.appendChild(text("hero.city","City"));r2.appendChild(text("hero.timezone","Clock time zone",{help:"e.g. Africa/Cairo, Asia/Dubai"}));p.appendChild(r2);
+  p.appendChild(toggle("hero.showStatus","Show the availability line"));p.appendChild(text("hero.status","Availability text"));
+  p.appendChild(sec("Latest Work","#work"));
+  p.appendChild(text("work.title","Section title"));p.appendChild(text("work.showAll","Button text"));
+  p.appendChild(sec("About","#about"));
+  p.appendChild(text("about.label","Small label"));
+  p.appendChild(text("about.text","Big paragraph",{area:true,rows:4,help:"Write <code>{photo}</code> where your round photo should appear."}));
+  p.appendChild(image("about.photo","Your photo",{help:"Square photo, shown as a small circle inside the paragraph."}));
+  p.appendChild(text("about.p1","Text column 1",{area:true}));p.appendChild(text("about.p2","Text column 2",{area:true}));p.appendChild(text("about.cta","Link text"));
+  p.appendChild(objList("about.stats","Numbers",[["text","value","Number"],["text","label","Label"]],{value:"0",label:"Label"},{one:"number"}));
+  p.appendChild(sec("All Films","#films"));
+  p.appendChild(text("films.title","Section title"));p.appendChild(text("films.makeLabel","Label before the list"));p.appendChild(strList("films.make","What you make"));
+  p.appendChild(sec("Clients wall",".clients"));
+  p.appendChild(text("clients.title","Section title"));p.appendChild(text("clients.text","Intro line",{area:true,rows:2}));
+  p.appendChild(text("clients.openText","Empty-spot text",{area:true,rows:2}));p.appendChild(text("clients.openCta","Empty-spot link text"));
+  p.appendChild(sec("Footer","footer"));p.appendChild(text("footer.copyright","Copyright line"))}
+
+const COLORS=[["bg","Page background","Main dark background"],["text","Main text","Most text on the dark background"],["muted","Secondary text","Captions, small labels, film types"],["titles","Section titles","Latest Work, All Films, Clients"],["accent","Hover color","Links when the mouse is over them"],["heroBg","Hero color","The big red area at the top"],["heroWord","Big hero word","The blackletter word in the hero"],["heroText","Hero text","Headline, clock and status in the hero"],["aboutBg","About background","The light About section"],["aboutText","About text","Text inside the About section"],["dot","Status dot","The little blinking dot"]];
+function drawColors(p){
+  p.appendChild(el(`<p class="help" style="margin-bottom:14px">Click a swatch to pick a color, or paste a hex code like <code>#ff1e0f</code>. The preview updates as you pick.</p>`));
+  COLORS.forEach(([k,n,h])=>p.appendChild(color(k,n,h)));
+  const b=el(`<button type="button" class="btn ghost" style="margin-top:10px">Reset to the colors that are live now</button>`);b.onclick=()=>{S.theme=Object.assign({},DEFAULT_THEME);changed(true)};p.appendChild(b)}
+
+function drawContact(p){
+  p.appendChild(sec("Contact section","#contact"));
+  p.appendChild(text("contact.label","Small label"));p.appendChild(text("contact.email","Email",{type:"email"}));p.appendChild(text("contact.phone","Phone"));
+  const r=el(`<div class="row2"></div>`);r.appendChild(text("contact.startCta","Button 1 text"));r.appendChild(text("contact.copyCta","Button 2 text"));p.appendChild(r);
+  p.appendChild(objList("contact.social","Social links",[["text","label","Name"],["text","url","Link",{type:"url",placeholder:"https://…"}]],{label:"Behance",url:"https://"},{one:"link"}));
+  p.appendChild(strList("contact.services","Services"));
+  p.appendChild(sec("Now showing","#contact"));p.appendChild(text("contact.nowLabel","Column title"));
+  p.appendChild(objList("contact.now","Featured films",[["text","label","Small label"],["text","title","Title"],["text","sub","Client"],["image","image","Poster image"],["text","link","Link",{type:"url"}]],{label:"Up next",title:"",sub:"",image:"",link:""},{one:"film"}))}
+
+function drawSettings(p){
+  const ok=cfg.token&&cfg.owner&&cfg.repo;
+  p.appendChild(el(`<div class="note ${ok?"good":"warn"}"><b>${ok?"Ready to publish":"One-time setup"}</b>${ok?`Publishing to <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code>.`:"The panel saves your changes straight into your GitHub repository. It needs a GitHub token once:"}
+  ${ok?"":`<ol class="steps"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token ↗</a></li><li>Name it “site panel”, set an expiration.</li><li>Repository access → <b>Only select repositories</b> → pick your site repo.</li><li>Permissions → Repository → <b>Contents: Read and write</b>.</li><li>Generate, copy the token, paste it below, Save.</li></ol>`}</div>`));
+  p.appendChild(sec("GitHub repository"));
+  const f=(k,l,o={})=>{const w=el(`<div class="f"><label>${l}</label><input type="${o.type||"text"}" autocomplete="off" spellcheck="false" placeholder="${o.ph||""}">${o.help?`<p class="help">${o.help}</p>`:""}</div>`);const i=w.querySelector("input");i.value=cfg[k]||"";i.oninput=()=>{cfg[k]=i.value.trim()};return w};
+  p.appendChild(f("owner","GitHub username",{ph:"your-username"}));p.appendChild(f("repo","Repository name",{ph:"your-username.github.io"}));
+  p.appendChild(f("branch","Branch (leave empty for the default)",{ph:"main"}));
+  p.appendChild(f("token","Token",{type:"password",ph:"github_pat_…",help:"Stays only in this browser. Never share it. On a new computer you’ll paste it again."}));
+  const row=el(`<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary">Save</button><button type="button" class="btn">Test connection</button></div>`);
+  const [sv,ts]=row.children;sv.onclick=()=>{ls.set(CKEY,cfg);toast("Settings saved");draw()};
+  ts.onclick=async()=>{ls.set(CKEY,cfg);ts.disabled=true;try{const r=await gh("GET",`/repos/${cfg.owner}/${cfg.repo}`);toast(r.permissions&&r.permissions.push===false?"Connected, but this token can’t write. Check “Contents: Read and write”.":"Connected to "+r.full_name+" ✓")}catch(e){toast(explain(e))}ts.disabled=false};
+  p.appendChild(row);
+  p.appendChild(sec("Backup"));
+  const bk=el(`<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn">Download backup</button><label class="btn">Restore from backup<input type="file" accept=".js,.json,application/json,text/javascript" hidden></label><button type="button" class="btn ghost danger">Discard unpublished changes</button></div>`);
+  const [dl,rs,dc]=bk.children;
+  dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([contentFile(S)],{type:"text/javascript"}));a.download="content-backup.js";a.click()};
+  rs.querySelector("input").onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{S=parseContent(await fl.text());changed(true);toast("Backup loaded — press Publish to make it live")}catch(err){toast("That file isn’t a valid backup")}};
+  dc.onclick=()=>{if(dc.dataset.armed){S=JSON.parse(BASE);ls.del(DKEY);changed(true);toast("Back to the live version")}else{dc.dataset.armed=1;dc.textContent="Click again to discard";setTimeout(()=>{delete dc.dataset.armed;dc.textContent="Discard unpublished changes"},3000)}};
+  p.appendChild(bk)}
+
+/* ---------- GitHub publish ---------- */
+async function gh(method,path,body){const r=await fetch("https://api.github.com"+path,{method,cache:"no-store",headers:Object.assign({Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body?{"Content-Type":"application/json"}:{}),body:body?JSON.stringify(body):undefined});
+  if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}const er=new Error(m||r.statusText);er.status=r.status;throw er}return r.status===204?null:r.json()}
+function explain(e){if(e.status===401)return"GitHub says the token is wrong or expired. Make a new one in Publish settings.";if(e.status===403)return"The token can’t write to this repo. Give it “Contents: Read and write”.";if(e.status===404)return"Repository not found. Check the username and repository name.";if(e.status===409)return"The repository is empty. Upload the site files first.";return"Publish failed: "+(e.message||"network error")}
+const contentFile=d=>"window.SITE = "+JSON.stringify(d,null,2)+";\n";
+function b64(str){const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
+$("publish").onclick=async()=>{
+  if(!(cfg.token&&cfg.owner&&cfg.repo)){tab="settings";drawTabs();draw();toast("Add your GitHub details first");return}
+  if(JSON.stringify(S)===BASE){toast("Nothing new to publish");return}
+  const btn=$("publish");btn.disabled=true;btn.textContent="Publishing…";
+  try{
+    const data=clone(S),files=[],seen=new Map();let n=0;const stamp=Date.now();
+    const walk=o=>{for(const k in o){const v=o[k];if(v&&typeof v==="object")walk(v);else if(typeof v==="string"&&v.startsWith("data:image/")){
+      if(!seen.has(v)){const ext=v.startsWith("data:image/png")?"png":"jpg",path=`assets/uploads/${stamp}-${++n}.${ext}`;seen.set(v,path);files.push({path,content:v.split(",")[1]})}o[k]=seen.get(v)}}};
+    walk(data);files.push({path:"content.js",content:b64(contentFile(data))});
+    const R=`/repos/${cfg.owner}/${cfg.repo}`,repo=await gh("GET",R),branch=cfg.branch||repo.default_branch;
+    const ref=await gh("GET",`${R}/git/ref/heads/${encodeURIComponent(branch)}`),head=await gh("GET",`${R}/git/commits/${ref.object.sha}`);
+    const tree=[];for(const f of files){btn.textContent=`Uploading ${tree.length+1}/${files.length}…`;const bl=await gh("POST",`${R}/git/blobs`,{content:f.content,encoding:"base64"});tree.push({path:f.path,mode:"100644",type:"blob",sha:bl.sha})}
+    const nt=await gh("POST",`${R}/git/trees`,{base_tree:head.tree.sha,tree});
+    const nc=await gh("POST",`${R}/git/commits`,{message:"Update site from panel",tree:nt.sha,parents:[ref.object.sha]});
+    await gh("PATCH",`${R}/git/refs/heads/${encodeURIComponent(branch)}`,{sha:nc.sha});
+    S=data;BASE=JSON.stringify(S);DEFAULT_THEME=Object.assign({},S.theme);ls.del(DKEY);banner=false;updateState();draw();push();
+    toast("Published ✓ Your site updates in about a minute.");
+  }catch(e){toast(explain(e))}
+  btn.disabled=false;btn.textContent="Publish"};
+
+init();
+}
+</script>
+</body>
+</html>
