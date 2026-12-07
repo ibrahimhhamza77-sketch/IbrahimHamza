@@ -87,6 +87,19 @@ window.SITE = {
       "inWall": true
     },
     {
+      "client": "Zayed National Museum",
+      "film": "Always Becoming ",
+      "type": "AI film",
+      "link": "https://www.instagram.com/reel/DdttWn7ogVv/?fqnt=MWlxb3V6Y280cjM2bQ%3D%3D",
+      "image": "assets/uploads/1796652783412-1.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796652783412-2.jpg",
+      "logo": "",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE"
+    },
+    {
       "client": "UAE Space Agency",
       "film": "Film 01",
       "type": "AI film",
@@ -318,23 +331,28 @@ window.SITE = {
   "sections": [
     {
       "id": "hero",
-      "type": "hero"
+      "type": "hero",
+      "hidden": false
     },
     {
       "id": "work",
-      "type": "work"
+      "type": "work",
+      "hidden": false
     },
     {
       "id": "about",
-      "type": "about"
+      "type": "about",
+      "hidden": false
     },
     {
       "id": "films",
-      "type": "films"
+      "type": "films",
+      "hidden": false
     },
     {
       "id": "clients",
-      "type": "clients"
+      "type": "clients",
+      "hidden": false
     },
     {
       "type": "custom",
@@ -372,7 +390,8 @@ window.SITE = {
     },
     {
       "id": "contact",
-      "type": "contact"
+      "type": "contact",
+      "hidden": false
     }
   ],
   "templates": [],
