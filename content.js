@@ -15,7 +15,9 @@ window.SITE = {
     "aboutBg": "#f6efed",
     "aboutText": "#0f0000",
     "dot": "#ff1e0f",
-    "nav": "#000000"
+    "nav": "#000000",
+    "navLight": "#0f0000",
+    "font": "Geist"
   },
   "logo": {
     "top": "Ibrahim",
@@ -43,6 +45,18 @@ window.SITE = {
       "image": "assets/saudi.jpg",
       "focus": 50,
       "tile": "assets/t-saudi.jpg",
+      "logo": "",
+      "featured": true,
+      "inWall": true
+    },
+    {
+      "client": "Central Bank UAE",
+      "film": "Cyber Security Awareness",
+      "type": "AI film",
+      "link": "https://www.instagram.com/share/BABwclNh4z",
+      "image": "assets/uploads/1796643218801-1.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796643218801-2.jpg",
       "logo": "",
       "featured": true,
       "inWall": true
@@ -230,6 +244,9 @@ window.SITE = {
     "openCta": "Let’s talk ↗"
   },
   "contact": {
+    "headContact": "Contact",
+    "headSocial": "Social",
+    "headServices": "Services",
     "label": "Let’s create together",
     "email": "ibrahimhhamza96@gmail.com",
     "phone": "01069219004",
@@ -272,5 +289,6 @@ window.SITE = {
     "about": "about",
     "contact": "contact",
     "showCount": false
-  }
+  },
+  "styles": {}
 };
