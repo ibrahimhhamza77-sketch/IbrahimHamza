@@ -142,6 +142,48 @@ window.SITE = {
       "market": "UAE"
     },
     {
+      "client": "Impact",
+      "film": "",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1QcMukE2D8njbUEB_QpeaGzIJuoFyKbIX/view?usp=sharing",
+      "image": "assets/uploads/1796657350249-1.jpg",
+      "focus": 50,
+      "tile": "",
+      "logo": "",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE",
+      "year": "2026"
+    },
+    {
+      "client": "ODDS",
+      "film": "Animation",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/13WKGnQt_H3zsX6G5DKINtReTaq2Pac2K/view?usp=sharing",
+      "image": "assets/uploads/1796657350249-2.jpg",
+      "focus": 50,
+      "tile": "",
+      "logo": "",
+      "featured": true,
+      "inWall": true,
+      "market": "",
+      "year": "2026"
+    },
+    {
+      "client": "DECCA",
+      "film": "",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1NyapQem414W5XNKqF-Za-a81xqgUo8Ot/view?usp=sharing",
+      "image": "assets/uploads/1796657350249-3.jpg",
+      "focus": 50,
+      "tile": "",
+      "logo": "",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE",
+      "year": "2026"
+    },
+    {
       "client": "UAE Space Agency",
       "film": "Film 01",
       "type": "AI film",
@@ -279,8 +321,9 @@ window.SITE = {
         "label": "Brands"
       },
       {
-        "value": "UAE · KSA",
-        "label": "Markets"
+        "value": "UAE · KSA · EGYPT",
+        "label": "Markets",
+        "auto": "manual"
       }
     ]
   },
