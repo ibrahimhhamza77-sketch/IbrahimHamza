@@ -360,7 +360,8 @@ window.SITE = {
     },
     "w.wwq5dgz": {
       "align": "center",
-      "color": "#ffffff"
+      "color": "#ffffff",
+      "font": "Geist Mono"
     },
     "w.wp84gci": {
       "align": "center",
