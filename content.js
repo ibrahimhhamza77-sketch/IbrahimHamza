@@ -17,7 +17,8 @@ window.SITE = {
     "dot": "#ff1e0f",
     "nav": "#000000",
     "navLight": "#0f0000",
-    "font": "Geist"
+    "font": "Geist",
+    "navP": "#ffffff"
   },
   "logo": {
     "top": "Ibrahim",
@@ -241,7 +242,8 @@ window.SITE = {
     "title": "Clients",
     "text": "Brands I’ve made AI films and jingles for — from national institutions to banks and agencies.",
     "openText": "This spot’s\nopen.",
-    "openCta": "Let’s talk ↗"
+    "openCta": "Let’s talk ↗",
+    "showOpen": true
   },
   "contact": {
     "headContact": "Contact",
@@ -290,5 +292,94 @@ window.SITE = {
     "contact": "contact",
     "showCount": false
   },
-  "styles": {}
+  "styles": {
+    "section.s1lvxl2": {
+      "bg": {
+        "type": "color",
+        "c": "#ff1e0f"
+      },
+      "pd": {
+        "t": 120,
+        "b": 120
+      }
+    },
+    "w.wwq5dgz": {
+      "align": "center",
+      "color": "#ffffff"
+    },
+    "w.wp84gci": {
+      "align": "center",
+      "color": "#ffffff"
+    },
+    "w.wzahp1k": {
+      "align": "center"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero"
+    },
+    {
+      "id": "work",
+      "type": "work"
+    },
+    {
+      "id": "about",
+      "type": "about"
+    },
+    {
+      "id": "films",
+      "type": "films"
+    },
+    {
+      "id": "clients",
+      "type": "clients"
+    },
+    {
+      "id": "contact",
+      "type": "contact"
+    },
+    {
+      "type": "custom",
+      "name": "Call to action",
+      "layout": {
+        "cols": {
+          "d": 1
+        },
+        "gap": 20
+      },
+      "widgets": [
+        {
+          "id": "wwq5dgz",
+          "type": "heading",
+          "text": "Have a film in mind?",
+          "tag": "h2",
+          "link": ""
+        },
+        {
+          "id": "wp84gci",
+          "type": "text",
+          "text": "Tell me about your brand and the moment — I’ll take it from idea to screen."
+        },
+        {
+          "id": "wzahp1k",
+          "type": "button",
+          "label": "Start a project",
+          "link": "#contact",
+          "variant": "solid",
+          "newTab": false
+        }
+      ],
+      "id": "s1lvxl2"
+    }
+  ],
+  "templates": [],
+  "form": {},
+  "pp": {
+    "back": "← All work",
+    "next": "Next project",
+    "watch": "Watch the film ↗",
+    "view": "View project ↗"
+  }
 };
