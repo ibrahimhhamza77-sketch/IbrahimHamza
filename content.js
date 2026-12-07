@@ -295,7 +295,7 @@ window.SITE = {
   "styles": {
     "section.s1lvxl2": {
       "bg": {
-        "type": "color",
+        "type": "gradient",
         "c": "#ff1e0f"
       },
       "pd": {
@@ -343,7 +343,8 @@ window.SITE = {
         "cols": {
           "d": 1
         },
-        "gap": 20
+        "gap": 20,
+        "width": ""
       },
       "widgets": [
         {
