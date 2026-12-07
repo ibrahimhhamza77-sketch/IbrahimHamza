@@ -337,10 +337,6 @@ window.SITE = {
       "type": "clients"
     },
     {
-      "id": "contact",
-      "type": "contact"
-    },
-    {
       "type": "custom",
       "name": "Call to action",
       "layout": {
@@ -372,6 +368,10 @@ window.SITE = {
         }
       ],
       "id": "s1lvxl2"
+    },
+    {
+      "id": "contact",
+      "type": "contact"
     }
   ],
   "templates": [],
