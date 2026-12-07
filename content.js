@@ -77,6 +77,20 @@ window.SITE = {
       "year": "2026"
     },
     {
+      "client": "Central Bank UAE",
+      "film": "Cyber Security Awareness",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1h3TSt3VaGjt2pAAQQizd5YR4FseQv7bF/view?usp=sharing",
+      "image": "assets/uploads/1796655177357-2.jpg",
+      "focus": 50,
+      "tile": "",
+      "logo": "",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE",
+      "year": "2026"
+    },
+    {
       "client": "Seka.Hub",
       "film": "Branding Ad",
       "type": "AI film",
@@ -246,20 +260,6 @@ window.SITE = {
       "logo": "assets/w-gmc.png",
       "featured": false,
       "inWall": true
-    },
-    {
-      "client": "Central Bank UAE",
-      "film": "Cyber Security Awareness",
-      "type": "AI film",
-      "link": "https://drive.google.com/file/d/1h3TSt3VaGjt2pAAQQizd5YR4FseQv7bF/view?usp=sharing",
-      "image": "assets/uploads/1796655177357-2.jpg",
-      "focus": 50,
-      "tile": "",
-      "logo": "",
-      "featured": true,
-      "inWall": true,
-      "market": "UAE",
-      "year": "2026"
     }
   ],
   "about": {
