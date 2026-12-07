@@ -87,6 +87,20 @@ window.SITE = {
       "inWall": true
     },
     {
+      "client": "Central Bank UAE",
+      "film": "Cyber Security Awareness",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1CsP-mYqUA_-IMwn3xLC47bj8uuH57-17/view?usp=sharing",
+      "image": "assets/uploads/1796653156664-1.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796653156664-2.jpg",
+      "logo": "",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE",
+      "year": "2026"
+    },
+    {
       "client": "Zayed National Museum",
       "film": "Always Becoming ",
       "type": "AI film",
