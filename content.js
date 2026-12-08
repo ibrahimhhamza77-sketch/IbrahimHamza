@@ -39,18 +39,6 @@ window.SITE = {
   },
   "projects": [
     {
-      "client": "Saudi Journey Museum",
-      "film": "The Great Saudi Journey",
-      "type": "AI film",
-      "link": "https://drive.google.com/file/d/1_Uh9Qq5M_zX-h5pTUzYg2-kuUlURflBH/view",
-      "image": "assets/saudi.jpg",
-      "focus": 50,
-      "tile": "assets/t-saudi.jpg",
-      "logo": "",
-      "featured": true,
-      "inWall": true
-    },
-    {
       "client": "Central Bank UAE",
       "film": "Cyber Security Awareness",
       "type": "AI film",
@@ -58,7 +46,7 @@ window.SITE = {
       "image": "assets/uploads/1796643218801-1.jpg",
       "focus": 50,
       "tile": "assets/uploads/1796643218801-2.jpg",
-      "logo": "",
+      "logo": "assets/uploads/1796733615226-1.png",
       "featured": true,
       "inWall": true
     },
@@ -148,8 +136,8 @@ window.SITE = {
       "link": "https://drive.google.com/file/d/1QcMukE2D8njbUEB_QpeaGzIJuoFyKbIX/view?usp=sharing",
       "image": "assets/uploads/1796657350249-1.jpg",
       "focus": 50,
-      "tile": "",
-      "logo": "",
+      "tile": "assets/uploads/1796733615226-2.jpg",
+      "logo": "assets/uploads/1796733615226-3.png",
       "featured": true,
       "inWall": true,
       "market": "UAE",
@@ -176,8 +164,8 @@ window.SITE = {
       "link": "https://drive.google.com/file/d/1NyapQem414W5XNKqF-Za-a81xqgUo8Ot/view?usp=sharing",
       "image": "assets/uploads/1796657350249-3.jpg",
       "focus": 50,
-      "tile": "",
-      "logo": "",
+      "tile": "assets/uploads/1796733615226-4.jpg",
+      "logo": "assets/uploads/1796733615226-5.png",
       "featured": true,
       "inWall": true,
       "market": "UAE",
@@ -190,8 +178,8 @@ window.SITE = {
       "link": "https://drive.google.com/file/d/1oHRZvWsfdNXOH13NGc75OSNKnlqUqvZs/view?usp=sharing",
       "image": "assets/uploads/1796727338196-2.jpg",
       "focus": 50,
-      "tile": "",
-      "logo": "",
+      "tile": "assets/uploads/1796733615226-6.jpg",
+      "logo": "assets/uploads/1796733615226-7.png",
       "featured": true,
       "inWall": true,
       "market": "UAE",
@@ -224,6 +212,31 @@ window.SITE = {
       "inWall": true,
       "market": "UAE",
       "year": "2026"
+    },
+    {
+      "client": "ENDB",
+      "film": "Eid Ettihad ",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1EtYzXKoMpnnuMcdhXySqFIEdtg_p_bud/view?usp=sharing",
+      "image": "assets/uploads/1796733615226-8.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796733615226-9.jpg",
+      "logo": "assets/uploads/1796733615226-10.png",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE"
+    },
+    {
+      "client": "Saudi Journey Museum",
+      "film": "The Great Saudi Journey",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1_Uh9Qq5M_zX-h5pTUzYg2-kuUlURflBH/view",
+      "image": "assets/saudi.jpg",
+      "focus": 50,
+      "tile": "assets/t-saudi.jpg",
+      "logo": "",
+      "featured": true,
+      "inWall": true
     },
     {
       "client": "UAE Space Agency",
@@ -295,18 +308,6 @@ window.SITE = {
       "tile": "assets/t-space.jpg",
       "logo": "assets/w-space.png",
       "featured": true,
-      "inWall": true
-    },
-    {
-      "client": "Emirates NBD",
-      "film": "The Power. Behind.",
-      "type": "AI film",
-      "link": "https://drive.google.com/file/d/1lBlstcVt_mZOKbKIRFmj-FolsSeZR7b1/view",
-      "image": "",
-      "focus": 50,
-      "tile": "assets/t-enbd.jpg",
-      "logo": "assets/w-enbd.png",
-      "featured": false,
       "inWall": true
     },
     {
