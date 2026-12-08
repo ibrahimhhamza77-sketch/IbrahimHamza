@@ -398,6 +398,7 @@ function fill(d){d.theme=d.theme||{};const t=d.theme;
   d.nav=Object.assign({work:"work",about:"about",contact:"contact",showCount:true},d.nav||{});
   d.contact=Object.assign({headContact:"Contact",headSocial:"Social",headServices:"Services"},d.contact||{});
   d.clients=d.clients||{};if(d.clients.showOpen==null)d.clients.showOpen=true;
+  d.films=d.films||{};const FD={layout:"slider",numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
   d.styles=d.styles||{};d.about=d.about||{};d.projects=d.projects||[];
   d.sections=normSecs(d.sections,BUILT);d.projects.forEach(p=>{if(p&&p.page&&p.page.sections)p.page.sections=normSecs(p.page.sections,PBUILT)});
   if(!t.navP)t.navP=t.text;d.templates=d.templates||[];d.form=d.form||{};d.pp=Object.assign({back:"← All work",next:"Next project",watch:"Watch the film ↗",view:"View project ↗"},d.pp||{})}
@@ -698,7 +699,17 @@ const SECX={
   hero:()=>[grp("Colors",true,dColor("heroBg","Hero color","The big colored area. Or set an image/gradient in Style."),dColor("heroWord","Big word color"),dColor("heroText","Text color"))],
   work:()=>[box(goProjects())],
   about:()=>[grp("Colors",true,dColor("aboutBg","Background"),dColor("aboutText","Text"))],
-  clients:()=>[box(dToggle("clients.showOpen","Show the empty spot",{redraw:true}))]};
+  clients:()=>[box(dToggle("clients.showOpen","Show the empty spot",{redraw:true}))],
+  films:()=>{const F=()=>S.films||(S.films={});const kids=[grp("Layout",true,dSeg("films.layout","Show films as",[["slider","Slider"],["list","List"]]))];
+    if((F().layout||"slider")==="slider"){const nat=F().ratio==="orig";
+      kids.push(grp("Images",true,dSelect("films.ratio","Card shape",[["16/9","16:9 frame"],["orig","Natural size of each image"],["16/10","16:10 frame"],["4/3","4:3 frame"],["1/1","Square frame"],["4/5","Portrait 4:5"],["3/4","Tall 3:4"]]),
+        nat?null:dToggle("films.full","Show the whole image (no cropping)"),
+        nat?respNum(o=>{if(o&&!F().cardH)F().cardH={};return F().cardH},"Card height",{min:160,max:700,unit:"px",def:DEV==="m"?220:440}):respNum(o=>{if(o&&!F().perView)F().perView={};return F().perView},"Cards visible at once",{min:1,max:6,step:.1,def:DEV==="m"?1.1:DEV==="t"?1.6:2.3}),
+        el(`<p class="help">${nat?"Every card keeps its image’s own shape at this height.":"Use .1–.5 to show a peek of the next card."} Set Desktop, Tablet and Mobile with the device buttons.</p>`)));
+      kids.push(grp("Interaction",true,dToggle("films.tilt","3D tilt + light when the mouse moves over a card"),dToggle("films.focus","Dim cards that aren’t fully in view"),dToggle("films.cursor","Round “Drag / View” cursor over the slider"),dToggle("films.numbers","Numbers on the cards"),
+        dSelect("films.autoplay","Auto-slide",[["","Off"],["3","Every 3 seconds"],["4","Every 4 seconds"],["6","Every 6 seconds"]]),
+        el(`<p class="help">Always on: drag with the mouse (it keeps gliding), swipe on phones, arrow keys, the ← → buttons, and dragging the line under the cards.</p>`)))}
+    kids.push(box(goProjects()));return kids}};
 
 /* ---------- widgets: content + style ---------- */
 function wPath(id){const x=findW(id);return x?`${secBase()}.${x.si}.widgets.${x.wi}`:null}

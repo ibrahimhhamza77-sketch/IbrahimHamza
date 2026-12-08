@@ -102,7 +102,47 @@ nav sup{font:500 10px var(--mono);margin-left:3px;opacity:.8}
 
 /* films index (experience style) */
 .films{padding-top:clamp(72px,9.5vw,144px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px clamp(24px,4vw,64px)}
-.films .title{position:sticky;top:90px;align-self:start}
+.films .fbar{position:sticky;top:90px;align-self:start}
+/* All Films as a slider */
+.films:not(.as-slider) :is(.fnav,.fslide){display:none}
+.films.as-slider{display:block}.films.as-slider #rows{display:none}
+.films.as-slider .fbar{position:static;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.fnav{display:flex;align-items:center;gap:10px}
+.fnav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--rule);background:none;color:var(--text);font-size:18px;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+@media(hover:hover){.fnav button:hover:not(:disabled){background:var(--text);color:var(--bg)}}.fnav button:disabled{opacity:.3;cursor:default}
+.fcount{min-width:76px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.ftrack{--pv:3.4;--gp:clamp(14px,1.6vw,24px);display:flex;align-items:flex-start;gap:var(--gp);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding:18px var(--g) 10px;margin:-14px calc(-1 * var(--g)) 0;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.ftrack[data-wide]{--pv:2.3}
+.ftrack::-webkit-scrollbar{display:none}.ftrack.drag{scroll-snap-type:none}.ftrack.drag a{pointer-events:none}
+.fcard{flex:0 0 calc((100% - 2 * var(--g) - (var(--pv) - 1) * var(--gp)) / var(--pv));min-width:200px;scroll-snap-align:start;display:block;user-select:none;-webkit-user-drag:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.fcard .im{position:relative;aspect-ratio:var(--fr,16/9);border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--text) 5%,#000);transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s var(--ease);will-change:transform}
+.fcard img{width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%;display:block;transition:transform 1s var(--ease);-webkit-user-drag:none}
+.ftrack[data-full] .fcard img{object-fit:contain;object-position:50% 50%}
+.fcard img.logo{object-fit:contain;padding:22%}
+.ftrack[data-nat] .fcard{flex:0 0 auto;width:min-content;min-width:0}
+.ftrack[data-nat] .im{aspect-ratio:auto;height:var(--fh,clamp(240px,44vh,500px))}
+.ftrack[data-nat] .im img{width:auto;height:100%;max-width:min(86vw,1100px)}.ftrack[data-nat] .im img:not(.ok):not(.logo){width:calc(var(--fh,clamp(240px,44vh,500px)) * 1.78)}
+.ftrack[data-nat] .im img.logo{width:var(--fhs,clamp(240px,44vh,500px));padding:20%}
+.fcard .no{position:absolute;left:12px;top:10px;z-index:2;font:500 12px var(--mono);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.fcard .im::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(60% 60% at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.18),transparent 70%)}
+.fov{position:absolute;inset:auto 0 0 0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.fov em{font:500 12px var(--mono);font-style:normal;color:rgba(255,255,255,.85)}
+.fov i{font:500 12px var(--mono);font-style:normal;color:#111;background:#fff;border-radius:999px;padding:8px 12px;white-space:nowrap}
+@media(hover:hover){.fcard:hover .fov,.fcard:focus-visible .fov{opacity:1;transform:none}.fcard:hover .im::after{opacity:1}.fcard:hover .im{box-shadow:0 24px 60px rgba(0,0,0,.45)}.ftrack:not([data-full]) .fcard:hover img{transform:scale(1.05)}
+  .ftrack[data-focus]:hover .fcard.vis:not(:hover){opacity:.55}}
+.ftrack[data-focus] .fcard:not(.vis){opacity:.35;transform:scale(.965)}
+.fcard b{display:block;margin-top:14px;font:400 clamp(18px,1.5vw,22px)/1.2 var(--font);letter-spacing:-.015em}
+.fcard span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.fcard em.ty{display:block;margin-top:6px;font:500 12px var(--mono);font-style:normal;color:var(--muted)}
+.ftrack.inv .fcard{animation:fin .9s var(--ease) backwards;animation-delay:calc(var(--i) * 70ms)}
+@keyframes fin{from{opacity:0;transform:translateX(60px)}}
+.fprog{position:relative;height:22px;margin-top:10px;cursor:pointer;touch-action:none}
+.fprog::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--rule);transition:height .2s,top .2s}
+.fprog i{position:absolute;left:0;top:10px;height:2px;width:var(--pw,20%);transform:translateX(var(--px,0));background:var(--text);transition:height .2s,top .2s}
+.fprog:hover::before,.fprog:hover i,.fprog.on::before,.fprog.on i{height:4px;top:9px}
+#fcur{position:fixed;left:0;top:0;z-index:61;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--bg);font:500 12px var(--mono);pointer-events:none;transform:scale(0);transition:transform .3s var(--ease),width .3s,height .3s;mix-blend-mode:normal}
+#fcur.on{transform:scale(1)}#fcur.down{transform:scale(.8)}
+.films.as-slider .also{margin-top:36px}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .rows li{border-bottom:1px solid var(--rule)}
 .row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;transition:padding .35s var(--ease)}
@@ -159,7 +199,7 @@ footer .logo{font-size:clamp(56px,9vw,130px);line-height:.72}
 @media(max-width:1000px){
   .proj{grid-template-columns:minmax(0,1fr);gap:16px}
   .cap{text-align:left;order:2}.stage{order:1}
-  .films,.chead{grid-template-columns:minmax(0,1fr)}.films .title{position:static}
+  .films,.chead{grid-template-columns:minmax(0,1fr)}.films .fbar{position:static}.ftrack{--pv:2.2}.ftrack[data-wide]{--pv:1.6}
   .wall{grid-template-columns:repeat(3,minmax(0,1fr))}.cell.open{grid-column:span var(--span3,1)}.wall{--cols:3}
   .ccols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ccols>div:last-child{grid-column:1/-1}
 }
@@ -172,6 +212,7 @@ footer .logo{font-size:clamp(56px,9vw,130px);line-height:.72}
   .contact .glow{width:120%;right:-60%;opacity:.6}
   .hero .when{text-align:left}
   .acols{grid-template-columns:minmax(0,1fr)}
+  .ftrack{--pv:1.25}.ftrack[data-wide]{--pv:1.1}.fnav button{width:44px;height:44px}.ftrack[data-nat] .im{height:var(--fhm,clamp(180px,30vh,260px))}
   .wall{grid-template-columns:repeat(2,minmax(0,1fr))}.cell.open{grid-column:span var(--span2,1)}.wall{--cols:2}
   .ccols{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:48px minmax(0,1fr);gap:14px}.row img{width:48px;height:48px}.row em{grid-column:2;text-align:left;margin-top:-8px}
@@ -305,9 +346,11 @@ html:not(.preview) .is-empty{display:none!important}
 </section>
 
 <section class="films pad" id="films" data-sec="films">
-  <h2 class="title rv" data-t="films.title" data-s="films.title"></h2>
+  <div class="fbar"><h2 class="title rv" data-t="films.title" data-s="films.title"></h2>
+    <div class="fnav"><button type="button" id="fPrev" aria-label="Previous films">←</button><span class="fcount mono" id="fCount" aria-live="polite"></span><button type="button" id="fNext" aria-label="Next films">→</button></div></div>
   <div>
     <ul class="rows" id="rows"></ul>
+    <div class="fslide"><div class="ftrack" id="fTrack" tabindex="0" aria-label="All films"></div><div class="fprog" id="fProg" role="slider" aria-label="Scroll through films" aria-valuemin="0" aria-valuemax="100" tabindex="-1"><i></i></div></div>
     <div class="also" id="make"></div>
   </div>
 </section>
@@ -365,6 +408,7 @@ html:not(.preview) .is-empty{display:none!important}
   </footer>
 </div>
 <div id="cursor" class="mono">Watch the film ↗</div>
+<div id="fcur" aria-hidden="true">Drag</div>
 <div class="toast mono" id="toast">Email copied</div>
 <style id="dyn"></style>
 
@@ -487,6 +531,13 @@ function render(site){
     <img class="flat" src="${esc(img)}" alt="Frame from the ${esc(p.client)} AI film" loading="lazy" style="object-position:${x} 50%"></a></div><div></div></article>`}).join(""):`<p class="empty">No featured projects yet.</p>`;
   /* films index */
   $("rows").innerHTML=P.map(p=>`<li data-p="${p._i}"><a class="row" href="${esc(link(p).h)}" ${link(p).x}>${p.tile||p.image?`<img src="${esc(url(p.tile||p.image))}" alt="" loading="lazy">`:`<span></span>`}<div><b data-s="films.client">${esc(p.client)}</b><span data-s="films.sub">${esc(p.film||p.type)}</span></div><em data-s="films.type">${esc(p.type)} ↗</em></a></li>`).join("");
+  const FL=site.films||{},sl=(FL.layout||"slider")==="slider";NODES.films.classList.toggle("as-slider",sl);
+  if(sl){const ratio=FL.ratio||"16/9",nat=ratio==="orig",full=FL.full!==false||nat,rr=String(ratio).split("/"),wide=nat||(+rr[0]>+rr[1]);
+    Object.assign($("fTrack").dataset,{});["full","nat","wide","focus"].forEach(k=>delete $("fTrack").dataset[k]);if(full)$("fTrack").dataset.full="";if(nat)$("fTrack").dataset.nat="";if(wide)$("fTrack").dataset.wide="";if(FL.focus!==false)$("fTrack").dataset.focus="";
+    const film=site.projectLinks==="film",pp=site.pp||{};
+    $("fTrack").innerHTML=P.map((p,n)=>{const im=p.image||p.tile,logo=!p.image&&p.tile,act=film?(pp.watch||"Watch ↗"):embed(p.link)?"▶ Play film":(pp.view||"View project ↗");
+      return`<a class="fcard" data-p="${p._i}" href="${esc(link(p).h)}" ${link(p).x} draggable="false" style="--i:${n%8}"><div class="im">${im?`<img src="${esc(url(im))}" alt="${esc(p.client)}${p.film?" — "+esc(p.film):""}" loading="lazy" draggable="false"${logo?' class="logo"':""} style="--fx:${p.focus??50}%">`:""}${FL.numbers===false?"":`<span class="no">${String(n+1).padStart(2,"0")}</span>`}<span class="fov"><em>${esc(p.type||"")}</em><i>${esc(act)}</i></span></div><b data-s="films.client">${esc(p.client)}</b><span data-s="films.sub">${esc(p.film||p.type)}</span>${p.film?`<em class="ty" data-s="films.type">${esc(p.type)}</em>`:""}</a>`}).join("");
+    fIO&&fT.querySelectorAll(".fcard").forEach(c=>fIO.observe(c));requestAnimationFrame(sliderUpdate);setupAuto(FL)}
   $("make").innerHTML=`<span class="mono muted">${esc(get(site,"films.makeLabel"))}</span>`+(get(site,"films.make")||[]).map(m=>`<span data-s="films.make">${esc(m)}</span>`).join("");
   /* client wall: one cell per client */
   const seen=new Set(),W=P.filter(p=>p.inWall&&!seen.has(p.client)&&seen.add(p.client));
@@ -561,6 +612,9 @@ function buildCSS(site){const ST=site.styles||{},base=[],t=[],m=[],hid=[];
     if(st.anim&&st.anim!=="none"){}
     if(st.hide)["d","t","m"].forEach(dv=>{if(st.hide[dv])hid.push(`@media ${HIDEQ[dv]}{${selOf(k)}{${PREVIEW?"opacity:.3;outline:1px dashed #ff6bb3":"display:none!important"}}}`)})}
   /* custom section layout + widget sizes */
+  {const F=site.films||{},pv=F.perView||{},n=v=>Math.max(1,Math.min(8,+v||1));if(pv.d)base.push(`#fTrack{--pv:${n(pv.d)}}`);if(pv.t)t.push(`#fTrack{--pv:${n(pv.t)}}`);if(pv.m)m.push(`#fTrack{--pv:${n(pv.m)}}`);
+   if(F.ratio&&/^[\d.]+\/[\d.]+$/.test(F.ratio))base.push(`#fTrack{--fr:${F.ratio}}`);
+   const fh=F.cardH||{};if(fh.d)base.push(`#fTrack{--fh:${+fh.d}px;--fhs:${+fh.d}px}`);if(fh.t)t.push(`#fTrack{--fh:${+fh.t}px;--fhs:${+fh.t}px}`);if(fh.m)m.push(`#fTrack{--fhm:${+fh.m}px;--fhs:${+fh.m}px}`)}
   allSecs(site).forEach(sec=>{if(!sec||sec.type!=="custom")return;const L=sec.layout||{},g=`[data-sec="${sec.id}"] .cgrid`,c=L.cols||{};
     const cl=(v)=>Math.max(1,Math.min(6,+v||1));base.push(`${g}{--c:${cl(c.d||1)};${L.valign?`--va:${cv(L.valign)};`:""}${L.gap!=null?`--gap:${+L.gap}px;`:""}}`);
     if(L.maxw)base.push(`[data-sec="${sec.id}"] .cin{max-width:${+L.maxw}px}`);
@@ -573,6 +627,50 @@ function buildCSS(site){const ST=site.styles||{},base=[],t=[],m=[],hid=[];
       if(w.type==="spacer"){const h=w.h||{};base.push(`${s} .wsp{height:${+h.d||40}px}`);if(h.t)t.push(`${s} .wsp{height:${+h.t}px}`);if(h.m)m.push(`${s} .wsp{height:${+h.m}px}`)}
       if(w.type==="gallery"){const c2=w.cols||{};base.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.d||3)},minmax(0,1fr));gap:${+w.gap>=0?+w.gap:12}px}`);t.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.t||2)},minmax(0,1fr))}`);m.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.m||1)},minmax(0,1fr))}`)}})});
   return base.join("\n")+(t.length?`\n@media ${MQ.t}{${t.join("\n")}}`:"")+(m.length?`\n@media ${MQ.m}{${m.join("\n")}}`:"")+"\n"+hid.join("\n")}
+/* All Films slider: arrows, keys, drag with momentum, scrubber, focus, tilt, cursor, auto-slide */
+const fT=$("fTrack"),fP=$("fProg"),fC=$("fcur");
+const padL=()=>parseFloat(getComputedStyle(fT).paddingLeft)||0;
+const fCards=()=>[...fT.querySelectorAll(".fcard")];
+const posOf=c=>c.offsetLeft-padL();
+function fIndex(){const L=fCards(),x=fT.scrollLeft;let best=0,d=1e9;L.forEach((c,i)=>{const dd=Math.abs(posOf(c)-x);if(dd<d){d=dd;best=i}});return best}
+function sliderUpdate(){const L=fCards(),n=L.length,max=fT.scrollWidth-fT.clientWidth,i=n?fIndex():0,end=fT.scrollLeft>=max-2;
+  $("fCount").textContent=n?`${String(end?n:i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`:"";$("fPrev").disabled=fT.scrollLeft<=2;$("fNext").disabled=end&&!(S.films||{}).autoplay;
+  const vis=Math.min(1,fT.clientWidth/(fT.scrollWidth||1)),k=max>0?fT.scrollLeft/max:0;fP.style.setProperty("--pw",vis*100+"%");fP.style.setProperty("--px",k*(1/vis-1)*100+"%");fP.setAttribute("aria-valuenow",Math.round(k*100))}
+function snapTo(i){const L=fCards();if(!L.length)return;i=Math.max(0,Math.min(L.length-1,i));fT.scrollTo({left:posOf(L[i]),behavior:reduce?"auto":"smooth"})}
+const go=d=>{const max=fT.scrollWidth-fT.clientWidth;if(d>0&&fT.scrollLeft>=max-2)return snapTo(0);snapTo(fIndex()+d)};
+$("fPrev").onclick=()=>go(-1);$("fNext").onclick=()=>go(1);
+fT.addEventListener("scroll",()=>requestAnimationFrame(sliderUpdate),{passive:true});addEventListener("resize",sliderUpdate);
+fT.addEventListener("load",e=>{if(e.target.tagName==="IMG"){e.target.classList.add("ok");sliderUpdate()}},true);
+fT.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+/* drag with momentum (mouse) */
+let dg=null,moved=false,mom=0;
+fT.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;cancelAnimationFrame(mom);dg={x:e.clientX,l:fT.scrollLeft,t:performance.now(),v:0,lx:e.clientX};moved=false;fC.classList.add("down")});
+addEventListener("pointermove",e=>{if(!dg)return;const d=e.clientX-dg.x,now=performance.now();if(Math.abs(d)>5&&!moved){moved=true;fT.classList.add("drag")}
+  if(moved){fT.scrollLeft=dg.l-d;const dt=Math.max(1,now-dg.t);dg.v=.8*dg.v+.2*((e.clientX-dg.lx)/dt);dg.t=now;dg.lx=e.clientX}});
+addEventListener("pointerup",()=>{if(!dg)return;fC.classList.remove("down");const v=dg.v;dg=null;if(!moved)return;let vel=v*16;
+  const run=()=>{fT.scrollLeft-=vel;vel*=.93;if(Math.abs(vel)>.4)mom=requestAnimationFrame(run);else{fT.classList.remove("drag");snapTo(fIndex())}};mom=requestAnimationFrame(run)});
+fT.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+/* scrubber */
+let scrub=false;const scrubTo=e=>{const r=fP.getBoundingClientRect(),k=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));fT.classList.add("drag");fT.scrollLeft=k*(fT.scrollWidth-fT.clientWidth)};
+fP.addEventListener("pointerdown",e=>{scrub=true;fP.classList.add("on");fP.setPointerCapture(e.pointerId);scrubTo(e)});
+fP.addEventListener("pointermove",e=>{if(scrub)scrubTo(e)});
+fP.addEventListener("pointerup",()=>{scrub=false;fP.classList.remove("on");fT.classList.remove("drag");snapTo(fIndex())});
+/* focus: cards fully in view are bright, the rest dim */
+const fIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("vis",e.intersectionRatio>.6)),{root:fT,threshold:[0,.6,1]}):null;
+/* entrance */
+const fIn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fT.classList.add("inv");fIn.disconnect()}}),{threshold:.2});if(!PREVIEW&&!reduce)fIn.observe(fT);
+/* tilt + light on hover, custom cursor */
+const tiltOn=()=>fine&&!PREVIEW&&!reduce&&(S.films||{}).tilt!==false;
+fT.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;
+  if(fine&&!PREVIEW&&(S.films||{}).cursor!==false){fC.style.left=e.clientX+"px";fC.style.top=e.clientY+"px";fC.classList.add("on");const c=e.target.closest(".fcard");fC.textContent=moved||!c?"Drag":(S.projectLinks==="film"?"Watch":"View")}
+  if(!tiltOn()||dg)return;const c=e.target.closest(".fcard");fCards().forEach(x=>{if(x!==c){x.firstChild.style.transform=""}});if(!c)return;
+  const im=c.firstChild,r=im.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<0||x>1||y<0||y>1){im.style.transform="";return}
+  im.style.transform=`perspective(900px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*7}deg) translateZ(0)`;im.style.setProperty("--lx",x*100+"%");im.style.setProperty("--ly",y*100+"%")});
+fT.addEventListener("pointerleave",()=>{fC.classList.remove("on");fCards().forEach(x=>x.firstChild.style.transform="")});
+/* auto-slide */
+let autoT=0,hold=false;fT.addEventListener("mouseenter",()=>hold=true);fT.addEventListener("mouseleave",()=>hold=false);fT.addEventListener("focusin",()=>hold=true);fT.addEventListener("focusout",()=>hold=false);
+function setupAuto(F){clearInterval(autoT);if(!F.autoplay||PREVIEW||reduce)return;autoT=setInterval(()=>{if(!hold&&!dg&&!document.hidden&&fT.getBoundingClientRect().top<innerHeight)go(1)},Math.max(2,+F.autoplay||4)*1000)}
+
 /* counters + contact forms */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,to=+b.dataset.to,dc=+b.dataset.dc,dur=(+b.dataset.dur||2)*1000,t0=performance.now();
   const f=t=>{const k=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-k,3));b.textContent=b.dataset.pre+v.toFixed(dc)+b.dataset.suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.4});
