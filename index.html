@@ -80,6 +80,21 @@ nav sup{font:500 10px var(--mono);margin-left:3px;opacity:.8}
 .cap h3{margin:0;font:400 18px/1.15 var(--font);letter-spacing:-.01em}
 .cap p{margin:6px 0 0;font-size:15px;color:var(--muted)}
 .stage{perspective:1100px}
+/* Latest Work as an endless slider */
+.work.as-marq{padding-bottom:clamp(64px,8vw,128px)}
+.work.as-marq #projects,.work:not(.as-marq) .wmarq{display:none}
+.wmarq{margin-inline:calc(-1 * var(--g));overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding-bottom:8px}
+.wmarq.drag{cursor:grabbing}
+.wm-track{display:flex;width:max-content;will-change:transform}
+.wm-card{flex:none;width:var(--ww,clamp(300px,36vw,600px));margin-right:var(--wgap,24px);display:block;color:inherit;text-decoration:none;-webkit-user-drag:none}
+.wm-im{position:relative;aspect-ratio:var(--wr,16/9);overflow:hidden;border-radius:var(--wrad,8px);background:color-mix(in srgb,var(--text) 8%,transparent)}
+.wm-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s;pointer-events:none;-webkit-user-drag:none}
+@media(hover:hover){.wm-card:hover .wm-im img{transform:scale(1.06)}.wmarq.dim:hover .wm-card:not(:hover) .wm-im img{filter:brightness(.55) saturate(.7)}}
+.wm-cap{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:14px}
+.wm-cap h3{margin:0;font:400 18px/1.15 var(--font);letter-spacing:-.01em}
+.wm-cap p{margin:0;font-size:14px;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wmarq.nocap .wm-cap{display:none}
+@media(max-width:640px){.wm-card{width:var(--wwm,78vw);margin-right:var(--wgapm,14px)}.wm-cap{flex-direction:column;gap:4px}.wm-cap p{text-align:left}}
 .card{position:relative;display:block;aspect-ratio:16/9;transform-style:preserve-3d;will-change:transform}
 .card .s{position:absolute;left:0;right:0;background-repeat:no-repeat;backface-visibility:hidden;will-change:transform}
 .card .s:first-child{border-radius:8px 8px 0 0}.card .s:last-child{border-radius:0 0 8px 8px}
@@ -361,6 +376,7 @@ html:not(.preview) .is-empty{display:none!important}
 <section class="work pad" id="work" aria-labelledby="wt" data-sec="work">
   <div class="whead"><h2 class="title rv" id="wt" data-t="work.title" data-s="work.title"></h2><a class="pill mono" href="#films" data-t="work.showAll" data-s="work.showAll"></a></div>
   <div id="projects"></div>
+  <div class="wmarq" id="wMarq" aria-label="Latest work — drag to browse"><div class="wm-track" id="wTrack"></div></div>
 </section>
 
 <section class="about pad" id="about" data-sec="about">
@@ -559,6 +575,10 @@ function render(site){
     <div class="stage"><a class="card" href="${esc(link(p).h)}" ${link(p).x} aria-label="${S.projectLinks==="film"?"Watch":"Open"} ${esc(p.client)}">
     ${Array.from({length:N},(_,i)=>`<div class="s" style="top:calc(${i*100/N}% - .5px);height:calc(${100/N}% + 1px);background-image:url('${esc(img)}');background-size:auto ${N*100}%;background-position:${x} ${i/(N-1)*100}%"></div>`).join("")}
     <img class="flat" src="${esc(img)}" alt="Frame from the ${esc(p.client)} AI film" loading="lazy" style="object-position:${x} 50%"></a></div><div></div></article>`}).join(""):`<p class="empty">No featured projects yet.</p>`;
+  const WK=site.work||{},marq=(WK.layout||"marquee")==="marquee";NODES.work.classList.toggle("as-marq",marq);
+  if(marq){const M=$("wMarq");M.classList.toggle("nocap",WK.captions===false);M.classList.toggle("dim",WK.dim!==false);
+    M.style.setProperty("--ww",{s:"clamp(240px,26vw,420px)",l:"clamp(340px,50vw,860px)"}[WK.size]||"");M.style.setProperty("--wwm",{s:"62vw",l:"88vw"}[WK.size]||"");
+    M.style.setProperty("--wr",WK.ratio||"16/9");WM.speed={slow:28,fast:110}[WK.speed]||60;WM.dir=WK.direction==="right"?1:-1;WM.pause=WK.hoverPause!==false;WM.items=F;wmBuild()}
   /* films index */
   $("rows").innerHTML=P.map(p=>`<li data-p="${p._i}"><a class="row" href="${esc(link(p).h)}" ${link(p).x}>${p.tile||p.image?`<img src="${esc(url(p.tile||p.image))}" alt="" loading="lazy">`:`<span></span>`}<div><b data-s="films.client">${esc(p.client)}</b><span data-s="films.sub">${esc(p.film||p.type)}</span></div><em data-s="films.type">${esc(p.type)} ↗</em></a></li>`).join("");
   const FL=site.films||{},lay=FL.layout||"stack",sl=lay==="slider",stk=lay==="stack";NODES.films.classList.toggle("as-slider",sl);NODES.films.classList.toggle("as-stack",stk);
@@ -663,6 +683,30 @@ function buildCSS(site){const ST=site.styles||{},base=[],t=[],m=[],hid=[];
       if(w.type==="spacer"){const h=w.h||{};base.push(`${s} .wsp{height:${+h.d||40}px}`);if(h.t)t.push(`${s} .wsp{height:${+h.t}px}`);if(h.m)m.push(`${s} .wsp{height:${+h.m}px}`)}
       if(w.type==="gallery"){const c2=w.cols||{};base.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.d||3)},minmax(0,1fr));gap:${+w.gap>=0?+w.gap:12}px}`);t.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.t||2)},minmax(0,1fr))}`);m.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.m||1)},minmax(0,1fr))}`)}})});
   return base.join("\n")+(t.length?`\n@media ${MQ.t}{${t.join("\n")}}`:"")+(m.length?`\n@media ${MQ.m}{${m.join("\n")}}`:"")+"\n"+hid.join("\n")}
+/* Latest Work: endless slider that glides left, slows on hover, can be dragged, speeds up with page scroll */
+const WM={items:[],x:0,v:0,set:0,speed:60,dir:-1,pause:true,hover:false,drag:null,raf:0,last:0,vis:false,boost:0,lastY:scrollY},wT=$("wTrack"),wM=$("wMarq");
+function wmCard(p,hid){const label=[p.film,p.type].filter(Boolean).join(" — ");
+  return`<a class="wm-card" data-p="${p._i}" href="${esc(link(p).h)}" ${link(p).x} draggable="false"${hid?' aria-hidden="true" tabindex="-1"':""}><div class="wm-im"><img src="${esc(url(p.image))}" alt="${hid?"":"Frame from the "+esc(p.client)+" AI film"}" loading="lazy" style="object-position:${p.focus??50}% 50%"></div><div class="wm-cap"><h3 data-s="work.client">${esc(p.client)}</h3><p data-s="work.caption">${esc(label)}</p></div></a>`}
+function wmBuild(){const L=WM.items;if(!L.length){wT.innerHTML=`<p class="empty" style="padding-inline:var(--g)">No featured projects yet.</p>`;WM.set=0;return}
+  wT.innerHTML=L.map(p=>wmCard(p)).join("");const one=wT.scrollWidth||1,k=Math.max(1,Math.ceil(innerWidth*1.25/one));
+  const base=Array.from({length:k},(_,r)=>L.map(p=>wmCard(p,r>0)).join("")).join("");wT.innerHTML=base+Array.from({length:k},()=>L.map(p=>wmCard(p,true)).join("")).join("");
+  const n=L.length*k;WM.set=wT.children[n].offsetLeft-wT.children[0].offsetLeft;WM.x=WM.x%WM.set;wmPaint();
+  if(fine&&!PREVIEW)[...wT.children].forEach(c=>{c.addEventListener("mouseenter",()=>$("cursor").classList.add("on"));c.addEventListener("mouseleave",()=>$("cursor").classList.remove("on"))});wmKick()}
+function wmPaint(){if(!WM.set)return;let x=WM.x%WM.set;if(x>0)x-=WM.set;WM.x=x;wT.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`}
+function wmLoop(t){const dt=Math.min(.05,(t-(WM.last||t))/1000);WM.last=t;
+  const want=reduce?0:(WM.pause&&WM.hover?0:WM.speed)+WM.boost;WM.v+=(want-WM.v)*Math.min(1,dt*4);WM.boost*=Math.pow(.04,dt);
+  if(!WM.drag)WM.x+=WM.dir*WM.v*dt;wmPaint();WM.raf=WM.vis&&NODES.work.classList.contains("as-marq")?requestAnimationFrame(wmLoop):0;if(!WM.raf)WM.last=0}
+function wmKick(){if(!WM.raf&&WM.vis&&WM.set)WM.raf=requestAnimationFrame(wmLoop)}
+new IntersectionObserver(es=>{WM.vis=es[0].isIntersecting;wmKick()}).observe(wM);
+wM.addEventListener("mouseenter",()=>WM.hover=true);wM.addEventListener("mouseleave",()=>WM.hover=false);
+addEventListener("scroll",()=>{const d=Math.abs(scrollY-WM.lastY);WM.lastY=scrollY;if(WM.vis&&!reduce)WM.boost=Math.min(900,WM.boost+d*3)},{passive:true});
+wM.addEventListener("pointerdown",e=>{if(PREVIEW||e.button)return;WM.drag={x0:e.clientX,p:WM.x,moved:false,id:e.pointerId}});
+addEventListener("pointermove",e=>{const d=WM.drag;if(!d)return;const dx=e.clientX-d.x0;if(!d.moved&&Math.abs(dx)>6){d.moved=true;wM.classList.add("drag");try{wM.setPointerCapture(d.id)}catch(_){}}if(d.moved){WM.x=d.p+dx;wmPaint()}});
+const wmUp=()=>{const d=WM.drag;if(!d)return;WM.drag=null;wM.classList.remove("drag");if(d.moved){wM.dataset.moved="1";setTimeout(()=>delete wM.dataset.moved,0)}};
+addEventListener("pointerup",wmUp);addEventListener("pointercancel",wmUp);
+wM.addEventListener("click",e=>{if(wM.dataset.moved){e.preventDefault();e.stopPropagation()}},true);
+let wmRT=0;addEventListener("resize",()=>{clearTimeout(wmRT);wmRT=setTimeout(()=>{if(NODES.work.classList.contains("as-marq"))wmBuild()},200)});
+
 /* All Films as 3D folders: scroll flips through a tilted stack, the active one stands up */
 const FS={list:[],cur:0,target:0,step:.62,peek:3,raf:0,film:false},fSt=$("fStack");
 function stackLayout(){const n=FS.list.length,vh=innerHeight;fSt.style.height=Math.round(vh+Math.max(0,n-1)*FS.step*vh)+"px"}

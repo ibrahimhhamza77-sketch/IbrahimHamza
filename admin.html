@@ -398,6 +398,7 @@ function fill(d){d.theme=d.theme||{};const t=d.theme;
   d.nav=Object.assign({work:"work",about:"about",contact:"contact",showCount:true},d.nav||{});
   d.contact=Object.assign({headContact:"Contact",headSocial:"Social",headServices:"Services"},d.contact||{});
   d.clients=d.clients||{};if(d.clients.showOpen==null)d.clients.showOpen=true;
+  d.work=d.work||{};const WD={layout:"marquee",ratio:"16/9",hoverPause:true,dim:true,captions:true};for(const k in WD)if(d.work[k]==null||d.work[k]==="")d.work[k]=WD[k];
   d.films=d.films||{};const FD={layout:"stack",navWhite:true,numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
   d.styles=d.styles||{};d.about=d.about||{};d.projects=d.projects||[];
   d.sections=normSecs(d.sections,BUILT);d.projects.forEach(p=>{if(p&&p.page&&p.page.sections)p.page.sections=normSecs(p.page.sections,PBUILT)});
@@ -697,7 +698,15 @@ const ELS={
 const SECX={
   header:()=>[grp("Colors",true,dColor("nav","Logo & menu color"),dColor("navLight","Color over the About section"))],
   hero:()=>[grp("Colors",true,dColor("heroBg","Hero color","The big colored area. Or set an image/gradient in Style."),dColor("heroWord","Big word color"),dColor("heroText","Text color"))],
-  work:()=>[box(goProjects())],
+  work:()=>{const W=()=>S.work||(S.work={});const kids=[grp("Layout",true,dSeg("work.layout","Show latest work as",[["marquee","Moving slider"],["classic","Big cards"]]))];
+    if((W().layout||"marquee")==="marquee")kids.push(grp("Slider",true,
+      dSelect("work.direction","Moves toward",[["","The left ←"],["right","The right →"]]),
+      dSelect("work.speed","Speed",[["","Normal"],["slow","Slow"],["fast","Fast"]]),
+      dSelect("work.size","Card size",[["","Medium"],["s","Small"],["l","Large"]]),
+      dSelect("work.ratio","Card shape",[["16/9","16:9"],["4/3","4:3"],["1/1","Square"],["4/5","Portrait 4:5"],["21/9","Cinema 21:9"]]),
+      dToggle("work.hoverPause","Stop when the mouse is over it"),dToggle("work.dim","Dim the other cards on hover"),dToggle("work.captions","Show client and film under each card"),
+      el(`<p class="help">It loops forever. Visitors can also drag it, and it speeds up for a moment when they scroll the page. It shows the projects marked “Featured”.</p>`)));
+    kids.push(box(goProjects()));return kids},
   about:()=>[grp("Colors",true,dColor("aboutBg","Background"),dColor("aboutText","Text"))],
   clients:()=>[box(dToggle("clients.showOpen","Show the empty spot",{redraw:true}))],
   films:()=>{const F=()=>S.films||(S.films={});const kids=[grp("Layout",true,dSeg("films.layout","Show films as",[["stack","Folders"],["slider","Slider"],["list","List"]]))];
