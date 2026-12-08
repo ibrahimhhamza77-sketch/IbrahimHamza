@@ -136,7 +136,7 @@ window.SITE = {
       "image": "assets/uploads/1796652783412-1.jpg",
       "focus": 50,
       "tile": "assets/uploads/1796652783412-2.jpg",
-      "logo": "",
+      "logo": "assets/uploads/1796727338196-1.png",
       "featured": true,
       "inWall": true,
       "market": "UAE"
@@ -184,6 +184,34 @@ window.SITE = {
       "year": "2026"
     },
     {
+      "client": "Bani Yas",
+      "film": "Bawabt Al sharq",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1oHRZvWsfdNXOH13NGc75OSNKnlqUqvZs/view?usp=sharing",
+      "image": "assets/uploads/1796727338196-2.jpg",
+      "focus": 50,
+      "tile": "",
+      "logo": "",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE",
+      "year": "2026"
+    },
+    {
+      "client": "VOX Cinemas ",
+      "film": "",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1GLTkQdTpf2-_qM5ZohhY82BjvEOV3E11/view?usp=sharing",
+      "image": "assets/uploads/1796727338196-3.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796727338196-4.jpg",
+      "logo": "assets/uploads/1796727338196-5.png",
+      "featured": true,
+      "inWall": true,
+      "market": "",
+      "year": "2026"
+    },
+    {
       "client": "UAE Space Agency",
       "film": "Film 01",
       "type": "AI film",
@@ -204,7 +232,7 @@ window.SITE = {
       "focus": 50,
       "tile": "assets/t-fta.jpg",
       "logo": "assets/w-fta.png",
-      "featured": true,
+      "featured": false,
       "inWall": true
     },
     {
@@ -216,7 +244,7 @@ window.SITE = {
       "focus": 62,
       "tile": "assets/t-42.jpg",
       "logo": "assets/w-42.png",
-      "featured": true,
+      "featured": false,
       "inWall": true
     },
     {
@@ -240,7 +268,7 @@ window.SITE = {
       "focus": 40,
       "tile": "assets/t-mubadala.jpg",
       "logo": "assets/w-mubadala.png",
-      "featured": true,
+      "featured": false,
       "inWall": true
     },
     {
@@ -253,7 +281,7 @@ window.SITE = {
       "tile": "assets/t-space.jpg",
       "logo": "assets/w-space.png",
       "featured": true,
-      "inWall": false
+      "inWall": true
     },
     {
       "client": "Emirates NBD",
@@ -272,7 +300,7 @@ window.SITE = {
       "film": "Ramadan Greeting",
       "type": "AI film",
       "link": "https://drive.google.com/file/d/1mtkUTj4x8sMj-alCdupSKMOqhN13wwcE/view",
-      "image": "",
+      "image": "assets/uploads/1796727338196-6.jpg",
       "focus": 50,
       "tile": "assets/t-ng9.jpg",
       "logo": "assets/w-ng9.png",
@@ -433,7 +461,7 @@ window.SITE = {
     {
       "id": "films",
       "type": "films",
-      "hidden": true
+      "hidden": false
     },
     {
       "id": "clients",
