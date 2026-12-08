@@ -165,7 +165,7 @@ window.SITE = {
       "tile": "",
       "logo": "",
       "featured": true,
-      "inWall": true,
+      "inWall": false,
       "market": "",
       "year": "2026"
     },
@@ -209,6 +209,20 @@ window.SITE = {
       "featured": true,
       "inWall": true,
       "market": "",
+      "year": "2026"
+    },
+    {
+      "client": "SSMC",
+      "film": "National Day",
+      "type": "AI film",
+      "link": "https://drive.google.com/file/d/1N-8O3_jnl253rgAJ9hFZIsCS6nWsSLei/view?usp=sharing",
+      "image": "assets/uploads/1796732547969-1.jpg",
+      "focus": 50,
+      "tile": "assets/uploads/1796732547969-2.jpg",
+      "logo": "assets/uploads/1796732547969-3.png",
+      "featured": true,
+      "inWall": true,
+      "market": "UAE",
       "year": "2026"
     },
     {
