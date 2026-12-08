@@ -398,7 +398,7 @@ function fill(d){d.theme=d.theme||{};const t=d.theme;
   d.nav=Object.assign({work:"work",about:"about",contact:"contact",showCount:true},d.nav||{});
   d.contact=Object.assign({headContact:"Contact",headSocial:"Social",headServices:"Services"},d.contact||{});
   d.clients=d.clients||{};if(d.clients.showOpen==null)d.clients.showOpen=true;
-  d.films=d.films||{};const FD={layout:"stack",numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
+  d.films=d.films||{};const FD={layout:"stack",navWhite:true,numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
   d.styles=d.styles||{};d.about=d.about||{};d.projects=d.projects||[];
   d.sections=normSecs(d.sections,BUILT);d.projects.forEach(p=>{if(p&&p.page&&p.page.sections)p.page.sections=normSecs(p.page.sections,PBUILT)});
   if(!t.navP)t.navP=t.text;d.templates=d.templates||[];d.form=d.form||{};d.pp=Object.assign({back:"← All work",next:"Next project",watch:"Watch the film ↗",view:"View project ↗"},d.pp||{})}
@@ -702,10 +702,12 @@ const SECX={
   clients:()=>[box(dToggle("clients.showOpen","Show the empty spot",{redraw:true}))],
   films:()=>{const F=()=>S.films||(S.films={});const kids=[grp("Layout",true,dSeg("films.layout","Show films as",[["stack","Folders"],["slider","Slider"],["list","List"]]))];
     if((F().layout||"stack")==="stack"){
-      kids.push(grp("Folders",true,dSelect("films.size","Card size",[["","Medium"],["s","Small"],["l","Large"]]),dSelect("films.speed","Scroll per film",[["","Normal"],["slow","Slow — more scrolling per film"],["fast","Fast — less scrolling"]]),
-        dToggle("films.full","Show the whole image (no cropping)"),dToggle("films.numbers","Numbers on the cards"),dToggle("films.cursor","Round “View project” cursor over the cards"),
-        dText("films.unit","Word after the count (e.g. films)"),dText("films.hint","Scroll hint text"),
-        el(`<p class="help">Visitors scroll through the stack: each film stands up out of the pile in turn. Click a card in the pile to jump to it; click the standing card to open it. Arrow keys work too.</p>`)))}
+      kids.push(grp("Folders",true,dSelect("films.fit","Images on computers",[["","Fill the whole screen"],["contain","Show the whole image (blurred edges)"]]),
+        dSelect("films.fitM","Images on phones",[["","Show the whole image (blurred edges)"],["cover","Fill the whole screen (crops the sides)"]]),
+        dSelect("films.peek","Next films peeking at the bottom",[["","3 tabs"],["2","2 tabs"],["1","1 tab"],["0","None"]]),
+        dSelect("films.speed","Scroll per film",[["","Normal"],["slow","Slow — more scrolling per film"],["fast","Fast — less scrolling"]]),
+        dToggle("films.navWhite","White header while over the films"),dToggle("films.numbers","Numbers on the cards"),dToggle("films.cursor","Round “View project” cursor"),
+        el(`<p class="help">Each film fills the screen. Scrolling pulls the next one up out of the pile while the current one sinks back. Click a tab at the bottom to jump to it; click the open film to visit it. Arrow keys work too.</p>`)))}
     if(F().layout==="slider"){const nat=F().ratio==="orig";
       kids.push(grp("Images",true,dSelect("films.ratio","Card shape",[["16/9","16:9 frame"],["orig","Natural size of each image"],["16/10","16:10 frame"],["4/3","4:3 frame"],["1/1","Square frame"],["4/5","Portrait 4:5"],["3/4","Tall 3:4"]]),
         nat?null:dToggle("films.full","Show the whole image (no cropping)"),
