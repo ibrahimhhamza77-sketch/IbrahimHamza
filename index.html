@@ -105,6 +105,28 @@ nav sup{font:500 10px var(--mono);margin-left:3px;opacity:.8}
 .films .fbar{position:sticky;top:90px;align-self:start}
 /* All Films as a slider */
 .films:not(.as-slider) :is(.fnav,.fslide){display:none}
+/* All Films as 3D folders */
+.films:not(.as-stack) .fstack{display:none}
+.films.as-stack{display:block}.films.as-stack #rows,.films.as-stack .fnav{display:none}
+.films.as-stack .fbar{position:static;margin-bottom:0}
+.fstack{position:relative;margin-inline:calc(-1 * var(--g))}
+.fs-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.fs-scene{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 30%}
+.fs-card{position:absolute;left:50%;top:0;width:var(--cw,min(46vw,700px));aspect-ratio:16/9;margin-left:calc(var(--cw,min(46vw,700px)) / -2);transform-origin:50% 100%;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--text) 6%,#000);box-shadow:0 -1px 0 rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.35);will-change:transform;backface-visibility:hidden;cursor:pointer}
+.fs-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.fs-card[data-fit] img{object-fit:contain}.fs-card img.logo{object-fit:contain;padding:18%}
+.fs-card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;transition:opacity .2s}
+.fs-card .fs-no{position:absolute;left:12px;top:10px;font:500 11px var(--mono);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:1}
+.fs-lab{position:absolute;z-index:5;font:500 12px/1.4 var(--mono);color:var(--muted);pointer-events:none}
+.fs-lab b{display:block;margin-top:4px;font:400 clamp(18px,1.6vw,24px)/1.15 var(--font);letter-spacing:-.02em;color:var(--text)}
+.fs-l{left:var(--g);top:50%;transform:translateY(-50%);max-width:22vw}
+.fs-r{right:var(--g);top:50%;transform:translateY(-50%);text-align:right}
+.fs-bl{left:var(--g);bottom:24px}.fs-br{right:var(--g);bottom:24px;text-align:right;max-width:40vw;color:var(--text)}
+.fs-r .fs-n{display:block;font:300 clamp(36px,4vw,60px)/1 var(--font);letter-spacing:-.04em;color:var(--text);font-variant-numeric:tabular-nums}
+.fs-hint{transition:opacity .4s}.fstack.moved .fs-hint{opacity:0}
+.films.as-stack .also{margin-top:20px}
+#fcur.stack{width:104px;height:104px;margin:-52px 0 0 -52px;background:var(--accent);color:#fff;text-align:center;line-height:1.2;padding:0 14px}
+@media(max-width:640px){.fs-card{--cw:88vw}.fs-l{top:auto;bottom:70px;transform:none;max-width:60vw}.fs-r{top:auto;bottom:70px;transform:none}.fs-bl{bottom:24px}.fs-br{display:none}.fs-scene{perspective-origin:50% 34%}}
 .films.as-slider{display:block}.films.as-slider #rows{display:none}
 .films.as-slider .fbar{position:static;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
 .fnav{display:flex;align-items:center;gap:10px}
@@ -350,6 +372,11 @@ html:not(.preview) .is-empty{display:none!important}
     <div class="fnav"><button type="button" id="fPrev" aria-label="Previous films">←</button><span class="fcount mono" id="fCount" aria-live="polite"></span><button type="button" id="fNext" aria-label="Next films">→</button></div></div>
   <div>
     <ul class="rows" id="rows"></ul>
+    <div class="fstack" id="fStack" tabindex="0" aria-label="All films — scroll to flip through"><div class="fs-sticky"><div class="fs-scene" id="fsScene"></div>
+      <div class="fs-lab fs-l"><span id="fsType"></span><b id="fsName"></b></div>
+      <div class="fs-lab fs-r"><span class="fs-n" id="fsNum"></span><span id="fsTot"></span></div>
+      <div class="fs-lab fs-bl fs-hint" id="fsHint">Scroll to flip through ↓</div>
+      <div class="fs-lab fs-br" id="fsFilm"></div></div></div>
     <div class="fslide"><div class="ftrack" id="fTrack" tabindex="0" aria-label="All films"></div><div class="fprog" id="fProg" role="slider" aria-label="Scroll through films" aria-valuemin="0" aria-valuemax="100" tabindex="-1"><i></i></div></div>
     <div class="also" id="make"></div>
   </div>
@@ -531,7 +558,10 @@ function render(site){
     <img class="flat" src="${esc(img)}" alt="Frame from the ${esc(p.client)} AI film" loading="lazy" style="object-position:${x} 50%"></a></div><div></div></article>`}).join(""):`<p class="empty">No featured projects yet.</p>`;
   /* films index */
   $("rows").innerHTML=P.map(p=>`<li data-p="${p._i}"><a class="row" href="${esc(link(p).h)}" ${link(p).x}>${p.tile||p.image?`<img src="${esc(url(p.tile||p.image))}" alt="" loading="lazy">`:`<span></span>`}<div><b data-s="films.client">${esc(p.client)}</b><span data-s="films.sub">${esc(p.film||p.type)}</span></div><em data-s="films.type">${esc(p.type)} ↗</em></a></li>`).join("");
-  const FL=site.films||{},sl=(FL.layout||"slider")==="slider";NODES.films.classList.toggle("as-slider",sl);
+  const FL=site.films||{},lay=FL.layout||"stack",sl=lay==="slider",stk=lay==="stack";NODES.films.classList.toggle("as-slider",sl);NODES.films.classList.toggle("as-stack",stk);
+  if(stk){FS.list=P;const film=site.projectLinks==="film";$("fsScene").innerHTML=P.map((p,n)=>{const im=p.image||p.tile,logo=!p.image&&p.tile;
+      return`<a class="fs-card" data-p="${p._i}" data-n="${n}" href="${esc(link(p).h)}" ${link(p).x} draggable="false"${FL.full!==false?" data-fit":""} aria-label="${esc(p.client)}">${im?`<img src="${esc(url(im))}" alt="" loading="${n<6?"eager":"lazy"}"${logo?' class="logo"':""}>`:""}${FL.numbers===false?"":`<span class="fs-no">${String(n+1).padStart(2,"0")}</span>`}</a>`}).join("");
+    fSt.style.setProperty("--cw",{s:"min(36vw,560px)",l:"min(58vw,880px)"}[FL.size]||"");$("fsTot").textContent=`${P.length} ${(FL.unit||"films")}`;$("fsHint").textContent=FL.hint||"Scroll to flip through ↓";FS.step={slow:150,fast:70}[FL.speed]||105;FS.film=film;stackLayout();FS.cur=FS.target=Math.min(FS.cur||0,P.length-1);stackDraw()}
   if(sl){const ratio=FL.ratio||"16/9",nat=ratio==="orig",full=FL.full!==false||nat,rr=String(ratio).split("/"),wide=nat||(+rr[0]>+rr[1]);
     Object.assign($("fTrack").dataset,{});["full","nat","wide","focus"].forEach(k=>delete $("fTrack").dataset[k]);if(full)$("fTrack").dataset.full="";if(nat)$("fTrack").dataset.nat="";if(wide)$("fTrack").dataset.wide="";if(FL.focus!==false)$("fTrack").dataset.focus="";
     const film=site.projectLinks==="film",pp=site.pp||{};
@@ -627,6 +657,29 @@ function buildCSS(site){const ST=site.styles||{},base=[],t=[],m=[],hid=[];
       if(w.type==="spacer"){const h=w.h||{};base.push(`${s} .wsp{height:${+h.d||40}px}`);if(h.t)t.push(`${s} .wsp{height:${+h.t}px}`);if(h.m)m.push(`${s} .wsp{height:${+h.m}px}`)}
       if(w.type==="gallery"){const c2=w.cols||{};base.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.d||3)},minmax(0,1fr));gap:${+w.gap>=0?+w.gap:12}px}`);t.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.t||2)},minmax(0,1fr))}`);m.push(`${s} .wgal{grid-template-columns:repeat(${cl(c2.m||1)},minmax(0,1fr))}`)}})});
   return base.join("\n")+(t.length?`\n@media ${MQ.t}{${t.join("\n")}}`:"")+(m.length?`\n@media ${MQ.m}{${m.join("\n")}}`:"")+"\n"+hid.join("\n")}
+/* All Films as 3D folders: scroll flips through a tilted stack, the active one stands up */
+const FS={list:[],cur:0,target:0,step:105,raf:0,film:false},fSt=$("fStack");
+function stackLayout(){const n=FS.list.length;fSt.style.height=`calc(100svh + ${Math.max(0,n-1)*FS.step}px)`}
+function stackTarget(){const r=fSt.getBoundingClientRect(),span=fSt.offsetHeight-innerHeight;if(span<=0)return 0;return Math.max(0,Math.min(FS.list.length-1,(-r.top)/span*(FS.list.length-1)))}
+function stackDraw(){const cards=$("fsScene").children,n=cards.length;if(!n)return;const W=cards[0].offsetWidth||700,H=W*9/16,vh=fSt.querySelector(".fs-sticky").clientHeight||innerHeight,mob=innerWidth<=640;
+  const focus=Math.min(vh*(mob?.5:.62),H+vh*.16),TILT=58,proj=.56*H,gapD=Math.max(mob?26:34,Math.min(H*.16,(vh-focus-proj)/5.2)),gapU=Math.max(14,Math.min(H*.09,(focus-H)/4.2));
+  for(let i=0;i<n;i++){const c=cards[i],t=i-FS.cur,a=Math.abs(t);if(t>9||t<-7){c.style.visibility="hidden";continue}c.style.visibility="";
+    const k=Math.min(1,a),hv=c.matches(":hover")&&a>.5?-gapD*.45:0,
+      y=t>=0?focus+(proj+4)*k+gapD*Math.max(0,t-1):focus-(H-proj+gapU)*k-gapU*Math.max(0,a-1),z=t>=0?t*14:-a*60;
+    c.style.transform=`translate3d(0,${(y-H+hv).toFixed(1)}px,${z.toFixed(1)}px) rotateX(${(TILT*k).toFixed(2)}deg)`;c.style.zIndex=String(t>=0?1000-Math.round(t*10):900-Math.round(a*10));
+    c.style.setProperty("--dim",(t<0?Math.min(.65,.15+a*.1)*k:Math.min(.45,Math.max(0,t-.6)*.05)).toFixed(2))}
+  const i=Math.round(FS.cur),p=FS.list[i];if(p){$("fsName").textContent=p.client;$("fsType").textContent=p.type||"";$("fsNum").textContent=`${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`;$("fsFilm").textContent=p.film||""}}
+function stackLoop(){FS.target=stackTarget();const d=FS.target-FS.cur;FS.cur=Math.abs(d)<.002||reduce?FS.target:FS.cur+d*.14;stackDraw();if(FS.cur>.3)fSt.classList.add("moved");FS.raf=Math.abs(FS.target-FS.cur)>.001?requestAnimationFrame(stackLoop):0}
+const stackKick=()=>{if(!FS.raf&&NODES.films.classList.contains("as-stack"))FS.raf=requestAnimationFrame(stackLoop)};
+addEventListener("scroll",stackKick,{passive:true});addEventListener("resize",()=>{stackLayout();stackDraw()});
+function stackGo(i){const n=FS.list.length,span=fSt.offsetHeight-innerHeight;if(!n||span<=0)return;i=Math.max(0,Math.min(n-1,i));scrollTo({top:fSt.getBoundingClientRect().top+scrollY+span*(i/(n-1||1))+1,behavior:reduce?"auto":"smooth"})}
+$("fsScene").addEventListener("click",e=>{const c=e.target.closest(".fs-card");if(!c||PREVIEW)return;const i=+c.dataset.n;if(Math.abs(i-FS.cur)>.5){e.preventDefault();stackGo(i)}});
+$("fsScene").addEventListener("mouseover",()=>stackDraw());$("fsScene").addEventListener("mouseout",()=>stackDraw());
+fSt.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();stackGo(Math.round(FS.cur)+1)}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();stackGo(Math.round(FS.cur)-1)}});
+fSt.addEventListener("pointermove",e=>{if(!fine||PREVIEW||(S.films||{}).cursor===false)return;const c=e.target.closest(".fs-card"),on=c&&Math.abs(+c.dataset.n-FS.cur)<.5;
+  fC.classList.toggle("on",!!c);fC.classList.add("stack");fC.style.left=e.clientX+"px";fC.style.top=e.clientY+"px";fC.textContent=on?(FS.film?"Watch film":"View project"):"Open"});
+fSt.addEventListener("pointerleave",()=>{fC.classList.remove("on");setTimeout(()=>fC.classList.remove("stack"),300)});
+
 /* All Films slider: arrows, keys, drag with momentum, scrubber, focus, tilt, cursor, auto-slide */
 const fT=$("fTrack"),fP=$("fProg"),fC=$("fcur");
 const padL=()=>parseFloat(getComputedStyle(fT).paddingLeft)||0;
