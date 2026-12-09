@@ -7,7 +7,7 @@
 <meta name="description" content="Ibrahim Hamza — AI Creative Director. Cinematic brand films, visuals and jingles made with AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@500&family=UnifrakturMaguntia&family=Anton&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet, confident studio site — big light type, lots of black, one loud red moment.
    IDEA: the reel as a stack of film prints bending past you as you scroll.
@@ -58,6 +58,53 @@ nav ul{display:flex;gap:clamp(18px,3vw,44px);list-style:none;margin:0;padding:0}
 nav a{display:inline-block;padding:10px 0}
 nav sup{font:500 10px var(--mono);margin-left:3px;opacity:.8}
 
+/* loader: tiles (default) */
+#loader:not(.classic){background:#000;color:#f3e6dc}
+#loader:not(.classic) .mark,#loader:not(.classic)>.mono{display:none}
+#loader.classic :is(.ld-grid,.ld-m,.ld-lab,.ld-line){display:none}
+#loader.done:not(.classic){clip-path:none;opacity:0;transition:opacity .7s ease .05s}
+.ld-grid{background:#000;position:absolute;left:50%;top:45%;width:min(50vw,calc(56vh * 1.75));aspect-ratio:7/4;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(4,1fr);isolation:isolate;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s}
+.ld-grid i{background:#000 var(--ldi,none) no-repeat;opacity:0;filter:grayscale(1) contrast(1.25) brightness(.95)}
+.ld-grid i.on{opacity:1}.ld-grid:not(.ready){opacity:0}
+.ld-grid::after{content:"";position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;pointer-events:none}
+.ld-grid.notint::after{display:none}.ld-grid.notint i{filter:none}
+#loader.done .ld-grid{transform:translate(-50%,-50%) scale(1.15)}
+.ld-m{position:absolute;font:500 10px/1.45 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#a99c94;white-space:pre-line;max-width:40vw}
+.ld-tl{left:var(--g);top:22px}.ld-tr{right:var(--g);top:22px;text-align:right}.ld-bl{left:var(--g);bottom:22px}
+#loader:not(.classic) .pct{right:var(--g);bottom:16px;display:flex;align-items:baseline;gap:8px;font:400 clamp(30px,3.4vw,46px)/1 "Anton",var(--font);letter-spacing:0;color:#f3e6dc}
+#loader:not(.classic) .pct sup{font:400 .42em "Anton",var(--font);color:#a99c94;margin:0;vertical-align:baseline}
+.ld-lab{font:400 .42em "Anton",var(--font);letter-spacing:.02em;color:#a99c94;text-transform:uppercase}
+#loader:not(.classic) .bar{display:none}
+.ld-line{position:absolute;left:50%;bottom:26px;width:min(22vw,260px);height:1px;transform:translateX(-50%);background:rgba(255,255,255,.14);overflow:hidden}
+.ld-line b{position:absolute;inset:0;background:#f3e6dc;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media(max-width:640px){.ld-grid{width:88vw;top:42%}.ld-tr{display:none}.ld-line{left:var(--g);transform:none;bottom:70px;width:40vw}}
+
+/* hero: big letters poster (default) */
+.hero.poster{height:auto;min-height:100svh;background:var(--phBg,var(--bg));display:flex;flex-direction:column;padding-top:clamp(96px,7.6vw,118px)}
+.hero.poster>.bg,.hero.poster>.word,.hero.poster>.blob{display:none}
+.hero:not(.poster) :is(.ph-word,.ph-script,.ph-bg){display:none}
+.ph-bg{position:absolute;z-index:-1;left:50%;top:44%;width:min(70vw,1100px);aspect-ratio:16/10;transform:translate(calc(-50% + var(--mx,0px)),calc(-50% + var(--my,0px)));-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%);opacity:0;transition:opacity 1.6s ease .4s,transform .9s cubic-bezier(.2,.7,.2,1);isolation:isolate;pointer-events:none}
+.hero.go .ph-bg{opacity:var(--phBgO,.55)}
+.ph-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.7)}
+.ph-bg::after{content:"";position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply}
+.ph-bg.notint img{filter:brightness(.6)}.ph-bg.notint::after{display:none}
+.ph-word{position:relative;margin:0;padding-inline:var(--g);font:400 var(--phFs,20vw)/.8 "Anton","Bebas Neue","Oswald",Impact,var(--font);text-transform:uppercase;white-space:nowrap;letter-spacing:0;color:var(--heroWord);user-select:none;display:flex;justify-content:space-between}
+.pl{position:relative;display:inline-block;cursor:default}
+.pl>i{font-style:normal;position:absolute;inset:0;background:var(--li,none) center/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity .45s ease}
+.pl.show>i{opacity:1}
+.hero.poster:not(.go) .pl,.hero.poster:not(.go) .ph-script{opacity:0}
+.hero.go .pl{animation:phDrop .95s cubic-bezier(.16,.84,.24,1) calc(var(--i)*85ms) both,phCol .7s ease calc(1.05s + var(--i)*70ms) both}
+@keyframes phDrop{from{opacity:0;transform:translateY(-34%) scaleY(1.35);filter:blur(10px)}55%{opacity:1}to{opacity:1;transform:none;filter:none}}
+@keyframes phCol{from{color:var(--accent)}to{color:var(--heroWord)}}
+.hero.poster.noint .pl{animation:none!important}
+.ph-script{position:relative;align-self:flex-end;margin:calc(var(--phFs,20vw) * -.17) var(--g) 0 0;font:400 calc(var(--phFs,20vw) * var(--phSs,.3))/1 var(--bl);color:var(--accent);transform:rotate(-6deg);white-space:nowrap;pointer-events:none;z-index:2}
+.hero.go .ph-script{animation:phScript 1.2s cubic-bezier(.2,.8,.2,1) calc(.9s + var(--n,6)*70ms) both}
+@keyframes phScript{from{opacity:0;clip-path:inset(0 100% 0 0);transform:rotate(-6deg) translateX(-4%)}to{opacity:1;clip-path:inset(0 -10% 0 0);transform:rotate(-6deg)}}
+.hero.poster .foot{position:relative;left:auto;right:auto;bottom:auto;margin:auto var(--g) clamp(28px,4vw,56px);padding-top:clamp(40px,6vw,90px)}
+.hero.poster .foot>*{transition:opacity 1s ease 1.6s,transform 1s cubic-bezier(.2,.8,.2,1) 1.6s}
+.hero.poster:not(.go) .foot>*{opacity:0;transform:translateY(16px)}
+.hero.poster h1{color:var(--heroText)}
+@media(max-width:640px){.hero.poster{min-height:88svh;padding-top:104px}.ph-bg{width:120vw;top:50%}}
 /* hero */
 .hero{position:relative;height:max(86svh,calc(32vw + 260px));overflow:hidden;isolation:isolate;background:var(--heroBg)}
 .hero .bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(80% 70% at var(--gx,50%) 10%,color-mix(in srgb,var(--heroBg),#fff 22%) 0%,var(--heroBg) 45%,color-mix(in srgb,var(--heroBg),#000 25%) 100%)}
@@ -385,7 +432,10 @@ html:not(.preview) .is-empty{display:none!important}
 <div id="loader" aria-hidden="true">
   <div class="mark" data-s="logo"><span data-t="logo.top"></span><span data-t="logo.bottom" style="display:block;transform:translateX(.45em)"></span></div>
   <div class="mono">Loading…</div>
-  <div class="pct"><span id="pct">000</span><sup>%</sup></div>
+  <div class="ld-grid" id="ldGrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ld-m ld-tl" id="ldTl"></div><div class="ld-m ld-tr" id="ldTr"></div><div class="ld-m ld-bl" id="ldBl"></div>
+  <div class="ld-line"><b id="ldLine"></b></div>
+  <div class="pct"><span class="ld-lab" id="ldLab">Loading</span><span id="pct">000</span><sup>%</sup></div>
   <div class="bar" id="bar"></div>
 </div>
 
@@ -402,6 +452,9 @@ html:not(.preview) .is-empty{display:none!important}
 <header class="hero" id="top" data-sec="hero">
   <div class="bg" id="bg"></div>
   <p class="word" aria-hidden="true" data-t="hero.word" data-s="hero.word"></p>
+  <div class="ph-bg" id="phBg"><img id="phBgImg" alt=""></div>
+  <h2 class="ph-word" id="phWord" data-s="hero.big"></h2>
+  <span class="ph-script" id="phScript" data-s="hero.script" aria-hidden="true"></span>
   <div class="blob"></div><div class="blob b2"></div>
   <div class="foot">
     <h1><span class="blk" data-t="hero.headline" data-s="hero.headline"></span><span class="blk" data-t="hero.sub" data-s="hero.sub"></span></h1>
@@ -637,6 +690,7 @@ function render(site){
   if(PI>-1||WP)document.querySelectorAll('nav a[href^="#"],.foot-wrap a[href^="#"]').forEach(a=>a.setAttribute("href","./"+a.getAttribute("href")));
   for(const k in T)if(T[k]&&k!=="font")r.setProperty("--"+k,T[k]);
   if(site.meta){document.title=site.meta.title||document.title;const m=document.querySelector('meta[name=description]');if(m&&site.meta.description)m.content=site.meta.description}
+  heroPoster(site);ldSetup(site);
   layoutPage(site);if(PI>-1)renderProject(site,PI);if(WP)renderWork(site);
   document.querySelectorAll("[data-t]").forEach(el=>{if(el===editing)return;const v=get(site,el.dataset.t);el.innerHTML=br(v==null||v===""?(el.dataset.d||""):v)});
   if(!T.nav)r.setProperty("--nav",T.text||"#fff");
@@ -888,7 +942,8 @@ setInterval(tick,15000);
 /* header turns dark over the light About section */
 const navEl=document.querySelector("nav");
 const navTone=()=>{const a=$("about").getBoundingClientRect(),y=navEl.offsetHeight/2;navEl.classList.toggle("light",a.height>0&&a.top<=y&&a.bottom>=y);
-  const f=fSt.getBoundingClientRect();navEl.classList.toggle("onfilm",NODES.films.classList.contains("as-stack")&&((S||{}).films||{}).navWhite!==false&&f.height>0&&f.top<=y&&f.bottom>=y)};
+  const f=fSt.getBoundingClientRect();const hr=$("top").getBoundingClientRect(),onHero=$("top").classList.contains("poster")&&!$("page").hidden&&((S||{}).hero||{}).navWhite!==false&&hr.height>0&&hr.top<=y&&hr.bottom>=y;
+  navEl.classList.toggle("onfilm",onHero||NODES.films.classList.contains("as-stack")&&((S||{}).films||{}).navWhite!==false&&f.height>0&&f.top<=y&&f.bottom>=y)};
 addEventListener("scroll",navTone,{passive:true});addEventListener("resize",navTone);
 
 /* reveal */
@@ -919,10 +974,49 @@ $("copy").addEventListener("click",async()=>{if(PREVIEW)return;const em=get(S||{
 
 /* loader */
 const LD=$("loader"),pct=$("pct"),bar=$("bar");let shown=0,loaded=false;
+const LDS={imgs:[],k:0,t:0,on:false,tint:true,ready:false};
+function ldSetup(site){if(!LD.isConnected)return;const L=site.loader||{},cl=L.style==="classic";LD.classList.toggle("classic",cl);$("ldLab").textContent=L.label??"Loading";
+  $("ldTl").textContent=L.tl??[get(site,"logo.top"),get(site,"logo.bottom")].filter(Boolean).join(" ")+"\n"+(get(site,"hero.role")||"AI Creative Director");
+  $("ldTr").textContent=L.tr??[get(site,"hero.city")||"",String(new Date().getFullYear())].filter(Boolean).join("\n");$("ldBl").textContent=L.bl??"Selected\nAI films";
+  $("ldGrid").classList.toggle("notint",L.tint===false);if(cl||LDS.ready||PREVIEW)return;LDS.ready=true;
+  const src=(L.images&&L.images.length?L.images:(site.projects||[]).filter(p=>p&&p.image).map(p=>p.image)).slice(0,6);
+  src.forEach(u=>{const im=new Image();im.onload=()=>{LDS.imgs.push({u:url(u),w:im.naturalWidth,h:im.naturalHeight});if(LDS.imgs.length===1)ldImg()};im.src=url(u)})}
+function ldImg(){if(!LDS.imgs.length)return;const G=$("ldGrid"),im=LDS.imgs[LDS.k++%LDS.imgs.length],gw=G.clientWidth,gh=G.clientHeight;if(!gw)return;G.classList.add("ready");
+  /* cover the whole frame without stretching: same maths as object-fit:cover, split across the tiles */
+  const sc=Math.max(gw/im.w,gh/im.h),bw=im.w*sc,bh=im.h*sc,ox=(bw-gw)/2,oy=(bh-gh)/2;G.style.setProperty("--ldi",`url("${im.u}")`);
+  [...G.children].forEach(c=>{c.style.backgroundImage="var(--ldi)";c.style.backgroundSize=`${bw}px ${bh}px`;c.style.backgroundPosition=`${-(c.offsetLeft+ox)}px ${-(c.offsetTop+oy)}px`})}
+function ldTick(t){if(!LDS.imgs.length)return;const cells=[...$("ldGrid").children],N=cells.length,p=shown/100,want=Math.round(N*(p>=1?1:.3+.42*p));
+  if(t-LDS.t>650&&p<1){LDS.t=t;ldImg()}
+  const on=cells.filter(c=>c.classList.contains("on"));
+  for(let j=0;j<3;j++){const c=cells[Math.random()*N|0];c.classList.toggle("on",on.length<want?true:Math.random()<.4)}
+  if(p>=1)cells.forEach(c=>c.classList.add("on"));else if(on.length>want+3)on[Math.random()*on.length|0].classList.remove("on")}
+let ldLast=0;
 addEventListener("load",()=>{loaded=true});setTimeout(()=>{loaded=true},4500);
-const finish=()=>{LD.classList.add("done");document.body.classList.remove("loading");setTimeout(()=>LD.remove(),1100)};
-const step=()=>{const target=loaded?100:Math.min(90,shown+1.2);shown+=(target-shown)*.08+.3;if(shown>=99.5)shown=100;
-  pct.textContent=String(Math.floor(shown)).padStart(3,"0");bar.style.width=shown+"%";shown<100?requestAnimationFrame(step):setTimeout(finish,300)};
+const finish=()=>{LD.classList.add("done");heroGo();try{sessionStorage.setItem("ih-seen","1")}catch(e){}document.body.classList.remove("loading");setTimeout(()=>LD.remove(),1100)};
+const step=t=>{const target=loaded?100:Math.min(90,shown+1.2);shown+=(target-shown)*.08+.3;if(shown>=99.5)shown=100;
+  const cl=LD.classList.contains("classic");pct.textContent=cl?String(Math.floor(shown)).padStart(3,"0"):String(Math.floor(shown));bar.style.width=shown+"%";$("ldLine").style.setProperty("--p",shown/100);
+  if(!cl&&t-ldLast>110){ldLast=t;ldTick(t)}
+  shown<100?requestAnimationFrame(step):setTimeout(finish,cl?300:650)};
+/* hero poster: big letters that drop in, then show film stills inside them */
+const PH={imgs:[],timer:0,k:0};
+function fitWord(){const w=$("phWord");if(!w||!w.textContent)return;const H=$("top");if(!H.classList.contains("poster"))return;
+  w.style.setProperty("--phFs","100px");const pad=parseFloat(getComputedStyle(w).paddingLeft)*2,inner=[...w.children].reduce((a,c)=>a+c.getBoundingClientRect().width,0);
+  w.style.removeProperty("--phFs");if(!inner)return;const fs=Math.max(40,(w.clientWidth-pad)/inner*100*.97);H.style.setProperty("--phFs",fs.toFixed(2)+"px")}
+function heroPoster(site){const h=site.hero||{},H=$("top"),on=h.style!=="classic";H.classList.toggle("poster",on);if(!on){clearInterval(PH.timer);return}
+  const word=(h.big??"Ibrahim").trim()||"Ibrahim",W=$("phWord");W.setAttribute("aria-label",word);
+  W.innerHTML=[...word].map((ch,i)=>ch===" "?`<span class="pl" style="--i:${i}">&nbsp;</span>`:`<span class="pl" style="--i:${i}">${esc(ch)}<i aria-hidden="true">${esc(ch)}</i></span>`).join("");
+  H.style.setProperty("--n",word.length);$("phScript").textContent=h.script??"Hamza";H.style.setProperty("--phSs",h.scriptSize?h.scriptSize/100:.3);
+  const bgi=h.image||((site.projects||[]).find(p=>p&&p.image)||{}).image;$("phBgImg").src=bgi?url(bgi):"";$("phBg").style.display=bgi&&h.bgImage!==false?"":"none";$("phBg").classList.toggle("notint",h.tint===false);
+  H.style.setProperty("--phBgO",h.bgOpacity!=null?h.bgOpacity/100:.45);H.classList.toggle("noint",h.intro===false);
+  PH.imgs=(h.letterImages&&h.letterImages.length?h.letterImages:(site.projects||[]).filter(p=>p&&p.image).map(p=>p.image)).map(url).sort(()=>Math.random()-.5);
+  PH.fx=h.letterFx||"both";document.fonts&&document.fonts.load('100px "Anton"',word).then(fitWord);fitWord();
+  W.querySelectorAll(".pl").forEach(l=>{l.onmouseenter=()=>{if(PH.fx!=="off"&&PH.fx!=="auto")phShow(l,0)};l.onmouseleave=()=>{if(PH.fx==="hover"||PH.fx==="both")setTimeout(()=>l.classList.remove("show"),250)}});
+  clearInterval(PH.timer);if((PH.fx==="both"||PH.fx==="auto")&&PH.imgs.length&&!reduce)PH.timer=setInterval(()=>{if(scrollY>innerHeight||document.hidden)return;const L=[...W.querySelectorAll(".pl")].filter(l=>!l.classList.contains("show")&&l.textContent.trim());const l=L[Math.random()*L.length|0];if(l)phShow(l,1700)},1500);
+  if(PREVIEW)H.classList.add("go")}
+function phShow(l,ms){if(!PH.imgs.length)return;l.style.setProperty("--li",`url("${PH.imgs[PH.k++%PH.imgs.length]}")`);l.classList.add("show");if(ms)setTimeout(()=>l.classList.remove("show"),ms)}
+function heroGo(){$("top").classList.add("go")}
+addEventListener("resize",()=>fitWord());
+if(fine&&!PREVIEW&&!reduce)addEventListener("pointermove",e=>{if(scrollY>innerHeight)return;const b=$("phBg");b.style.setProperty("--mx",((e.clientX/innerWidth-.5)*-40).toFixed(1)+"px");b.style.setProperty("--my",((e.clientY/innerHeight-.5)*-24).toFixed(1)+"px")});
 
 /* =====================================================================
    canvas editor — only inside the panel's live preview
@@ -995,7 +1089,8 @@ if(PREVIEW){
 /* boot: load content.js (cache-busted), or wait for the admin panel in preview mode */
 let fromPanel=false;
 function boot(){if(fromPanel){}else if(window.SITE)render(window.SITE);else document.body.insertAdjacentHTML("afterbegin",'<p style="padding:80px 24px">content.js is missing or broken.</p>');
-  if(PREVIEW||reduce)finish();else requestAnimationFrame(step)}
+  let seen=false;try{seen=sessionStorage.getItem("ih-seen")==="1"}catch(e){}
+  if(PREVIEW||reduce||(seen&&((window.SITE||{}).loader||{}).once===true)||PI>-1||WP){LD.style.transition="none";finish()}else requestAnimationFrame(step)}
 if(PREVIEW){
   addEventListener("message",e=>{if(e.source!==parent||!e.data)return;const m=e.data;
     if(m.type==="sel"){window.__ed.set(m.sel,m.names);if(m.goto){const t=document.querySelector(m.goto);t&&t.scrollIntoView({behavior:"smooth",block:"center"})}return}

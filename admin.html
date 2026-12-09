@@ -407,6 +407,8 @@ function fill(d){d.theme=d.theme||{};const t=d.theme;
   d.nav=Object.assign({work:"work",about:"about",contact:"contact",showCount:true},d.nav||{});
   d.contact=Object.assign({headContact:"Contact",headSocial:"Social",headServices:"Services"},d.contact||{});
   d.clients=d.clients||{};if(d.clients.showOpen==null)d.clients.showOpen=true;
+  d.hero=d.hero||{};{const HD={intro:true,navWhite:true,bgImage:true,tint:true};for(const k in HD)if(d.hero[k]==null)d.hero[k]=HD[k]}
+  d.loader=d.loader||{};if(d.loader.tint==null)d.loader.tint=true;
   d.work=d.work||{};const WD={layout:"marquee",ratio:"16/9",hoverPause:true,dim:true,captions:true};for(const k in WD)if(d.work[k]==null||d.work[k]==="")d.work[k]=WD[k];
   d.films=d.films||{};const FD={layout:"stack",navWhite:true,endCard:true,allBtn:true,numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
   d.styles=d.styles||{};d.about=d.about||{};d.projects=d.projects||[];
@@ -684,6 +686,8 @@ const fromProjects=n=>[note(`${n} come from your projects.`),box(goProjects())];
 const ELS={
   "logo":{n:"Logo",sec:"header",c:()=>[box(dText("logo.top","Line 1"),dText("logo.bottom","Line 2"),el(`<p class="help">Also used in the loader and the footer.</p>`))]},
   "menu":{n:"Menu",sec:"header",c:()=>[box(dText("nav.work","Link 1",{placeholder:"work"}),dText("nav.about","Link 2",{placeholder:"about"}),dText("nav.contact","Link 3",{placeholder:"contact"}),dToggle("nav.showCount","Show the project count next to link 1"))]},
+  "hero.big":{n:"Big word",sec:"hero",c:()=>[box(dText("hero.big","Big word",{placeholder:"Ibrahim"}),dSelect("hero.letterFx","Film stills inside the letters",[["","On hover + by themselves"],["hover","Only on hover"],["auto","Only by themselves"],["off","Off"]]),dColor("heroWord","Color"))]},
+  "hero.script":{n:"Handwritten word",sec:"hero",c:()=>[box(dText("hero.script","Word",{placeholder:"Hamza"}),dRange("hero.scriptSize","Size",10,60,"",30),dColor("accent","Color (accent)"))]},
   "hero.word":{n:"Big word",sec:"hero",c:()=>[box(dText("hero.word","Word",{help:"One short word looks best."}))]},
   "hero.headline":{n:"Headline",sec:"hero",c:()=>[box(dText("hero.headline","Headline"))]},
   "hero.sub":{n:"Sub-headline",sec:"hero",c:()=>[box(dText("hero.sub","Text",{area:true,rows:3}))]},
@@ -737,7 +741,13 @@ const ELS={
 /* section-level extras for built-in sections */
 const SECX={
   header:()=>[grp("Colors",true,dColor("nav","Logo & menu color"),dColor("navLight","Color over the About section"))],
-  hero:()=>[grp("Colors",true,dColor("heroBg","Hero color","The big colored area. Or set an image/gradient in Style."),dColor("heroWord","Big word color"),dColor("heroText","Text color"))],
+  hero:()=>{const H=()=>S.hero||(S.hero={}),po=H().style!=="classic";return[grp("Style",true,dSeg("hero.style","Hero style",[["","Big letters"],["classic","Classic"]])),
+    po?grp("Big letters",true,dText("hero.big","Big word",{placeholder:"Ibrahim",help:"Fills the full width. Short words look best."}),dText("hero.script","Handwritten word",{placeholder:"Hamza"}),
+      dRange("hero.scriptSize","Handwritten word size",10,60,"",30),
+      dSelect("hero.letterFx","Film stills inside the letters",[["","On hover + by themselves"],["hover","Only on hover"],["auto","Only by themselves"],["off","Off"]]),
+      dToggle("hero.intro","Letters drop in when the page opens"),dToggle("hero.navWhite","White header over the hero")):null,
+    po?grp("Background picture",true,dImage("hero.image","Picture behind the word",{help:"Leave empty to use your first project's image."}),dToggle("hero.bgImage","Show the picture"),dToggle("hero.tint","Red tint"),dRange("hero.bgOpacity","Strength",0,100,"",45)):null,
+    grp("Colors",true,po?null:dColor("heroBg","Hero color","The big colored area. Or set an image/gradient in Style."),dColor("heroWord","Big word color"),dColor("accent","Drop-in & handwritten color"),dColor("heroText","Text color"))].filter(Boolean)},
   work:()=>{const W=()=>S.work||(S.work={});const kids=[grp("Layout",true,dSeg("work.layout","Show latest work as",[["marquee","Moving slider"],["classic","Big cards"]]))];
     if((W().layout||"marquee")==="marquee")kids.push(grp("Slider",true,
       dSelect("work.direction","Moves toward",[["","The left ←"],["right","The right →"]]),
@@ -943,11 +953,16 @@ function drawHistory(p){title("History");$("fHist").classList.add("on");const l=
   HIST.map((h,i)=>[h,i]).reverse().forEach(([h,i])=>{const b=el(`<button type="button" class="${i===HI?"cur":i>HI?"fut":""}"><span>${esc(h.label)}</span><small>${new Date(h.t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</small></button>`);b.onclick=()=>goHist(i);l.appendChild(b)});
   p.appendChild(l);p.appendChild(el(`<p class="help pad16">Click any step to go back to it. Ctrl+Z undo · Ctrl+Shift+Z redo. History resets when you reload.</p>`))}
 
-const SITECATS=[["colors","Global colors","Backgrounds, text, accents"],["fonts","Global font","Default font for the site"],["header","Header","Logo, menu, colors"],["identity","Site identity","Browser tab title, Google description"],["projects","Projects","Films, images, logos"],["pages","Project pages","What a click on a project opens"],["form","Contact form","Where form messages go"],["account","Login & publishing","Password, connection, backup"]];
+const SITECATS=[["loader","Loading screen","The intro before the site opens"],["colors","Global colors","Backgrounds, text, accents"],["fonts","Global font","Default font for the site"],["header","Header","Logo, menu, colors"],["identity","Site identity","Browser tab title, Google description"],["projects","Projects","Films, images, logos"],["pages","Project pages","What a click on a project opens"],["form","Contact form","Where form messages go"],["account","Login & publishing","Password, connection, backup"]];
 function drawSite(p){$("fSite").classList.add("on");
-  if(!SITECAT){title("Site settings");const l=el(`<ul class="list"></ul>`);SITECATS.forEach(([k,n,d])=>{const b=el(`<li><button type="button"><span class="ic">›</span><span>${n}<br><span class="help">${d}</span></span></button></li>`);b.firstChild.onclick=()=>{if(k==="projects"){MODE="projects";draw();return}if(k==="pages"||k==="form"){SITECAT=k;draw();return}if(k==="account"){MODE="account";draw();return}if(k==="header"){select({kind:"sec",key:"header"});return}SITECAT=k;draw()};l.appendChild(b)});p.appendChild(l);return}
+  if(!SITECAT){title("Site settings");const l=el(`<ul class="list"></ul>`);SITECATS.forEach(([k,n,d])=>{const b=el(`<li><button type="button"><span class="ic">›</span><span>${n}<br><span class="help">${d}</span></span></button></li>`);b.firstChild.onclick=()=>{if(k==="projects"){MODE="projects";draw();return}if(k==="pages"||k==="form"||k==="loader"){SITECAT=k;draw();return}if(k==="account"){MODE="account";draw();return}if(k==="header"){select({kind:"sec",key:"header"});return}SITECAT=k;draw()};l.appendChild(b)});p.appendChild(l);return}
   const back=()=>{SITECAT=null;draw()};crumbs([{t:"Site settings",fn:back},{t:SITECATS.find(x=>x[0]===SITECAT)[1]}]);title(SITECATS.find(x=>x[0]===SITECAT)[1]);
   if(SITECAT==="colors")p.appendChild(box(dColor("bg","Page background"),dColor("text","Main text"),dColor("muted","Secondary text","Captions and small labels"),dColor("titles","Section titles"),dColor("accent","Accent / hover","Links on hover and solid buttons"),dColor("heroBg","Hero color"),dColor("heroWord","Hero big word"),dColor("heroText","Hero text"),dColor("aboutBg","About background"),dColor("aboutText","About text"),dColor("dot","Status dot"),dColor("nav","Header color"),dColor("navLight","Header over About"),dColor("navP","Header on project pages")));
+  if(SITECAT==="loader"){const cl=(S.loader||{}).style==="classic";p.appendChild(grp("Style",true,dSeg("loader.style","Loading screen",[["","Film tiles"],["classic","Classic"]]),dToggle("loader.once","Show it only once per visit")));
+    if(!cl)p.appendChild(grp("Film tiles",true,dText("loader.label","Word before the %",{placeholder:"Loading"}),dToggle("loader.tint","Red tint on the tiles"),
+      dText("loader.tl","Top-left text",{area:true,rows:2,placeholder:"Ibrahim Hamza\nAI Creative Director"}),dText("loader.tr","Top-right text",{area:true,rows:2,placeholder:"Cairo, Egypt\n2026"}),dText("loader.bl","Bottom-left text",{area:true,rows:2,placeholder:"Selected\nAI films"}),
+      el(`<p class="help">The tiles flicker through stills from your first 6 projects while the site loads. Project and Work pages open without it.</p>`)));
+    p.appendChild(note("The loading screen doesn't play in this preview. Publish and open your site to see it."))}
   if(SITECAT==="pages")p.appendChild(grp("Work page",true,(()=>{const t=dToggle("workPage.enabled","Site has a Work page (yoursite/?work)");const i=t.querySelector("input");i.checked=(S.workPage||{}).enabled!==false;i.onchange=()=>{S.workPage=S.workPage||{};if(i.checked)delete S.workPage.enabled;else S.workPage.enabled=false;fillPages();changed({label:"Work page "+(i.checked?"on":"off")})};return t})(),
     btn("Design the Work page →",()=>setPage("work"),"primary wide"),el(`<p class="help">The menu’s “work” link, “Show all”, the project Back link and “View all work” go there.</p>`)));
   if(SITECAT==="pages")p.appendChild(box(dSeg("projectLinks","Clicking a project opens",[["","Its project page"],["film","The film link"]]),dText("pp.back","Back link"),dText("pp.next","Next project label"),dText("pp.watch","Watch button"),dText("pp.view","Mouse label on cards",{placeholder:"View project ↗"}),
