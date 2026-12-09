@@ -36,7 +36,9 @@ window.SITE = {
     "navWhite": true,
     "bgImage": true,
     "tint": true,
-    "letterFx": ""
+    "letterFx": "",
+    "scriptSize": 10,
+    "script": ""
   },
   "work": {
     "title": "Latest Work",
@@ -499,6 +501,21 @@ window.SITE = {
       "tt": "uppercase",
       "it": "1",
       "ls": -2.5
+    },
+    "hero.big": {
+      "mg": {
+        "t": 0
+      },
+      "pd": {
+        "t": 0
+      }
+    },
+    "hero.script": {
+      "hide": {
+        "d": true,
+        "t": true,
+        "m": true
+      }
     }
   },
   "sections": [
