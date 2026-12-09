@@ -407,7 +407,7 @@ function fill(d){d.theme=d.theme||{};const t=d.theme;
   d.nav=Object.assign({work:"work",about:"about",contact:"contact",showCount:true},d.nav||{});
   d.contact=Object.assign({headContact:"Contact",headSocial:"Social",headServices:"Services"},d.contact||{});
   d.clients=d.clients||{};if(d.clients.showOpen==null)d.clients.showOpen=true;
-  d.hero=d.hero||{};{const HD={intro:true,navWhite:true,bgImage:true,tint:true};for(const k in HD)if(d.hero[k]==null)d.hero[k]=HD[k]}
+  d.hero=d.hero||{};{const HD={intro:true,navWhite:true,bgImage:true,tint:true,letterShuffle:true,stats:true};for(const k in HD)if(d.hero[k]==null)d.hero[k]=HD[k]}
   d.loader=d.loader||{};if(d.loader.tint==null)d.loader.tint=true;
   d.work=d.work||{};const WD={layout:"marquee",ratio:"16/9",hoverPause:true,dim:true,captions:true};for(const k in WD)if(d.work[k]==null||d.work[k]==="")d.work[k]=WD[k];
   d.films=d.films||{};const FD={layout:"stack",navWhite:true,endCard:true,allBtn:true,numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
@@ -686,7 +686,10 @@ const fromProjects=n=>[note(`${n} come from your projects.`),box(goProjects())];
 const ELS={
   "logo":{n:"Logo",sec:"header",c:()=>[box(dText("logo.top","Line 1"),dText("logo.bottom","Line 2"),el(`<p class="help">Also used in the loader and the footer.</p>`))]},
   "menu":{n:"Menu",sec:"header",c:()=>[box(dText("nav.work","Link 1",{placeholder:"work"}),dText("nav.about","Link 2",{placeholder:"about"}),dText("nav.contact","Link 3",{placeholder:"contact"}),dToggle("nav.showCount","Show the project count next to link 1"))]},
-  "hero.big":{n:"Big word",sec:"hero",c:()=>[box(dText("hero.big","Big word",{placeholder:"Ibrahim"}),dSelect("hero.letterFx","Film stills inside the letters",[["","On hover + by themselves"],["hover","Only on hover"],["auto","Only by themselves"],["off","Off"]]),dColor("heroWord","Color"))]},
+  "hero.big":{n:"Big word",sec:"hero",c:()=>[box(dText("hero.big","Big word",{placeholder:"Ibrahim"}),dColor("heroWord","Color")),grp("Images inside the letters",true,dSelect("hero.letterFx","When they show",[["","On hover + by themselves"],["always","Always filled"],["hover","Only on hover"],["auto","Only by themselves"],["off","Off"]]),
+    dSelect("hero.letterMode","How they fill",[["","A different image in each letter"],["word","One image across the whole word"]]),dRange("hero.letterZoom","Zoom in",100,200,"",100),dRange("hero.letterDim","Darken",0,70,"",0),
+    el(`<p class="help">Pick your own images in the Hero section settings.</p>`))]},
+  "hero.reel":{n:"Reel card",sec:"hero",c:()=>[box(dText("hero.reel","Showreel link",{placeholder:"YouTube, Vimeo or Google Drive link",help:"Empty = the card opens your work instead."}),dText("hero.reelLabel","Card text",{placeholder:"Play reel"}),dSelect("hero.reelSize","Card size",[["","Medium"],["s","Small"],["l","Large"]]))]},
   "hero.script":{n:"Handwritten word",sec:"hero",c:()=>[box(dText("hero.script","Word",{placeholder:"Hamza"}),dRange("hero.scriptSize","Size",10,60,"",30),dColor("accent","Color (accent)"))]},
   "hero.word":{n:"Big word",sec:"hero",c:()=>[box(dText("hero.word","Word",{help:"One short word looks best."}))]},
   "hero.headline":{n:"Headline",sec:"hero",c:()=>[box(dText("hero.headline","Headline"))]},
@@ -744,8 +747,17 @@ const SECX={
   hero:()=>{const H=()=>S.hero||(S.hero={}),po=H().style!=="classic";return[grp("Style",true,dSeg("hero.style","Hero style",[["","Big letters"],["classic","Classic"]])),
     po?grp("Big letters",true,dText("hero.big","Big word",{placeholder:"Ibrahim",help:"Fills the full width. Short words look best."}),dText("hero.script","Handwritten word",{placeholder:"Hamza"}),
       dRange("hero.scriptSize","Handwritten word size",10,60,"",30),
-      dSelect("hero.letterFx","Film stills inside the letters",[["","On hover + by themselves"],["hover","Only on hover"],["auto","Only by themselves"],["off","Off"]]),
       dToggle("hero.intro","Letters drop in when the page opens"),dToggle("hero.navWhite","White header over the hero")):null,
+    po?grp("Images inside the letters",true,dSelect("hero.letterFx","When they show",[["","On hover + by themselves"],["always","Always filled"],["hover","Only on hover"],["auto","Only by themselves"],["off","Off"]]),
+      dSelect("hero.letterMode","How they fill",[["","A different image in each letter"],["word","One image across the whole word"]]),
+      dRange("hero.letterZoom","Zoom in",100,200,"Bigger = the image fills the letters more tightly",100),dRange("hero.letterDim","Darken",0,70,"",0),dRange("hero.letterEvery","Change every (seconds)",1,10,"",3),
+      dSeg("hero.letterSrc","Which images",[["","My projects"],["mine","My picks"],["both","Both"]]),
+      H().letterSrc==="mine"||H().letterSrc==="both"?dObjList("hero.letterImages","My picks",[["image","src","Image"],["select","pos","Keep in view",[["50% 50%","Center"],["50% 0%","Top"],["50% 100%","Bottom"],["0% 50%","Left"],["100% 50%","Right"]]]],{src:"",pos:"50% 50%"},"image"):null,
+      dToggle("hero.letterShuffle","Shuffle the order")):null,
+    po?grp("Under the word",true,dSeg("hero.under","Show",[["","Reel + text"],["text","Text only"]]),
+      H().under==="text"?null:dText("hero.reel","Showreel link",{placeholder:"YouTube, Vimeo or Google Drive link",help:"Empty = the card opens your work instead."}),
+      H().under==="text"?null:dText("hero.reelLabel","Card text",{placeholder:"Play reel"}),H().under==="text"?null:dSelect("hero.reelSize","Card size",[["","Medium"],["s","Small"],["l","Large"]]),
+      dToggle("hero.stats","Films & brands count"),dText("hero.statsText","Count text (optional)",{placeholder:"Counted automatically"})):null,
     po?grp("Background picture",true,dImage("hero.image","Picture behind the word",{help:"Leave empty to use your first project's image."}),dToggle("hero.bgImage","Show the picture"),dToggle("hero.tint","Red tint"),dRange("hero.bgOpacity","Strength",0,100,"",45)):null,
     grp("Colors",true,po?null:dColor("heroBg","Hero color","The big colored area. Or set an image/gradient in Style."),dColor("heroWord","Big word color"),dColor("accent","Drop-in & handwritten color"),dColor("heroText","Text color"))].filter(Boolean)},
   work:()=>{const W=()=>S.work||(S.work={});const kids=[grp("Layout",true,dSeg("work.layout","Show latest work as",[["marquee","Moving slider"],["classic","Big cards"]]))];
