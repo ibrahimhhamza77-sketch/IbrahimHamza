@@ -571,6 +571,11 @@ window.SITE = {
       "font": "Anton",
       "tt": "uppercase",
       "it": "1"
+    },
+    "section.contact": {
+      "bg": {
+        "type": "image"
+      }
     }
   },
   "sections": [
