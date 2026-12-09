@@ -321,18 +321,6 @@ window.SITE = {
       "inWall": true
     },
     {
-      "client": "NG9 Holding",
-      "film": "Ramadan Greeting",
-      "type": "AI film",
-      "link": "https://drive.google.com/file/d/1mtkUTj4x8sMj-alCdupSKMOqhN13wwcE/view",
-      "image": "assets/uploads/1796727338196-6.jpg",
-      "focus": 50,
-      "tile": "assets/t-ng9.jpg",
-      "logo": "assets/w-ng9.png",
-      "featured": false,
-      "inWall": true
-    },
-    {
       "client": "9 Yards Communications",
       "film": "The Jingle",
       "type": "AI jingle",
@@ -349,9 +337,9 @@ window.SITE = {
       "film": "We Are Professional Grade",
       "type": "AI film",
       "link": "https://drive.google.com/file/d/17XmSdtDQCxUpYcUhjRJ6GZCNhXMfzZTn/view",
-      "image": "",
+      "image": "assets/uploads/1796812122754-1.jpg",
       "focus": 50,
-      "tile": "assets/t-gmc.jpg",
+      "tile": "assets/uploads/1796812122754-1.jpg",
       "logo": "assets/w-gmc.png",
       "featured": false,
       "inWall": true
