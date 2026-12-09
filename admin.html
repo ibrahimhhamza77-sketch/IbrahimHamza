@@ -708,6 +708,10 @@ const ELS={
   "about.statValue":{n:"Numbers",sec:"about",c:()=>[box(statsList())]},
   "about.statLabel":{n:"Number labels",sec:"about",c:()=>[box(statsList())]},
   "films.title":{n:"Section title",sec:"films",c:()=>[box(dText("films.title","Title"))]},
+  "films.fName":{n:"Film card · client name",sec:"films",c:()=>fromProjects("Names")},
+  "films.fFilm":{n:"Film card · film title",sec:"films",c:()=>fromProjects("Film titles")},
+  "films.fMeta":{n:"Film card · number & type",sec:"films",c:()=>[box(dToggle("films.numbers","Show the numbers"),note("Type and year come from each project."))]},
+  "films.fBtn":{n:"Film card · button",sec:"films",c:()=>[box(dText("films.btnLabel","Button text",{placeholder:"View project"}))]},
   "films.all":{n:"“View all work” button",sec:"films",c:()=>[box(dText("films.allLabel","Button text",{placeholder:"View all work →"}),dToggle("films.allBtn","Show the button",{redraw:true}),note("It opens your Work page."))]},
   "wp.title":{n:"Page title",sec:"wintro",c:()=>[box(dText("workPage.title","Title",{placeholder:"Work"}),dToggle("workPage.count","Show the number of projects next to it"))]},
   "wp.intro":{n:"Intro text",sec:"wintro",c:()=>[box(dText("workPage.intro","Intro (optional)",{area:true,rows:4,placeholder:"A line or two about your work"}))]},
@@ -745,7 +749,10 @@ const ELS={
 };
 /* section-level extras for built-in sections */
 const SECX={
-  header:()=>[grp("Colors",true,dColor("nav","Logo & menu color"),dColor("navLight","Color over the About section"))],
+  header:()=>[grp("Background when scrolling",true,dSeg("nav.overlay","Behind the header",[["","Blur"],["solid","Solid"],["fade","Soft fade"],["none","None"]]),
+      (S.nav||{}).overlay==="none"?null:dRange("nav.overlayO","Strength",20,100,"How see-through it is",82),(S.nav||{}).overlay==="none"?null:dColorPath("nav.overlayColor","Color (empty = matches the page)"),
+      el(`<p class="help">Appears as soon as the page scrolls, so the logo and menu stay readable over any text. It turns dark over the hero and the film folders.</p>`)),
+    grp("Colors",true,dColor("nav","Logo & menu color at the top"),dColor("navS","Logo & menu color while scrolling","Empty = your page text color, so it reads on the backdrop."),dColor("navLight","Color over the About section"))],
   hero:()=>{const H=()=>S.hero||(S.hero={}),po=H().style!=="classic";return[grp("Style",true,dSeg("hero.style","Hero style",[["","Big letters"],["classic","Classic"]])),
     po?grp("Big letters",true,dText("hero.big","Big word",{placeholder:"Ibrahim",help:"Fills the full width. Short words look best."}),dText("hero.script","Handwritten word",{placeholder:"Hamza"}),
       dRange("hero.scriptSize","Handwritten word size",10,60,"",30),
@@ -796,7 +803,18 @@ const SECX={
         dSelect("films.peek","Next films peeking at the bottom",[["","3 tabs"],["2","2 tabs"],["1","1 tab"],["0","None"]]),
         dSelect("films.speed","Scroll per film",[["","Normal"],["slow","Slow — more scrolling per film"],["fast","Fast — less scrolling"]]),
         dToggle("films.navWhite","White header while over the films"),dToggle("films.numbers","Numbers on the cards"),dToggle("films.cursor","Round “View project” cursor"),
-        el(`<p class="help">Each film fills the screen. Scrolling pulls the next one up out of the pile while the current one sinks back. Click a tab at the bottom to jump to it; click the open film to visit it. Arrow keys work too.</p>`)))}
+        el(`<p class="help">Each film fills the screen. Scrolling pulls the next one up out of the pile while the current one sinks back. Click a tab at the bottom to jump to it; click the open film to visit it. Arrow keys work too.</p>`)));
+      kids.push(grp("Film details",true,dSeg("films.infoStyle","Look",[["","Glass bar"],["center","Centered"],["corner","Bottom left"]]),
+        dSelect("films.infoShow","When",[["","When the mouse moves on the film"],["always","Always"]]),
+        F().infoShow==="always"?null:dRange("films.infoHold","Hide again after (seconds)",1,8,"They also hide while scrolling",2.5),
+        (F().infoStyle||"bar")==="bar"?dRange("films.glass","Glass bar darkness",0,90,"",42):null,
+        dRange("films.ovStrength","Darken the film behind the details",0,80,"",(F().infoStyle==="center"?50:F().infoStyle==="corner"?30:15)),dText("films.btnLabel","Button text",{placeholder:"View project"}),
+        el(`<p class="help">On phones the details always show. In this preview they always show so you can click and style them.</p>`)));
+      kids.push(grp("Film details · fonts",false,
+        grp("Client name",false,...typo("films.fName"),cColor("films.fName","color","Color")),
+        grp("Film title",false,...typo("films.fFilm"),cColor("films.fFilm","color","Color")),
+        grp("Number & type line",false,...typo("films.fMeta"),cColor("films.fMeta","color","Color")),
+        grp("Button",false,...typo("films.fBtn"),cColor("films.fBtn","color","Color"))))}
     if(F().layout==="slider"){const nat=F().ratio==="orig";
       kids.push(grp("Images",true,dSelect("films.ratio","Card shape",[["16/9","16:9 frame"],["orig","Natural size of each image"],["16/10","16:10 frame"],["4/3","4:3 frame"],["1/1","Square frame"],["4/5","Portrait 4:5"],["3/4","Tall 3:4"]]),
         nat?null:dToggle("films.full","Show the whole image (no cropping)"),

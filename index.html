@@ -47,6 +47,16 @@ img{display:block;max-width:100%}
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);color:var(--nav);transition:color .3s}
 nav.light{color:var(--navLight,var(--aboutText))}
+/* backdrop behind the header once the page scrolls, so it never sits on top of text */
+nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s ease,background-color .35s ease;
+  --ovc:var(--navOvC,var(--bg));background-color:color-mix(in srgb,var(--ovc) var(--navO,82%),transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 color-mix(in srgb,var(--text) 7%,transparent)}
+nav.scrolled::before{opacity:1}
+nav.light::before{--ovc:var(--navOvC,var(--aboutBg))}
+nav.onfilm::before{--ovc:#000;--navO:45%;box-shadow:none}
+nav[data-ov=solid]::before{-webkit-backdrop-filter:none;backdrop-filter:none;--navO:100%}
+nav[data-ov=fade]::before{bottom:-60%;box-shadow:none;background:linear-gradient(180deg,color-mix(in srgb,var(--ovc) var(--navO,82%),transparent) 0,color-mix(in srgb,var(--ovc) calc(var(--navO,82%) * .6),transparent) 55%,transparent 100%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+nav[data-ov=none]::before{display:none}
+.wmode nav.scrolled:not(.light),.pmode nav.scrolled:not(.light),nav.scrolled:not(.light){color:var(--navS,var(--text))}
 .pmode nav:not(.light){color:var(--navP,var(--text))}
 nav .logo{color:var(--navLogo,inherit)}nav ul{color:var(--navMenu,inherit)}
 nav.light .logo,nav.light ul{color:var(--navLight,var(--aboutText))}
@@ -216,14 +226,39 @@ nav sup{font:500 10px var(--mono);margin-left:3px;opacity:.8}
 .fs-bg{position:absolute;inset:-8%;background:center/cover no-repeat;filter:blur(38px) brightness(.55) saturate(1.2);display:none}
 .fstack.fit-d .fs-bg{display:block}.fstack.fit-d .fs-card>img{object-fit:contain}
 .fs-card>img.logo{object-fit:contain!important;padding:14% 22%}
-.fs-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,transparent 22%,transparent 52%,rgba(0,0,0,.78) 100%);pointer-events:none;opacity:var(--info,1)}
+.fs-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.4) 0,transparent 20%,transparent 60%,rgba(0,0,0,.55) 100%);opacity:var(--info,1)}
 .fs-card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
-.fs-info{position:absolute;left:var(--g);right:var(--g);bottom:calc(var(--peek,0px) + clamp(28px,4.5vh,56px));display:flex;align-items:flex-end;justify-content:space-between;gap:24px;opacity:var(--info,1);transform:translateY(calc((1 - var(--info,1)) * 24px));z-index:2}
-.fs-k{display:block;white-space:pre;font:500 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
-.fs-info b{display:block;font:400 clamp(40px,7.2vw,120px)/.92 var(--font);letter-spacing:-.045em}
-.fs-f{display:block;margin-top:12px;font:400 clamp(15px,1.3vw,19px)/1.35 var(--font);opacity:.85;max-width:46ch}
-.fs-go{flex:none;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:12px 18px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);white-space:nowrap;transition:background .25s,color .25s}
-.fs-card:hover .fs-go{background:#fff;color:#000}
+/* film details — three looks: glass bar (default), centered, bottom-left */
+.fs-info{position:absolute;z-index:2;color:#fff;opacity:var(--info,1);transform:translateY(calc((1 - var(--info,1)) * 24px))}
+.fs-k{display:block;white-space:pre;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.72}
+.fs-name{display:block;font-family:var(--font);font-weight:400;font-size:var(--fnS);line-height:.98;letter-spacing:-.035em}
+.fs-f{display:block;font-family:var(--font);font-size:var(--ffS,16px);line-height:1.35;opacity:.82;max-width:46ch}
+.fs-txt{display:block;min-width:0}
+.fs-go{flex:none;display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:12px 18px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.fs-card:hover .fs-go{background:#fff;color:#000;border-color:#fff}
+/* glass bar */
+.fstack.st-bar{--fnS:clamp(24px,2.5vw,40px);--ffS:15px}
+.st-bar .fs-info{left:var(--g);right:var(--g);bottom:calc(var(--peek,0px) + 22px);display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,48px);padding:18px 18px 18px 26px;border-radius:16px;
+  background:rgba(12,12,12,var(--glass,.42));-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.st-bar .fs-txt{display:flex;align-items:baseline;gap:18px;min-width:0}.st-bar .fs-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st-bar .fs-f{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* centered */
+.fstack.st-center{--fnS:clamp(44px,6.4vw,110px);--ffS:clamp(15px,1.3vw,19px)}
+.st-center .fs-info{inset:0;bottom:var(--peek,0px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:0 var(--g)}
+.st-center .fs-f{margin:12px auto 0}
+/* bottom-left */
+.fstack.st-corner{--fnS:clamp(40px,6.6vw,112px);--ffS:clamp(15px,1.3vw,19px)}
+.st-corner .fs-info{left:var(--g);right:var(--g);bottom:calc(var(--peek,0px) + clamp(28px,4.5vh,56px));display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k k" "t g";align-items:end;gap:10px 24px}
+.st-corner .fs-k{grid-area:k}.st-corner .fs-txt{grid-area:t}.st-corner .fs-go{grid-area:g}.st-corner .fs-f{margin-top:12px}
+/* show the details only when the mouse is on the film */
+@media(hover:hover){
+  .fstack.hinfo .fs-card{--hv:0}.fstack.hinfo.act .fs-card,.fstack.hinfo .fs-card:focus-visible{--hv:1}
+  .fstack.hinfo .fs-card::before{background:rgba(0,0,0,var(--ovA,.25));opacity:calc(var(--info,1) * var(--hv));transition:opacity .5s ease}
+  .fstack.hinfo .fs-info{opacity:calc(var(--info,1) * var(--hv));transform:translateY(calc((1 - var(--hv)) * 18px));transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fstack.hinfo .fs-info>*{transform:translateY(calc((1 - var(--hv)) * 10px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .fstack.hinfo .fs-info>:nth-child(2){transition-delay:.05s}.fstack.hinfo .fs-info>:nth-child(3){transition-delay:.1s}
+}
+@media(max-width:640px){.st-bar .fs-info{grid-template-columns:minmax(0,1fr) auto;padding:14px 14px 14px 18px;gap:6px 14px}.st-bar .fs-k{grid-column:1/-1}.st-bar .fs-txt{flex-direction:column;gap:4px}.fstack.st-bar{--fnS:24px;--ffS:13px}
+  .st-corner .fs-info{grid-template-columns:1fr;grid-template-areas:"k" "t" "g"}.fs-go{padding:10px 14px;justify-self:start}}
 .fs-no{position:absolute;right:var(--g);top:calc(var(--navH,72px) + 8px);font:500 12px var(--mono);letter-spacing:.06em;z-index:2;opacity:var(--info,1)}
 .fs-tab{position:absolute;left:var(--g);top:0;height:var(--tabH,26px);display:flex;align-items:center;gap:10px;font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;z-index:2;opacity:calc(1 - var(--info,1));text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .fs-bar{position:absolute;right:calc(var(--g) * .5);top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:5px;pointer-events:none}
@@ -736,6 +771,7 @@ function render(site){
   document.querySelectorAll("[data-t]").forEach(el=>{if(el===editing)return;const v=get(site,el.dataset.t);el.innerHTML=br(v==null||v===""?(el.dataset.d||""):v)});
   if(!T.nav)r.setProperty("--nav",T.text||"#fff");
   document.querySelector("nav").classList.toggle("hide-count",get(site,"nav.showCount")===false);
+  {const nv=document.querySelector("nav"),N=site.nav||{};nv.dataset.ov=N.overlay||"blur";nv.style.setProperty("--navO",(N.overlayO??82)+"%");if(N.overlayColor)nv.style.setProperty("--navOvC",N.overlayColor);else nv.style.removeProperty("--navOvC")}
   let P=(site.projects||[]).map((p,i)=>p&&Object.assign({},p,{_i:i})).filter(p=>p&&p.client);const PALL=P;
   $("count").textContent="("+P.length+")";
   $("status").style.display=$("status2").style.display=site.hero&&site.hero.showStatus===false?"none":"";
@@ -758,9 +794,9 @@ function render(site){
   if(stk){FS.list=P;const film=site.projectLinks==="film",N=P.length,pad=x=>String(x).padStart(2,"0");$("fsScene").innerHTML=P.map((p,n)=>{const im=p.image||p.tile,logo=!p.image&&p.tile,u=im?esc(url(im)):"";
       return`<a class="fs-card" data-p="${p._i}" data-n="${n}" href="${esc(link(p).h)}" ${link(p).x} draggable="false" aria-label="${esc(p.client)}">${im?`<div class="fs-bg" style="background-image:url('${u}')"></div><img src="${u}" alt="" loading="${n<4?"eager":"lazy"}"${logo?' class="logo"':""}>`:""}
         <span class="fs-tab">${FL.numbers===false?"":`<span>${pad(n+1)}</span>`}<span>${esc(p.client)}</span></span>
-        <span class="fs-info"><span><span class="fs-k">${esc([FL.numbers===false?"":pad(n+1)+" / "+pad(N),p.type,p.year].filter(Boolean).join("  ·  "))}</span><b>${esc(p.client)}</b>${p.film?`<span class="fs-f">${esc(p.film)}</span>`:""}</span><span class="fs-go">${film?"Watch film":"View project"} ↗</span></span></a>`}).join("");
+        <span class="fs-info"><span class="fs-k" data-s="films.fMeta">${esc([FL.numbers===false?"":pad(n+1)+" / "+pad(N),p.type,p.year].filter(Boolean).join("  ·  "))}</span><span class="fs-txt"><span class="fs-name" data-s="films.fName">${esc(p.client)}</span>${p.film?`<span class="fs-f" data-s="films.fFilm">${esc(p.film)}</span>`:""}</span><span class="fs-go" data-s="films.fBtn">${esc(FL.btnLabel||(film?"Watch film":"View project"))} ↗</span></span></a>`}).join("");
     const WONx=(site.workPage||{}).enabled!==false,tot=PALL.length;if(WONx&&FL.endCard!==false&&FL.show!=="all")$("fsScene").insertAdjacentHTML("beforeend",`<a class="fs-card fs-end" data-n="${N}" href="?work" draggable="false"><span><b data-t="films.endTitle" data-d="See all work →">${esc(FL.endTitle||"See all work →")}</b><small>${tot} ${esc(FL.unit||"projects")}</small></span></a>`);
-    FS.n=$("fsScene").children.length;$("fsBar").innerHTML=FS.n<=40?Array.from({length:FS.n},()=>"<i></i>").join(""):"";fSt.classList.toggle("fit-d",FL.fit==="contain");fSt.classList.toggle("fill-m",FL.fitM==="cover");
+    FS.n=$("fsScene").children.length;$("fsBar").innerHTML=FS.n<=40?Array.from({length:FS.n},()=>"<i></i>").join(""):"";fSt.classList.toggle("fit-d",FL.fit==="contain");fSt.classList.toggle("hinfo",FL.infoShow!=="always"&&!PREVIEW);const ist=FL.infoStyle||"bar";["bar","center","corner"].forEach(x=>fSt.classList.toggle("st-"+x,ist===x));fSt.style.setProperty("--ovA",(FL.ovStrength??{bar:15,center:50,corner:30}[ist])/100);fSt.style.setProperty("--glass",(FL.glass??42)/100);fSt.classList.toggle("fill-m",FL.fitM==="cover");
     FS.step={slow:.9,fast:.4}[FL.speed]||.62;FS.peek=FL.peek==="0"?0:+(FL.peek||3);FS.film=film;stackLayout();FS.cur=FS.target=Math.min(FS.cur||0,N-1);stackDraw()}
   if(sl){const ratio=FL.ratio||"16/9",nat=ratio==="orig",full=FL.full!==false||nat,rr=String(ratio).split("/"),wide=nat||(+rr[0]>+rr[1]);
     Object.assign($("fTrack").dataset,{});["full","nat","wide","focus"].forEach(k=>delete $("fTrack").dataset[k]);if(full)$("fTrack").dataset.full="";if(nat)$("fTrack").dataset.nat="";if(wide)$("fTrack").dataset.wide="";if(FL.focus!==false)$("fTrack").dataset.focus="";
@@ -906,8 +942,12 @@ $("fsScene").addEventListener("click",e=>{const c=e.target.closest(".fs-card");i
 $("fsScene").addEventListener("mouseover",()=>stackDraw());$("fsScene").addEventListener("mouseout",()=>stackDraw());
 fSt.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();stackGo(Math.round(FS.cur)+1)}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();stackGo(Math.round(FS.cur)-1)}});
 fSt.addEventListener("pointermove",e=>{if(!fine||PREVIEW||(S.films||{}).cursor===false)return;const c=e.target.closest(".fs-card"),on=c&&Math.abs(+c.dataset.n-FS.cur)<.5;
-  fC.classList.toggle("on",!!c);fC.classList.add("stack");fC.style.left=e.clientX+"px";fC.style.top=e.clientY+"px";fC.textContent=on?(FS.film?"Watch film":"View project"):"Show"});
-fSt.addEventListener("pointerleave",()=>{fC.classList.remove("on");setTimeout(()=>fC.classList.remove("stack"),300)});
+  fC.classList.toggle("on",!!c&&!(on&&fSt.classList.contains("hinfo")));fC.classList.add("stack");fC.style.left=e.clientX+"px";fC.style.top=e.clientY+"px";fC.textContent=on?(FS.film?"Watch film":"View project"):"Show"});
+/* details: show while the mouse moves on the film, fade out when it rests or the page scrolls */
+let fsAct=0;const fsIdle=()=>{clearTimeout(fsAct);fSt.classList.remove("act")};
+fSt.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;fSt.classList.add("act");clearTimeout(fsAct);fsAct=setTimeout(fsIdle,+(((S||{}).films||{}).infoHold||2.5)*1000)});
+addEventListener("scroll",()=>{if(fSt.classList.contains("act")&&Math.abs(FS.target-FS.cur)>.02)fsIdle()},{passive:true});
+fSt.addEventListener("pointerleave",()=>{fsIdle();fC.classList.remove("on");setTimeout(()=>fC.classList.remove("stack"),300)});
 
 /* All Films slider: arrows, keys, drag with momentum, scrubber, focus, tilt, cursor, auto-slide */
 const fT=$("fTrack"),fP=$("fProg"),fC=$("fcur");
@@ -982,7 +1022,7 @@ setInterval(tick,15000);
 
 /* header turns dark over the light About section */
 const navEl=document.querySelector("nav");
-const navTone=()=>{const a=$("about").getBoundingClientRect(),y=navEl.offsetHeight/2;navEl.classList.toggle("light",a.height>0&&a.top<=y&&a.bottom>=y);
+const navTone=()=>{navEl.classList.toggle("scrolled",scrollY>8);const a=$("about").getBoundingClientRect(),y=navEl.offsetHeight/2;navEl.classList.toggle("light",a.height>0&&a.top<=y&&a.bottom>=y);
   const f=fSt.getBoundingClientRect();const hr=$("top").getBoundingClientRect(),onHero=$("top").classList.contains("poster")&&!$("page").hidden&&((S||{}).hero||{}).navWhite!==false&&hr.height>0&&hr.top<=y&&hr.bottom>=y;
   navEl.classList.toggle("onfilm",onHero||NODES.films.classList.contains("as-stack")&&((S||{}).films||{}).navWhite!==false&&f.height>0&&f.top<=y&&f.bottom>=y)};
 addEventListener("scroll",navTone,{passive:true});addEventListener("resize",navTone);
