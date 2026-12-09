@@ -56,7 +56,7 @@ window.SITE = {
   },
   "work": {
     "title": "Latest Work",
-    "showAll": "Show all →",
+    "showAll": "",
     "layout": "marquee",
     "ratio": "16/9",
     "hoverPause": true,
@@ -556,6 +556,15 @@ window.SITE = {
     "films.fName": {
       "font": "Anton",
       "tt": "uppercase"
+    },
+    "about.text": {
+      "font": "Anton",
+      "it": "1",
+      "tt": "uppercase"
+    },
+    "about.columns": {
+      "font": "Anton",
+      "it": "1"
     }
   },
   "sections": [
