@@ -35,7 +35,12 @@ window.SITE = {
   },
   "work": {
     "title": "Latest Work",
-    "showAll": "Show all →"
+    "showAll": "Show all →",
+    "layout": "marquee",
+    "ratio": "16/9",
+    "hoverPause": true,
+    "dim": true,
+    "captions": true
   },
   "projects": [
     {
@@ -377,7 +382,17 @@ window.SITE = {
       "AI brand films",
       "AI visuals",
       "AI jingles"
-    ]
+    ],
+    "layout": "stack",
+    "navWhite": true,
+    "endCard": true,
+    "allBtn": true,
+    "numbers": true,
+    "ratio": "16/9",
+    "full": true,
+    "tilt": true,
+    "focus": true,
+    "cursor": true
   },
   "clients": {
     "title": "Clients",
@@ -391,7 +406,7 @@ window.SITE = {
     "headSocial": "Social",
     "headServices": "Services",
     "label": "Let’s create together",
-    "email": "ibrahimhhamza96@gmail.com",
+    "email": "ibrahimhhamza77@gmail.com",
     "phone": "01069219004",
     "startCta": "Start a project →",
     "copyCta": "Copy email",
@@ -455,6 +470,14 @@ window.SITE = {
     },
     "w.wzahp1k": {
       "align": "center"
+    },
+    "menu": {
+      "font": "Anton",
+      "tt": "uppercase",
+      "it": "1"
+    },
+    "contact.email": {
+      "anim": "fade"
     }
   },
   "sections": [
@@ -530,5 +553,30 @@ window.SITE = {
     "next": "Next project",
     "watch": "Watch the film ↗",
     "view": "View project ↗"
+  },
+  "categories": [],
+  "workPage": {
+    "title": "Work",
+    "count": true,
+    "captions": true,
+    "dim": true,
+    "filters": true,
+    "hideEmpty": true,
+    "cols": {
+      "d": 3,
+      "t": 2,
+      "m": 1
+    },
+    "ratio": "16/9",
+    "sections": [
+      {
+        "id": "wintro",
+        "type": "wintro"
+      },
+      {
+        "id": "wgrid",
+        "type": "wgrid"
+      }
+    ]
   }
 };
