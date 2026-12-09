@@ -38,7 +38,21 @@ window.SITE = {
     "tint": true,
     "letterFx": "",
     "scriptSize": 10,
-    "script": ""
+    "script": "",
+    "letterShuffle": true,
+    "stats": true,
+    "counters": [
+      {
+        "auto": "films",
+        "n": "",
+        "label": "AI films"
+      },
+      {
+        "auto": "brands",
+        "n": "",
+        "label": "brands"
+      }
+    ]
   },
   "work": {
     "title": "Latest Work",
@@ -516,6 +530,12 @@ window.SITE = {
         "t": true,
         "m": true
       }
+    },
+    "hero.statement": {
+      "font": "Anton",
+      "tt": "uppercase",
+      "it": "1",
+      "fs": 125
     }
   },
   "sections": [
