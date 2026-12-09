@@ -564,6 +564,12 @@ window.SITE = {
     },
     "about.columns": {
       "font": "Anton",
+      "it": "1",
+      "tt": "uppercase"
+    },
+    "films.all": {
+      "font": "Anton",
+      "tt": "uppercase",
       "it": "1"
     }
   },
