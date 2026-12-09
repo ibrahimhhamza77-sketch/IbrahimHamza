@@ -189,6 +189,14 @@ input[type=range]{width:100%;accent-color:var(--red)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);background:var(--text);color:#111;padding:10px 16px;border-radius:999px;font-weight:500;transition:transform .3s;z-index:9;max-width:90vw;font-size:13px}
 #toast.on{transform:translate(-50%,0)}
 @media(max-width:900px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 70vh;height:auto}#side{max-height:none}.pane{max-height:60vh}}
+.catm{display:grid;gap:6px}
+.catrow{display:grid;grid-template-columns:1fr auto 28px 28px;gap:6px;align-items:center}
+.catrow input{width:100%;height:34px;padding:0 10px;background:#24252b;border:1px solid #3a3b42;border-radius:6px;color:#fff;font:inherit;font-size:13px}
+.catrow small{color:#8b8d96;font-size:11px;min-width:18px;text-align:right}
+.catrow button{height:28px;border:1px solid #3a3b42;border-radius:6px;background:none;color:#cfd0d6;cursor:pointer}.catrow button:disabled{opacity:.3}
+.catpick{margin:0 0 8px}.catpick summary{cursor:pointer;font-size:12px;color:#9a9ca5;padding:4px 0}.catpick>div{max-height:240px;overflow:auto;padding:6px 4px 0;border-left:2px solid #34353c;margin-left:2px}
+.catpick .toggle{margin-bottom:8px}.catpick em,.catm em{color:#8b8d96;font-style:normal}
+.catadd{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px}.catadd input{height:34px;padding:0 10px;background:#24252b;border:1px solid #3a3b42;border-radius:6px;color:#fff;font:inherit;font-size:13px}
 </style>
 </head>
 <body>
@@ -360,14 +368,15 @@ $("signout").onclick=()=>{SS.del(SKEY);LS.del(SKEY);location.reload()};
    ========================================================= */
 let SES=null,S=null,BASE="",LOCKDATA=null,banner=false;
 let DEV="d",MODE="widgets",SEL=null,TAB="content",SITECAT=null,HIST=[],HI=-1,recT=0,recLabel="",PAGE="home",LIBTAB="widgets";
-const BUILT=["hero","work","about","films","clients","contact"],PBUILT=["phero","pmedia","pinfo","pgallery","pnext"];
-const SECN={header:"Header",hero:"Hero",work:"Latest Work",about:"About",films:"All Films",clients:"Clients wall",contact:"Contact",footer:"Footer",phero:"Project header",pmedia:"Film",pinfo:"Story & credits",pgallery:"Stills",pnext:"Next project"};
-const GOTO={header:"#top",hero:"#top",work:"#work",about:"#about",films:"#films",clients:".clients",contact:"#contact",footer:"footer",phero:"[data-sec=phero]",pmedia:"[data-sec=pmedia]",pinfo:"[data-sec=pinfo]",pgallery:"[data-sec=pgallery]",pnext:"[data-sec=pnext]"};
-const builtIns=()=>PAGE==="home"?BUILT:PBUILT;
+const BUILT=["hero","work","about","films","clients","contact"],PBUILT=["phero","pmedia","pinfo","pgallery","pnext"],WBUILT=["wintro","wgrid"];
+const SECN={header:"Header",hero:"Hero",work:"Latest Work",about:"About",films:"All Films",clients:"Clients wall",contact:"Contact",footer:"Footer",phero:"Project header",pmedia:"Film",pinfo:"Story & credits",pgallery:"Stills",pnext:"Next project",wintro:"Work header",wgrid:"Work grid"};
+const GOTO={header:"#top",hero:"#top",work:"#work",about:"#about",films:"#films",clients:".clients",contact:"#contact",footer:"footer",phero:"[data-sec=phero]",pmedia:"[data-sec=pmedia]",pinfo:"[data-sec=pinfo]",pgallery:"[data-sec=pgallery]",pnext:"[data-sec=pnext]",wintro:"[data-sec=wintro]",wgrid:"[data-sec=wgrid]"};
+const builtIns=()=>PAGE==="home"?BUILT:PAGE==="work"?WBUILT:PBUILT;
+const isProj=()=>PAGE!=="home"&&PAGE!=="work";
 function normSecs(list,built){const seen=new Set(),out=[];(list||[]).forEach(s=>{if(!s||!s.id||seen.has(s.id))return;if(s.type==="custom"){s.widgets=(s.widgets||[]).filter(w=>w&&w.id);s.layout=s.layout||{};seen.add(s.id);out.push(s)}else if(built.includes(s.id)){seen.add(s.id);out.push({id:s.id,type:s.id,hidden:!!s.hidden})}});built.forEach(id=>{if(!seen.has(id))out.push({id,type:id})});return out}
 /* sections of the page being edited; mut=true creates a project page the first time it’s changed */
-function secs(mut){if(PAGE==="home")return S.sections;const p=S.projects[+PAGE];if(!p)return S.sections;if(p.page&&p.page.sections)return p.page.sections;const l=normSecs([],PBUILT);if(mut){p.page={sections:l}}return l}
-const secBase=()=>PAGE==="home"?"sections":`projects.${PAGE}.page.sections`;
+function secs(mut){if(PAGE==="home")return S.sections;if(PAGE==="work"){S.workPage=S.workPage||{};if(!S.workPage.sections)S.workPage.sections=normSecs([],WBUILT);return S.workPage.sections}const p=S.projects[+PAGE];if(!p)return S.sections;if(p.page&&p.page.sections)return p.page.sections;const l=normSecs([],PBUILT);if(mut){p.page={sections:l}}return l}
+const secBase=()=>PAGE==="home"?"sections":PAGE==="work"?"workPage.sections":`projects.${PAGE}.page.sections`;
 const curP=()=>+PAGE;
 const slugify=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0600-\u06ff]+/g,"-").replace(/^-+|-+$/g,"")||"project";
 const FONTS=["Geist","Geist Mono","UnifrakturMaguntia","Pirata One","Inter Tight","Space Grotesk","Syne","Instrument Serif","Playfair Display","Anton","Bebas Neue","Mrs Saint Delafield","Cairo","IBM Plex Sans Arabic"];
@@ -399,8 +408,10 @@ function fill(d){d.theme=d.theme||{};const t=d.theme;
   d.contact=Object.assign({headContact:"Contact",headSocial:"Social",headServices:"Services"},d.contact||{});
   d.clients=d.clients||{};if(d.clients.showOpen==null)d.clients.showOpen=true;
   d.work=d.work||{};const WD={layout:"marquee",ratio:"16/9",hoverPause:true,dim:true,captions:true};for(const k in WD)if(d.work[k]==null||d.work[k]==="")d.work[k]=WD[k];
-  d.films=d.films||{};const FD={layout:"stack",navWhite:true,numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
+  d.films=d.films||{};const FD={layout:"stack",navWhite:true,endCard:true,allBtn:true,numbers:true,ratio:"16/9",full:true,tilt:true,focus:true,cursor:true};for(const k in FD)if(d.films[k]==null||d.films[k]==="")d.films[k]=FD[k];
   d.styles=d.styles||{};d.about=d.about||{};d.projects=d.projects||[];
+  d.categories=(d.categories||[]).filter(c=>c&&c.name).map(c=>(c.id||(c.id="c"+rid()),c));
+  d.workPage=Object.assign({title:"Work",count:true,captions:true,dim:true,filters:true,hideEmpty:true,cols:{d:3,t:2,m:1},ratio:"16/9"},d.workPage||{});d.workPage.sections=normSecs(d.workPage.sections,WBUILT);
   d.sections=normSecs(d.sections,BUILT);d.projects.forEach(p=>{if(p&&p.page&&p.page.sections)p.page.sections=normSecs(p.page.sections,PBUILT)});
   if(!t.navP)t.navP=t.text;d.templates=d.templates||[];d.form=d.form||{};d.pp=Object.assign({back:"← All work",next:"Next project",watch:"Watch the film ↗",view:"View project ↗"},d.pp||{})}
 
@@ -429,7 +440,7 @@ function changed(o={}){updateState();clearTimeout(saveT);saveT=setTimeout(()=>{i
 function record(){recT=0;const j=JSON.stringify(S);if(HIST[HI]&&HIST[HI].j===j){recLabel="";return}
   HIST=HIST.slice(0,HI+1);HIST.push({label:recLabel||"Edit",t:Date.now(),j});if(HIST.length>120)HIST.shift();HI=HIST.length-1;recLabel="";updUndo();if(MODE==="history")draw()}
 function goHist(i){if(recT){clearTimeout(recT);record()}if(i<0||i>=HIST.length)return;HI=i;S=JSON.parse(HIST[i].j);
-  if(PAGE!=="home"&&!S.projects[+PAGE]){setPage("home")}if(SEL&&!exists(SEL))SEL=null;fillPages();updateState();updUndo();push();draw();clearTimeout(saveT);saveT=setTimeout(()=>LS.set(DKEY,S),300)}
+  if(isProj()&&!S.projects[+PAGE]){setPage("home")}if(SEL&&!exists(SEL))SEL=null;fillPages();updateState();updUndo();push();draw();clearTimeout(saveT);saveT=setTimeout(()=>LS.set(DKEY,S),300)}
 const undo=()=>{if(recT){clearTimeout(recT);record()}if(HI>0){goHist(HI-1);toast("Undo: "+HIST[HI+1].label)}};
 const redo=()=>{if(HI<HIST.length-1){goHist(HI+1);toast("Redo: "+HIST[HI].label)}};
 function updUndo(){$("fUndo").disabled=HI<=0;$("fRedo").disabled=HI>=HIST.length-1}
@@ -517,8 +528,8 @@ function insertTemplate(t,ref,pos){const sec=clone(t.section),nid="s"+rid(),map=
   newSection(ref,pos||"after",sec);SEL={kind:"sec",key:nid};MODE="element";TAB="content";changed({label:"Inserted “"+(sec.name||"template")+"”",redraw:true,goto:`[data-sec="${nid}"]`})}
 
 /* ---------- pages ---------- */
-function setPage(v){if(v!=="home"&&!S.projects[+v])v="home";PAGE=v;SEL=null;MODE="widgets";pvReady=false;pv.src="index.html?preview=1"+(v==="home"?"":"&pi="+v);fillPages();draw()}
-function fillPages(){const sel=$("pageSel");if(!sel)return;sel.innerHTML=`<option value="home">Page: Home</option>`+S.projects.map((p,i)=>p&&p.client?`<option value="${i}">Project: ${esc(p.client)}${p.film?" — "+esc(p.film):""}</option>`:"").join("");sel.value=PAGE}
+function setPage(v){if(v!=="home"&&v!=="work"&&!S.projects[+v])v="home";PAGE=v;SEL=null;MODE="widgets";pvReady=false;pv.src="index.html?preview=1"+(v==="home"?"":v==="work"?"&wp=1":"&pi="+v);fillPages();draw()}
+function fillPages(){const sel=$("pageSel");if(!sel)return;sel.innerHTML=`<option value="home">Page: Home</option>`+(S.workPage&&S.workPage.enabled===false?"":`<option value="work">Page: Work</option>`)+S.projects.map((p,i)=>p&&p.client?`<option value="${i}">Project: ${esc(p.client)}${p.film?" — "+esc(p.film):""}</option>`:"").join("");sel.value=PAGE}
 
 /* ---------- device ---------- */
 function setDev(d){DEV=d;pv.className=d==="d"?"":d;$("devlabel").textContent=DEVN[d]+(d==="t"?" · 768px":d==="m"?" · 390px":"");
@@ -647,6 +658,28 @@ function statsList(){const w=el(`<div class="f"><div></div><button type="button"
   w.lastElementChild.onclick=()=>{arr().push({auto:"manual",value:"0",label:"Label"});changed({label:"Added a number",redraw:true})};return w}
 
 /* ---------- built-in elements: what each one edits ---------- */
+function catManager(){const w=el(`<div class="catm"></div>`);const draw1=()=>{w.innerHTML="";const C=S.categories||(S.categories=[]);
+    C.forEach((c,i)=>{const n=S.projects.filter(p=>p&&(p.cats||[]).includes(c.id)).length,r=el(`<div class="catrow"><input type="text" aria-label="Category name"><small>${n}</small><button type="button" title="Move up">↑</button><button type="button" title="Delete">✕</button></div>`),[inp]=r.querySelectorAll("input"),[up,del]=r.querySelectorAll("button");
+      inp.value=c.name;inp.oninput=()=>{c.name=inp.value;changed({label:"Renamed a category"})};up.disabled=!i;up.onclick=()=>{C.splice(i-1,0,C.splice(i,1)[0]);changed({label:"Moved a category"});draw1()};
+      del.onclick=()=>{if(!del.dataset.a){del.dataset.a=1;del.textContent="Sure?";setTimeout(()=>{delete del.dataset.a;del.textContent="✕"},2500);return}C.splice(i,1);S.projects.forEach(p=>{if(p&&p.cats)p.cats=p.cats.filter(x=>x!==c.id)});changed({label:"Deleted category “"+c.name+"”"});draw1()};
+      const pick=el(`<details class="catpick"><summary>Choose projects</summary><div></div></details>`),pd=pick.lastElementChild;
+      S.projects.forEach((p,j)=>{if(!p||!p.client)return;const t=el(`<label class="toggle"><input type="checkbox"><span>${esc(p.client)}${p.film?` <em>— ${esc(p.film)}</em>`:""}</span></label>`),cb=t.querySelector("input");cb.checked=(p.cats||[]).includes(c.id);
+        cb.onchange=()=>{p.cats=(p.cats||[]).filter(x=>x!==c.id);if(cb.checked)p.cats.push(c.id);r.querySelector("small").textContent=S.projects.filter(q=>q&&(q.cats||[]).includes(c.id)).length;changed({label:(cb.checked?"Added ":"Removed ")+p.client+(cb.checked?" to ":" from ")+c.name})};pd.appendChild(t)});
+      w.appendChild(r);w.appendChild(pick)});
+    const add=el(`<div class="catadd"><input type="text" placeholder="New category, e.g. Brand films"><button type="button" class="btn small">+ Add</button></div>`),[ai]=add.querySelectorAll("input"),ab=add.querySelector("button");
+    const go=()=>{const v=ai.value.trim();if(!v)return ai.focus();C.push({id:"c"+rid(),name:v});changed({label:"Added category “"+v+"”"});draw1();const pk=w.querySelectorAll(".catpick");if(pk.length)pk[pk.length-1].open=true};ab.onclick=go;ai.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};
+    w.appendChild(add);if(!C.length)w.appendChild(el(`<p class="help">Make categories like “Brand films” or “National Day”, then tick the projects in each. They become the filter buttons on your Work page.</p>`))};draw1();return w}
+function homePicker(){const w=el(`<div class="catm"></div>`),picked=()=>S.projects.filter(p=>p&&p.home).length,h=el(`<p class="help"></p>`),upd=()=>{const n=picked();h.innerHTML=n?`<b>${n}</b> picked`:"None picked — the first 4 show"};
+  S.projects.forEach(p=>{if(!p||!p.client)return;const t=el(`<label class="toggle"><input type="checkbox"><span>${esc(p.client)}${p.film?` <em>— ${esc(p.film)}</em>`:""}</span></label>`),cb=t.querySelector("input");cb.checked=!!p.home;
+    cb.onchange=()=>{if(cb.checked)p.home=true;else delete p.home;upd();changed({label:(cb.checked?"Added ":"Removed ")+p.client+(cb.checked?" to":" from")+" the home page"})};w.appendChild(t)});
+  const d=el(`<details class="catpick" open><summary>Pick projects</summary><div></div></details>`);d.lastElementChild.appendChild(w);upd();const o=el(`<div></div>`);o.appendChild(h);o.appendChild(d);return o}
+function projCats(i){const pr=S.projects[i],C=S.categories||[],w=el(`<div></div>`);
+  if(!C.length)w.appendChild(el(`<p class="help">No categories yet.</p>`));
+  C.forEach(c=>{const t=el(`<label class="toggle"><input type="checkbox"><span>${esc(c.name)}</span></label>`),cb=t.querySelector("input");cb.checked=(pr.cats||[]).includes(c.id);
+    cb.onchange=()=>{pr.cats=(pr.cats||[]).filter(x=>x!==c.id);if(cb.checked)pr.cats.push(c.id);changed({label:"Changed categories"})};w.appendChild(t)});
+  const add=el(`<div class="catadd"><input type="text" placeholder="New category"><button type="button" class="btn small">+ Add</button></div>`),ai=add.querySelector("input");
+  add.querySelector("button").onclick=()=>{const v=ai.value.trim();if(!v)return;S.categories=S.categories||[];const c={id:"c"+rid(),name:v};S.categories.push(c);pr.cats=(pr.cats||[]).concat(c.id);changed({label:"Added category “"+v+"”",redraw:true})};
+  w.appendChild(add);return w}
 const fromProjects=n=>[note(`${n} come from your projects.`),box(goProjects())];
 const ELS={
   "logo":{n:"Logo",sec:"header",c:()=>[box(dText("logo.top","Line 1"),dText("logo.bottom","Line 2"),el(`<p class="help">Also used in the loader and the footer.</p>`))]},
@@ -666,6 +699,13 @@ const ELS={
   "about.statValue":{n:"Numbers",sec:"about",c:()=>[box(statsList())]},
   "about.statLabel":{n:"Number labels",sec:"about",c:()=>[box(statsList())]},
   "films.title":{n:"Section title",sec:"films",c:()=>[box(dText("films.title","Title"))]},
+  "films.all":{n:"“View all work” button",sec:"films",c:()=>[box(dText("films.allLabel","Button text",{placeholder:"View all work →"}),dToggle("films.allBtn","Show the button",{redraw:true}),note("It opens your Work page."))]},
+  "wp.title":{n:"Page title",sec:"wintro",c:()=>[box(dText("workPage.title","Title",{placeholder:"Work"}),dToggle("workPage.count","Show the number of projects next to it"))]},
+  "wp.intro":{n:"Intro text",sec:"wintro",c:()=>[box(dText("workPage.intro","Intro (optional)",{area:true,rows:4,placeholder:"A line or two about your work"}))]},
+  "wp.chips":{n:"Category filters",sec:"wgrid",c:()=>[grp("Categories",true,catManager()),grp("Filter buttons",true,dToggle("workPage.filters","Show the filter buttons"),dText("workPage.allLabel","First button",{placeholder:"All"}),dToggle("workPage.hideEmpty","Hide categories with no projects"))]},
+  "wp.client":{n:"Card · client name",sec:"wgrid",c:()=>fromProjects("Names")},
+  "wp.caption":{n:"Card · film & type",sec:"wgrid",c:()=>fromProjects("Film titles")},
+  "wp.tags":{n:"Card · category tags",sec:"wgrid",c:()=>[box(dToggle("workPage.tags","Show category tags on the cards")),grp("Categories",true,catManager())]},
   "films.client":{n:"Row · client",sec:"films",c:()=>fromProjects("Rows")},
   "films.sub":{n:"Row · film title",sec:"films",c:()=>fromProjects("Rows")},
   "films.type":{n:"Row · type",sec:"films",c:()=>fromProjects("Types")},
@@ -709,7 +749,19 @@ const SECX={
     kids.push(box(goProjects()));return kids},
   about:()=>[grp("Colors",true,dColor("aboutBg","Background"),dColor("aboutText","Text"))],
   clients:()=>[box(dToggle("clients.showOpen","Show the empty spot",{redraw:true}))],
-  films:()=>{const F=()=>S.films||(S.films={});const kids=[grp("Layout",true,dSeg("films.layout","Show films as",[["stack","Folders"],["slider","Slider"],["list","List"]]))];
+  wintro:()=>[box(dText("workPage.title","Title",{placeholder:"Work"}),dText("workPage.intro","Intro (optional)",{area:true,rows:3}),dToggle("workPage.count","Show the number of projects"))],
+  wgrid:()=>{const W=()=>S.workPage||(S.workPage={});return[
+    grp("Categories",true,catManager()),
+    grp("Grid",true,respNum(o=>{if(o&&!W().cols)W().cols={};return W().cols},"Columns",{min:1,max:6,def:DEV==="m"?1:DEV==="t"?2:3}),
+      dSelect("workPage.ratio","Card shape",[["16/9","16:9"],["4/3","4:3"],["1/1","Square"],["4/5","Portrait 4:5"],["21/9","Cinema 21:9"]]),
+      dToggle("workPage.captions","Client and film under each card"),dToggle("workPage.tags","Category tags on the cards"),dToggle("workPage.dim","Dim the other cards on hover"),
+      el(`<p class="help">Set Desktop, Tablet and Mobile columns with the device buttons.</p>`)),
+    grp("Filter buttons",false,dToggle("workPage.filters","Show the filter buttons"),dText("workPage.allLabel","First button",{placeholder:"All"}),dToggle("workPage.hideEmpty","Hide categories with no projects"),dText("workPage.emptyText","When a filter has nothing",{placeholder:"Nothing here yet."})),
+    box(goProjects())]},
+  films:()=>{const F=()=>S.films||(S.films={});const kids=[grp("Projects on the home page",true,dSeg("films.show","Show",[["","Only the ones I pick"],["all","All projects"]]),
+      F().show==="all"?null:homePicker(),F().show==="all"?null:dToggle("films.endCard","Last folder says “See all work →”"),dToggle("films.allBtn","“View all work” button next to the title"),
+      el(`<p class="help">${F().show==="all"?"Every project shows here.":"Pick 3–4. If you pick none, the first 4 show."} The Work page always has everything.</p>`)),
+    grp("Layout",true,dSeg("films.layout","Show films as",[["stack","Folders"],["slider","Slider"],["list","List"]]))];
     if((F().layout||"stack")==="stack"){
       kids.push(grp("Folders",true,dSelect("films.fit","Images on computers",[["","Fill the whole screen"],["contain","Show the whole image (blurred edges)"]]),
         dSelect("films.fitM","Images on phones",[["","Show the whole image (blurred edges)"],["cover","Fill the whole screen (crops the sides)"]]),
@@ -843,10 +895,12 @@ function drawProject(p,i){const pr=S.projects[i];if(!pr){MODE="projects";return 
   p.appendChild(grp("Project page",true,btn("Design this project’s page →",()=>setPage(String(i)),"primary wide"),el(`<div style="height:10px"></div>`),dText(k+".desc","Story",{area:true,rows:6,help:"Shows on the project page. Empty line = new paragraph."}),dText(k+".year","Year",{placeholder:"2026"}),
     dObjList(k+".credits","Credits",[["text","label","Label"],["text","value","Value"]],{label:"Role",value:"AI Creative Director"},"line"),dObjList(k+".gallery","More stills",[["image","src","Image"],["text","alt","Alt text"]],{src:"",alt:""},"image"),
     dText(k+".slug","Page link (optional)",{placeholder:slugify(pr.client+(pr.film?"-"+pr.film:"")),help:"The page address: yoursite/?project=this-text"})));
+  p.appendChild(grp("Work page & categories",true,projCats(i),dToggle(k+".hideWork","Hide this project from the Work page")));
+  p.appendChild(grp("Home page",false,dToggle(k+".home","Show in All Films on the home page")));
   p.appendChild(grp("All Films list",false,dImage(k+".tile","Small square",{help:"Logo or close-up, shown 56×56."})));
   p.appendChild(grp("Clients wall",false,dToggle(k+".inWall","Show in the Clients wall",{redraw:true}),dImage(k+".logo","Logo",{logo:true,contain:true,help:"Best: white logo on a transparent PNG."})));
-  const r=el(`<div class="row3"></div>`);r.appendChild(btn("⧉ Duplicate",()=>{const c=clone(pr);delete c.slug;delete c.page;S.projects.splice(i+1,0,c);if(PAGE!=="home"&&+PAGE>i)PAGE=String(+PAGE+1);SEL={kind:"p",key:String(i+1)};fillPages();changed({label:"Duplicated project",redraw:true})},"small"));
-  r.appendChild(btn("All projects",()=>{MODE="projects";draw()},"small"));const del=btn("✕ Delete",()=>{if(!del.dataset.a){del.dataset.a=1;del.textContent="Sure?";setTimeout(()=>{delete del.dataset.a;del.textContent="✕ Delete"},2500);return}S.projects.splice(i,1);SEL=null;MODE="projects";if(PAGE!=="home"){if(+PAGE===i){changed({label:"Deleted project"});return setPage("home")}if(+PAGE>i)PAGE=String(+PAGE-1)}fillPages();changed({label:"Deleted project",redraw:true})},"small danger");r.appendChild(del);p.appendChild(box(r))}
+  const r=el(`<div class="row3"></div>`);r.appendChild(btn("⧉ Duplicate",()=>{const c=clone(pr);delete c.slug;delete c.page;S.projects.splice(i+1,0,c);if(isProj()&&+PAGE>i)PAGE=String(+PAGE+1);SEL={kind:"p",key:String(i+1)};fillPages();changed({label:"Duplicated project",redraw:true})},"small"));
+  r.appendChild(btn("All projects",()=>{MODE="projects";draw()},"small"));const del=btn("✕ Delete",()=>{if(!del.dataset.a){del.dataset.a=1;del.textContent="Sure?";setTimeout(()=>{delete del.dataset.a;del.textContent="✕ Delete"},2500);return}S.projects.splice(i,1);SEL=null;MODE="projects";if(isProj()){if(+PAGE===i){changed({label:"Deleted project"});return setPage("home")}if(+PAGE>i)PAGE=String(+PAGE-1)}fillPages();changed({label:"Deleted project",redraw:true})},"small danger");r.appendChild(del);p.appendChild(box(r))}
 
 function drawProjects(p){title("Projects");crumbs([{t:"Site settings",fn:()=>{MODE="site";SITECAT=null;draw()}},{t:"Projects"}]);
   p.appendChild(el(`<p class="help pad16" style="padding-bottom:4px">Drag to reorder. The order here is the order on the site.</p>`));
@@ -854,7 +908,7 @@ function drawProjects(p){title("Projects");crumbs([{t:"Site settings",fn:()=>{MO
     c.querySelector("b").textContent=pr.client||"Untitled";c.querySelector("small").textContent=[pr.film,pr.type].filter(Boolean).join(" · ");const im=pr.image||pr.tile;c.querySelector(".thumb").style.backgroundImage=im?`url("${String(im).replace(/"/g,"%22")}")`:"none";
     c.onclick=()=>select({kind:"p",key:String(i)});
     c.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain","proj:"+i)});c.addEventListener("dragover",e=>{e.preventDefault();c.classList.add("dropb")});c.addEventListener("dragleave",()=>c.classList.remove("dropb"));
-    c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("dropb");const d=e.dataTransfer.getData("text/plain");if(!d.startsWith("proj:"))return;const from=+d.slice(5);if(from===i)return;const cur=PAGE!=="home"?S.projects[+PAGE]:null,[it]=S.projects.splice(from,1);S.projects.splice(from<i?i-1:i,0,it);if(cur){PAGE=String(S.projects.indexOf(cur));pv.src="index.html?preview=1&pi="+PAGE}fillPages();changed({label:"Reordered projects",redraw:true})});
+    c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("dropb");const d=e.dataTransfer.getData("text/plain");if(!d.startsWith("proj:"))return;const from=+d.slice(5);if(from===i)return;const cur=isProj()?S.projects[+PAGE]:null,[it]=S.projects.splice(from,1);S.projects.splice(from<i?i-1:i,0,it);if(cur){PAGE=String(S.projects.indexOf(cur));pv.src="index.html?preview=1&pi="+PAGE}fillPages();changed({label:"Reordered projects",redraw:true})});
     list.appendChild(c)});p.appendChild(list);
   p.appendChild(box(btn("+ Add project",()=>{S.projects.push({client:"New project",film:"",type:"AI film",link:"",image:"",focus:50,tile:"",logo:"",featured:true,inWall:true,market:""});fillPages();select({kind:"p",key:String(S.projects.length-1)});changed({label:"Added project",redraw:true})},"primary wide")))}
 
@@ -866,7 +920,7 @@ function drawNav(p){title("Navigator");$("fNav").classList.add("on");const nav=e
   const isSel=(k,v)=>SEL&&SEL.kind===k&&SEL.key===v;
   const hdr=row({name:"Header",kids:1,open:NOPEN.has("header"),sel:isSel("sec","header"),click:()=>select({kind:"sec",key:"header"}),toggle:()=>{NOPEN.has("header")?NOPEN.delete("header"):NOPEN.add("header");draw()}});nav.appendChild(hdr);
   if(NOPEN.has("header"))["logo","menu"].forEach(e=>nav.appendChild(row({name:ELS[e].n,lvl:1,sel:isSel("el",e),click:()=>select({kind:"el",key:e})})));
-  if(PAGE!=="home")nav.appendChild(el(`<p class="help" style="padding:4px 12px 8px">Page: <b>${esc((S.projects[curP()]||{}).client||"Project")}</b></p>`));
+  if(PAGE!=="home")nav.appendChild(el(`<p class="help" style="padding:4px 12px 8px">Page: <b>${PAGE==="work"?"Work":esc((S.projects[curP()]||{}).client||"Project")}</b></p>`));
   secs().forEach(s=>{const custom=s.type==="custom",kids=custom?(s.widgets||[]).length:Object.values(ELS).some(v=>v.sec===s.id),open=NOPEN.has(s.id);
     const r=row({name:secName(s),small:custom?"section":"",drag:1,kids,open,off:s.hidden,sel:isSel("sec",s.id),eye:()=>secAction("hide",s.id),click:()=>select({kind:"sec",key:s.id}),toggle:()=>{open?NOPEN.delete(s.id):NOPEN.add(s.id);draw()}});
     dnd(r,{type:"sec",id:s.id,custom});nav.appendChild(r);
@@ -894,6 +948,8 @@ function drawSite(p){$("fSite").classList.add("on");
   if(!SITECAT){title("Site settings");const l=el(`<ul class="list"></ul>`);SITECATS.forEach(([k,n,d])=>{const b=el(`<li><button type="button"><span class="ic">›</span><span>${n}<br><span class="help">${d}</span></span></button></li>`);b.firstChild.onclick=()=>{if(k==="projects"){MODE="projects";draw();return}if(k==="pages"||k==="form"){SITECAT=k;draw();return}if(k==="account"){MODE="account";draw();return}if(k==="header"){select({kind:"sec",key:"header"});return}SITECAT=k;draw()};l.appendChild(b)});p.appendChild(l);return}
   const back=()=>{SITECAT=null;draw()};crumbs([{t:"Site settings",fn:back},{t:SITECATS.find(x=>x[0]===SITECAT)[1]}]);title(SITECATS.find(x=>x[0]===SITECAT)[1]);
   if(SITECAT==="colors")p.appendChild(box(dColor("bg","Page background"),dColor("text","Main text"),dColor("muted","Secondary text","Captions and small labels"),dColor("titles","Section titles"),dColor("accent","Accent / hover","Links on hover and solid buttons"),dColor("heroBg","Hero color"),dColor("heroWord","Hero big word"),dColor("heroText","Hero text"),dColor("aboutBg","About background"),dColor("aboutText","About text"),dColor("dot","Status dot"),dColor("nav","Header color"),dColor("navLight","Header over About"),dColor("navP","Header on project pages")));
+  if(SITECAT==="pages")p.appendChild(grp("Work page",true,(()=>{const t=dToggle("workPage.enabled","Site has a Work page (yoursite/?work)");const i=t.querySelector("input");i.checked=(S.workPage||{}).enabled!==false;i.onchange=()=>{S.workPage=S.workPage||{};if(i.checked)delete S.workPage.enabled;else S.workPage.enabled=false;fillPages();changed({label:"Work page "+(i.checked?"on":"off")})};return t})(),
+    btn("Design the Work page →",()=>setPage("work"),"primary wide"),el(`<p class="help">The menu’s “work” link, “Show all”, the project Back link and “View all work” go there.</p>`)));
   if(SITECAT==="pages")p.appendChild(box(dSeg("projectLinks","Clicking a project opens",[["","Its project page"],["film","The film link"]]),dText("pp.back","Back link"),dText("pp.next","Next project label"),dText("pp.watch","Watch button"),dText("pp.view","Mouse label on cards",{placeholder:"View project ↗"}),
     el(`<p class="help">To design a project page, pick it from the page menu above the preview, or open a project and press “Design this project’s page”.</p>`)));
   if(SITECAT==="form"){p.appendChild(note(`<b>Free, no server needed</b>Messages go to your email through <b>Web3Forms</b> (free: 250 messages a month).<ol style="margin:8px 0 0;padding-left:18px"><li>Open <a href="https://web3forms.com" target="_blank" rel="noopener">web3forms.com ↗</a>, type your email, press <b>Create Access Key</b>.</li><li>Copy the key they email you and paste it below.</li><li>Publish. Done.</li></ol>`));
