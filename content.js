@@ -370,10 +370,8 @@ window.SITE = {
   },
   "films": {
     "title": "All Films",
-    "makeLabel": "What I make",
-    "make": [
-      "AI jingles"
-    ],
+    "makeLabel": "",
+    "make": [],
     "layout": "stack",
     "navWhite": true,
     "endCard": true,
@@ -468,7 +466,9 @@ window.SITE = {
       "it": "1"
     },
     "contact.email": {
-      "anim": "fade"
+      "anim": "fade",
+      "ls": 1,
+      "font": "Anton"
     },
     "logo": {
       "font": "Anton",
@@ -497,7 +497,8 @@ window.SITE = {
     "clients.title": {
       "font": "Anton",
       "tt": "uppercase",
-      "it": "1"
+      "it": "1",
+      "ls": -2.5
     }
   },
   "sections": [
