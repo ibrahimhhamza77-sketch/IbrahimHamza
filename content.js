@@ -337,7 +337,7 @@ window.SITE = {
       "film": "We Are Professional Grade",
       "type": "AI film",
       "link": "https://drive.google.com/file/d/17XmSdtDQCxUpYcUhjRJ6GZCNhXMfzZTn/view",
-      "image": "assets/uploads/1796812122754-1.jpg",
+      "image": "assets/uploads/1796812169824-1.jpg",
       "focus": 50,
       "tile": "assets/uploads/1796812122754-1.jpg",
       "logo": "assets/w-gmc.png",
