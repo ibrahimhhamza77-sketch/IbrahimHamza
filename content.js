@@ -481,6 +481,23 @@ window.SITE = {
       "it": "1",
       "tt": "uppercase",
       "lh": 0.95
+    },
+    "work.title": {
+      "font": "Anton",
+      "it": "1",
+      "ls": 0.5,
+      "tt": "uppercase"
+    },
+    "films.title": {
+      "font": "Anton",
+      "tt": "uppercase",
+      "it": "1",
+      "ls": 0.5
+    },
+    "clients.title": {
+      "font": "Anton",
+      "tt": "uppercase",
+      "it": "1"
     }
   },
   "sections": [
