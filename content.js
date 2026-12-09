@@ -467,14 +467,22 @@ window.SITE = {
     "w.wwq5dgz": {
       "align": "center",
       "color": "#ffffff",
-      "font": "Geist Mono"
+      "font": "Anton",
+      "it": "1",
+      "tt": "uppercase",
+      "fs": 138,
+      "ls": 0
     },
     "w.wp84gci": {
       "align": "center",
       "color": "#ffffff"
     },
     "w.wzahp1k": {
-      "align": "center"
+      "align": "center",
+      "font": "Anton",
+      "tt": "uppercase",
+      "it": "1",
+      "fs": 26
     },
     "menu": {
       "font": "Anton",
@@ -484,7 +492,9 @@ window.SITE = {
     "contact.email": {
       "anim": "fade",
       "ls": 1,
-      "font": "Anton"
+      "font": "Anton",
+      "tt": "uppercase",
+      "it": "1"
     },
     "logo": {
       "font": "Anton",
@@ -536,6 +546,15 @@ window.SITE = {
       "tt": "uppercase",
       "it": "1",
       "fs": 125
+    },
+    "hero.counters": {
+      "font": "Anton",
+      "tt": "uppercase",
+      "it": "1"
+    },
+    "films.fName": {
+      "font": "Anton",
+      "tt": "uppercase"
     }
   },
   "sections": [
