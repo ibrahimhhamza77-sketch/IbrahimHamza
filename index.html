@@ -108,6 +108,23 @@ nav sup{font:500 10px var(--mono);margin-left:3px;opacity:.8}
 .hero.poster.noreel .foot{display:flex}.hero.poster.noreel .ph-reel{display:none}
 .hero.poster.textbottom .foot{margin-top:auto}
 .hero:not(.poster) :is(.ph-reel,.ph-stats){display:none}
+/* under the word: big statement + counters */
+.hero:not(.stmt) .ph-stmt{display:none}
+.hero.poster.stmt .foot{grid-template-columns:minmax(0,1fr) auto}
+.hero.poster.stmt .foot>h1,.hero.poster.stmt .ph-reel,.hero.poster.stmt .ph-stats{display:none}
+.ps-t{margin:0;max-width:var(--stw,20ch);font:300 clamp(30px,4.3vw,68px)/1.02 var(--font);letter-spacing:-.035em;color:var(--heroText)}
+.ps-t .sw{display:inline-block;color:color-mix(in srgb,var(--heroText) 26%,transparent);transition:color .5s}
+.ps-t .sw.ac{font-style:var(--acst,normal)}
+.hero.go .ps-t .sw{animation:swOn .6s ease calc(1.5s + var(--w) * 110ms) forwards}
+.hero.go .ps-t .sw.ac{animation-name:swAc}
+@keyframes swOn{to{color:var(--heroText)}}@keyframes swAc{to{color:var(--accent)}}
+.hero.noint .ps-t .sw{animation-delay:0s!important;animation-duration:0s!important}
+.ps-c{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,88px);margin-top:clamp(24px,3vw,44px)}
+.ps-c:empty{display:none}
+.ps-c div{min-width:0}
+.ps-c b{display:block;font:400 clamp(44px,5.4vw,84px)/.9 "Anton",var(--font);letter-spacing:0;color:var(--heroText);font-variant-numeric:tabular-nums}
+.ps-c span{display:block;margin-top:10px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--heroText) 62%,transparent)}
+.hero.poster.stmt .foot>.ph-stmt{transition:opacity 1s ease 1.3s,transform 1s cubic-bezier(.2,.8,.2,1) 1.3s}
 .ph-reel{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111;color:#fff;text-decoration:none;isolation:isolate}
 .pr-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.2s ease,transform 6s linear}
 .pr-st img.on{opacity:1;transform:scale(1)}
@@ -124,7 +141,7 @@ nav sup{font:500 10px var(--mono);margin-left:3px;opacity:.8}
 .hero.poster .foot>*{transition:opacity 1s ease 1.6s,transform 1s cubic-bezier(.2,.8,.2,1) 1.6s}
 .hero.poster:not(.go) .foot>*{opacity:0;transform:translateY(16px)}
 .hero.poster h1{color:var(--heroText)}
-@media(max-width:640px){.hero.poster{min-height:88svh;padding-top:104px}.hero.poster .foot{grid-template-columns:1fr;align-items:start}.ph-bg{width:120vw;top:50%}}
+@media(max-width:640px){.hero.poster{min-height:88svh;padding-top:104px}.hero.poster .foot,.hero.poster.stmt .foot{grid-template-columns:1fr;align-items:start}.ps-c{gap:28px}.ph-bg{width:120vw;top:50%}}
 /* hero */
 .hero{position:relative;height:max(86svh,calc(32vw + 260px));overflow:hidden;isolation:isolate;background:var(--heroBg)}
 .hero .bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(80% 70% at var(--gx,50%) 10%,color-mix(in srgb,var(--heroBg),#fff 22%) 0%,var(--heroBg) 45%,color-mix(in srgb,var(--heroBg),#000 25%) 100%)}
@@ -479,6 +496,7 @@ html:not(.preview) .is-empty{display:none!important}
   <div class="foot">
     <h1><span class="blk" data-t="hero.headline" data-s="hero.headline"></span><span class="blk" data-t="hero.sub" data-s="hero.sub"></span></h1>
     <a class="ph-reel" id="phReel" href="#work" data-s="hero.reel" aria-label="Play showreel"><span class="pr-st" id="phReelSt"></span><span class="pr-play"><b aria-hidden="true"></b><span id="phReelLab">Play reel</span></span></a>
+    <div class="ph-stmt" id="phStmt"><p class="ps-t" id="phStmtT" data-s="hero.statement"></p><div class="ps-c" id="phCnt" data-s="hero.counters"></div></div>
     <div class="when mono" data-s="hero.meta">
       <div class="ph-stats" id="phStats"></div>
       <div><span class="clock">--:--</span> <span id="gmt"></span> <span data-t="hero.city"></span></div>
@@ -1032,7 +1050,7 @@ function heroPoster(site){const h=site.hero||{},H=$("top"),on=h.style!=="classic
   W.innerHTML=[...word].map((ch,i)=>ch===" "?`<span class="pl sp" style="--i:${i}">&nbsp;</span>`:`<span class="pl" style="--i:${i}">${esc(ch)}<i aria-hidden="true">${esc(ch)}</i><i aria-hidden="true">${esc(ch)}</i></span>`).join("");
   H.style.setProperty("--n",word.length);$("phScript").textContent=h.script??"Hamza";H.style.setProperty("--phSs",h.scriptSize?h.scriptSize/100:.3);
   const bgi=h.image||((site.projects||[]).find(p=>p&&p.image)||{}).image;$("phBgImg").src=bgi?url(bgi):"";$("phBg").style.display=bgi&&h.bgImage!==false?"":"none";$("phBg").classList.toggle("notint",h.tint===false);
-  H.style.setProperty("--phBgO",h.bgOpacity!=null?h.bgOpacity/100:.45);H.classList.toggle("noint",h.intro===false);
+  H.style.setProperty("--phBgO",h.bgOpacity!=null?h.bgOpacity/100:.45);H.classList.toggle("noint",h.intro===false||PREVIEW);
   /* images for the letters: project stills, my own picks, or both */
   const mine=(h.letterImages||[]).map(x=>typeof x==="string"?{src:x}:x).filter(x=>x&&x.src),proj=(site.projects||[]).filter(p=>p&&p.image).map(p=>({src:p.image,pos:(p.focus??50)+"% 50%"})),src=h.letterSrc||"projects";
   let L=src==="mine"&&mine.length?mine:src==="both"?mine.concat(proj):proj;if(h.letterShuffle!==false)L=L.slice().sort(()=>Math.random()-.5);
@@ -1066,9 +1084,19 @@ function phWord(ms){if(!PH.imgs.length)return;const W=$("phWord"),img=phNext();W
 function phWordAll(){if(PH.mode==="word")return phWord(0);const W=$("phWord");W.querySelectorAll(".pl:not(.sp)").forEach(l=>phSet(l,phNext()))}
 function phHide(){const W=$("phWord");W.classList.remove("on");W.querySelectorAll(".pl").forEach(phOff)}
 function phRepaint(){document.querySelectorAll("#phWord .pl i.on").forEach(i=>i._img&&phPaint(i.parentNode,i,i._img))}
+/* big statement + counters under the word */
+function heroStmt(site,h){const T=(h.statement??"I turn briefs into cinema — *made with AI.*").trim();let w=0;
+  $("phStmtT").innerHTML=T.split(/(\*[^*]+\*|\s+)/).filter(x=>x&&x.trim()).map(x=>{const ac=/^\*.*\*$/.test(x);return(ac?x.slice(1,-1):x).split(/\s+/).map(t=>`<span class="sw${ac?" ac":""}" style="--w:${w++}">${esc(t)}</span>`).join(" ")}).join(" ");
+  $("top").style.setProperty("--stw",(h.statementWidth||20)+"ch");
+  const P=(site.projects||[]).filter(p=>p&&p.client),auto={films:P.length,brands:new Set(P.map(p=>(p.client||"").trim().toLowerCase())).size};
+  const C=(h.counters||[{auto:"films",label:"AI films"},{auto:"brands",label:"brands"}]).map(c=>({v:c.auto&&auto[c.auto]!=null?String(auto[c.auto]):String(c.n||"").trim(),l:c.label||""})).filter(c=>c.v);
+  $("phCnt").innerHTML=C.map(c=>{const m=c.v.match(/^(\D*)(\d+)(.*)$/);return`<div><b data-to="${m?m[2]:""}" data-pre="${esc(m?m[1]:"")}" data-suf="${esc(m?m[3]:"")}">${esc(c.v)}</b><span>${esc(c.l)}</span></div>`}).join("");
+  if(!PREVIEW&&!reduce&&h.intro!==false&&!$("top").classList.contains("go"))$("phCnt").querySelectorAll("b[data-to]").forEach(b=>{if(b.dataset.to)b.textContent=b.dataset.pre+"0"+b.dataset.suf})}
+function countUp(){document.querySelectorAll("#phCnt b[data-to]").forEach(b=>{const to=+b.dataset.to;if(!b.dataset.to)return;const t0=performance.now()+1800,d=1700;
+  const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,4);b.textContent=b.dataset.pre+Math.round(to*e)+b.dataset.suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 /* reel card under the word */
 function heroReel(site,h){const R=$("phReel"),H=$("top"),u=h.reel||"",em=embed(u),WON=(site.workPage||{}).enabled!==false;
-  H.classList.toggle("noreel",h.under==="bottom"||h.under==="text");H.classList.toggle("textbottom",h.under==="text");
+  const und=h.under||"statement";H.classList.toggle("noreel",und!=="reel");H.classList.toggle("textbottom",und==="text");H.classList.toggle("stmt",und==="statement");heroStmt(site,h);
   H.style.setProperty("--rw",{s:"24vw",l:"38vw"}[h.reelSize]||"30vw");
   $("phReelLab").textContent=h.reelLabel||(em||u?"Play reel":"See the work");R.setAttribute("href",em||u?u:WON?"?work":"#work");R.dataset.em=em||"";R.toggleAttribute("target",!!(u&&!em));
   const P=(site.projects||[]).filter(p=>p&&p.client),cl=new Set(P.map(p=>(p.client||"").trim().toLowerCase())).size;
@@ -1079,7 +1107,7 @@ $("phReel").addEventListener("click",e=>{const R=e.currentTarget;if(PREVIEW){e.p
 function openLbx(src){const L=$("lbx");L.querySelector("iframe").src=src+(src.includes("?")?"&":"?")+"autoplay=1";L.hidden=false;requestAnimationFrame(()=>L.classList.add("on"));document.documentElement.style.overflow="hidden"}
 function closeLbx(){const L=$("lbx");L.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{L.hidden=true;L.querySelector("iframe").src="about:blank"},400)}
 $("lbx").addEventListener("click",e=>{if(!e.target.closest("iframe"))closeLbx()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lbx").hidden)closeLbx()});
-function heroGo(){$("top").classList.add("go")}
+function heroGo(){const H=$("top");if(!H.classList.contains("go")&&H.classList.contains("stmt")&&!reduce)countUp();H.classList.add("go")}
 addEventListener("resize",()=>{fitWord();phRepaint()});
 if(fine&&!PREVIEW&&!reduce)addEventListener("pointermove",e=>{if(scrollY>innerHeight)return;const b=$("phBg");b.style.setProperty("--mx",((e.clientX/innerWidth-.5)*-40).toFixed(1)+"px");b.style.setProperty("--my",((e.clientY/innerHeight-.5)*-24).toFixed(1)+"px")});
 
