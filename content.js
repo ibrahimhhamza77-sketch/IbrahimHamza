@@ -469,6 +469,18 @@ window.SITE = {
     },
     "contact.email": {
       "anim": "fade"
+    },
+    "logo": {
+      "font": "Anton",
+      "it": "1",
+      "lh": 1,
+      "tt": "uppercase"
+    },
+    "footer.logo": {
+      "font": "Anton",
+      "it": "1",
+      "tt": "uppercase",
+      "lh": 0.95
     }
   },
   "sections": [
