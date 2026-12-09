@@ -31,7 +31,12 @@ window.SITE = {
     "city": "Cairo, Egypt",
     "timezone": "Africa/Cairo",
     "showStatus": true,
-    "status": "Open to new projects."
+    "status": "Open to new projects.",
+    "intro": true,
+    "navWhite": true,
+    "bgImage": true,
+    "tint": true,
+    "letterFx": ""
   },
   "work": {
     "title": "Latest Work",
@@ -332,9 +337,9 @@ window.SITE = {
       "film": "The Jingle",
       "type": "AI jingle",
       "link": "https://drive.google.com/file/d/1HGGbsrl9uq1JN-SzYlLuXamL_Akgcv7z/view",
-      "image": "",
+      "image": "assets/uploads/1796811799853-1.jpg",
       "focus": 50,
-      "tile": "assets/t-9yards.jpg",
+      "tile": "assets/uploads/1796811799853-1.jpg",
       "logo": "assets/w-9yards.png",
       "featured": false,
       "inWall": true
@@ -379,8 +384,6 @@ window.SITE = {
     "title": "All Films",
     "makeLabel": "What I make",
     "make": [
-      "AI brand films",
-      "AI visuals",
       "AI jingles"
     ],
     "layout": "stack",
@@ -571,12 +574,17 @@ window.SITE = {
     "sections": [
       {
         "id": "wintro",
-        "type": "wintro"
+        "type": "wintro",
+        "hidden": false
       },
       {
         "id": "wgrid",
-        "type": "wgrid"
+        "type": "wgrid",
+        "hidden": false
       }
     ]
+  },
+  "loader": {
+    "tint": true
   }
 };
