@@ -550,7 +550,8 @@ window.SITE = {
     "hero.counters": {
       "font": "Anton",
       "tt": "uppercase",
-      "it": "1"
+      "it": "1",
+      "fs": 8
     },
     "films.fName": {
       "font": "Anton",
